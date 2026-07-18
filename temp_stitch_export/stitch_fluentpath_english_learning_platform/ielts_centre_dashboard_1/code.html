@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IELTS Prep Dashboard - FluentPath</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary-container": "#dad7ff",
+                      "surface": "#f8f9ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-background": "#0b1c30",
+                      "inverse-surface": "#213145",
+                      "primary-fixed": "#e2dfff",
+                      "on-tertiary-container": "#ffd4a4",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary-fixed": "#0f0069",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-tint": "#4d44e3",
+                      "tertiary-fixed": "#ffddb8",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "tertiary-container": "#885500",
+                      "outline-variant": "#c7c4d8",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9ff",
+                      "on-surface-variant": "#464555",
+                      "surface-container": "#e5eeff",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary-container": "#00714d",
+                      "surface-dim": "#cbdbf5",
+                      "primary": "#3525cd",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-fixed": "#002113",
+                      "on-surface": "#0b1c30",
+                      "tertiary": "#684000",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary": "#006c49",
+                      "error-container": "#ffdad6",
+                      "outline": "#777587"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "base": "4px",
+                      "2xl": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .radial-progress {
+            stroke-dasharray: 283; /* 2 * pi * r (45) */
+            stroke-dashoffset: 62.26; /* 283 - (283 * 78 / 100) */
+            transition: stroke-dashoffset 1s ease-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col md:flex-row relative">
+<!-- Navigation Drawer (Desktop) -->
+<aside class="hidden md:flex flex-col bg-surface-container-high shadow-xl docked left-0 h-full w-80 fixed left-0 top-0 h-full z-40 p-md transition-all duration-300 ease-in-out">
+<div class="flex items-center gap-4 mb-xl">
+<img class="w-12 h-12 rounded-full object-cover border-2 border-primary" data-alt="A small, professional user avatar portrait. The photo shows a focused individual in a modern, brightly lit study environment. The lighting is soft and neutral, enhancing a clean, academic aesthetic with a subtle corporate modern undertone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvf307qidFtVbiYrX0j3mKbHI1tWEnmhHjdmR4jAGdvGtXQ7XA-hLf70nUPoHUYxFWU6zj8vhg6VsjPDxqMYEzbsXc-JskpavNEeSDB90FVio_GFvLOwj3AZoUHPf_YTqVQrFzLBYE6m8rT-BkxopfvzHroLaxc7TFnCrdpEtzV4GIV5hMUUFvPEi-PoKcDzQeDAwTSHlVQy8pInO2-etV8PfSpQGqDTxEloX8vLMuTSTabvVPzgb7Bxep0Jn_JXjQ_-Outka5kjM"/>
+<div class="flex flex-col left_align">
+<span class="font-headline-sm text-headline-sm text-primary">Daily Goal: 85%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">B2 Upper Intermediate</span>
+<span class="font-label-md text-label-md text-primary mt-1">IELTS Focus</span>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="library_books" data-weight="fill">library_books</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Lesson Library</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-r-full bg-primary-container text-on-primary-container font-bold group" href="#">
+<span class="material-symbols-outlined" data-icon="school" data-weight="fill" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-body-md text-body-md">IELTS Prep</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories" data-weight="fill">auto_stories</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">Reading Lab</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy" data-weight="fill">smart_toy</span>
+<span class="font-body-md text-body-md group-hover:text-primary transition-colors">AI Tutor Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Top App Bar (Mobile only, hidden on desktop since drawer is used as main nav) -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile h-16 bg-surface shadow-sm docked full-width top-0 sticky z-50">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A small, professional user avatar portrait for a mobile header. The photo shows a focused individual in a modern, brightly lit study environment. The lighting is soft and neutral, enhancing a clean, academic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-LmHn59UalN1sJuUZF6whJK2PXmoomCDrIr3FHYO4LI_o_1Na2DH89zodVmE9F2y57cZrqJQc-m2iiiPcV5Bz9O9P_FvIE7Q6EME08ilHSGIQftWKcxcPLZLAIufuSpzJryyktR4S38duViD89j8z3GlBiBMQMT7RrO0vAsCfDqUZdaqN-peoJQW75IcobZtrHeGXaa_I3gSA-I6sMDPIgpPlFsxZ29Izy_ygA5kMB-TXFYCiJGFSnH7wBSmGU9xeHEf2WAoTX7E"/>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">FluentPath</h1>
+</div>
+<button class="text-primary cursor-pointer active:scale-95 transition-transform hover:bg-surface-container rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-80 w-full max-w-container-max mx-auto p-margin-mobile md:p-lg pb-24 md:pb-lg">
+<header class="mb-lg">
+<h2 class="font-display-lg-mobile md:font-display-lg text-primary mb-2">IELTS Centre Dashboard</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Your personalized path to a Band 7.5</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Overall Status Bento Card -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-low rounded-xl shadow-sm border border-outline-variant p-lg flex flex-col items-center justify-center relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-primary" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 self-start w-full">Readiness Score</h3>
+<!-- Radial Chart -->
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle class="stroke-surface-variant" cx="50" cy="50" fill="none" r="45" stroke-width="8"></circle>
+<circle class="stroke-primary radial-progress" cx="50" cy="50" fill="none" r="45" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg-mobile text-primary font-bold">78</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 100</span>
+</div>
+</div>
+<div class="flex w-full justify-between mt-4 bg-surface-container-high p-4 rounded-lg">
+<div class="flex flex-col items-center">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">TARGET</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">7.5</span>
+</div>
+<div class="w-px bg-outline-variant mx-2"></div>
+<div class="flex flex-col items-center">
+<span class="font-label-md text-label-md text-on-surface-variant mb-1">ESTIMATE</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">6.5</span>
+</div>
+</div>
+</div>
+<!-- Section Scores Bento Card -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bar_chart">bar_chart</span>
+                    Section Scores
+                </h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+<!-- Listening -->
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center hover:shadow-md transition-shadow cursor-default border border-transparent hover:border-primary">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="headphones">headphones</span>
+<span class="font-label-md text-label-md text-on-surface-variant mb-2">Listening</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">7.0</span>
+</div>
+<!-- Reading -->
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center hover:shadow-md transition-shadow cursor-default border border-transparent hover:border-primary">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md text-on-surface-variant mb-2">Reading</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">6.5</span>
+</div>
+<!-- Writing (Weakness) -->
+<div class="bg-error-container rounded-lg p-4 flex flex-col items-center hover:shadow-md transition-shadow cursor-default border border-error relative overflow-hidden">
+<div class="absolute top-0 right-0 w-8 h-8 bg-error text-on-error flex items-center justify-center rounded-bl-lg">
+<span class="material-symbols-outlined text-sm" data-icon="priority_high">priority_high</span>
+</div>
+<span class="material-symbols-outlined text-error mb-2" data-icon="edit_square">edit_square</span>
+<span class="font-label-md text-label-md text-on-error-container mb-2">Writing</span>
+<span class="font-headline-md text-headline-md text-on-error-container font-bold">6.0</span>
+</div>
+<!-- Speaking -->
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center hover:shadow-md transition-shadow cursor-default border border-transparent hover:border-primary">
+<span class="material-symbols-outlined text-primary mb-2" data-icon="record_voice_over">record_voice_over</span>
+<span class="font-label-md text-label-md text-on-surface-variant mb-2">Speaking</span>
+<span class="font-headline-md text-headline-md text-on-surface font-bold">6.5</span>
+</div>
+</div>
+</div>
+<!-- Action Center (Bottom Row) -->
+<div class="col-span-1 md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-gutter mt-2">
+<!-- Recommended Action -->
+<div class="bg-primary text-on-primary rounded-xl shadow-md p-lg relative overflow-hidden flex flex-col justify-between group cursor-pointer active:scale-[0.99] transition-transform">
+<!-- Decorative background element -->
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-on-primary opacity-10 rounded-full group-hover:scale-110 transition-transform duration-500"></div>
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined bg-on-primary text-primary rounded-full p-1 text-sm" data-icon="star">star</span>
+<span class="font-label-md text-label-md tracking-wider uppercase">Recommended Next Step</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Writing Task 2: Strategy Masterclass</h4>
+<p class="font-body-sm text-body-sm opacity-90 mb-6 max-w-sm">Focus on improving argument structuring and cohesive devices to boost your writing score.</p>
+</div>
+<div class="flex items-center gap-2 self-start bg-on-primary text-primary px-4 py-2 rounded-full font-label-md text-label-md font-bold hover:bg-surface-container-low transition-colors">
+                         Start Lesson
+                         <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<!-- Weakness Alert & Mock Test -->
+<div class="flex flex-col gap-4">
+<!-- Alert -->
+<div class="bg-error-container border-l-4 border-error rounded-r-lg p-4 flex items-start gap-4">
+<span class="material-symbols-outlined text-error mt-1" data-icon="warning">warning</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-error-container mb-1">Weakness Alert</h4>
+<p class="font-body-sm text-body-sm text-on-error-container opacity-90">Grammatical Accuracy in Writing. Review complex sentence structures.</p>
+</div>
+</div>
+<!-- Mock Test CTA -->
+<div class="bg-surface-container-highest rounded-xl p-6 border border-outline-variant flex-1 flex flex-col justify-center items-center text-center">
+<span class="material-symbols-outlined text-primary text-4xl mb-3" data-icon="timer">timer</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-2">Ready to test your progress?</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Complete a full timed mock test to recalibrate your estimated band score.</p>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md font-bold hover:bg-primary-container hover:text-on-primary-container transition-colors active:scale-95 w-full md:w-auto shadow-sm">
+                            Start Full Mock Test
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-2 pt-1 bg-surface-container-low border-t border-outline-variant shadow-lg docked full-width bottom-0 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md mt-1">Grammar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+<span class="font-label-md text-label-md mt-1">Vocabulary</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 p-2 bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="psychology" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-md text-label-md mt-1">More</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-06-30T12:19:11.716Z",
+  "provider": "windows-sapi",
+  "rights": "Original FluentPath scripts rendered locally with installed system TTS voices for private learning audio.",
+  "assets": [
+    {
+      "slug": "a1-cafe-order",
+      "level": "A1",
+      "expectedAccent": "British English",
+      "provider": "windows-sapi",
+      "requestedCulture": "en-GB",
+      "actualVoiceName": "Microsoft Zira Desktop",
+      "actualCulture": "en-US",
+      "voices": [
+        {
+          "speaker": "Server",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        },
+        {
+          "speaker": "Customer",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        }
+      ],
+      "voiceMatchedRequestedCulture": false,
+      "filePath": "prisma/seed-assets/listening/a1-cafe-order.wav",
+      "objectPath": "phase7/listening/a1-cafe-order.wav",
+      "bytes": 1008494,
+      "sha256": "8a8caed6d305483e6898e379f4dc88371ce715f333d8cf1a807361d45a0b9c55"
+    },
+    {
+      "slug": "a2-train-announcement",
+      "level": "A2",
+      "expectedAccent": "American English",
+      "provider": "windows-sapi",
+      "requestedCulture": "en-US",
+      "actualVoiceName": "Microsoft Zira Desktop",
+      "actualCulture": "en-US",
+      "voices": [
+        {
+          "speaker": "Announcer",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        },
+        {
+          "speaker": "Traveller",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        }
+      ],
+      "voiceMatchedRequestedCulture": true,
+      "filePath": "prisma/seed-assets/listening/a2-train-announcement.wav",
+      "objectPath": "phase7/listening/a2-train-announcement.wav",
+      "bytes": 916978,
+      "sha256": "1a2392d78dd7dbd65a205f282c968469d44625aa5916b0f302e28c00107240ce"
+    },
+    {
+      "slug": "b1-project-meeting",
+      "level": "B1",
+      "expectedAccent": "British and American English",
+      "provider": "windows-sapi",
+      "requestedCulture": "en-GB",
+      "actualVoiceName": "Microsoft Zira Desktop",
+      "actualCulture": "en-US",
+      "voices": [
+        {
+          "speaker": "Maya",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        },
+        {
+          "speaker": "Leo",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        },
+        {
+          "speaker": "Priya",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        }
+      ],
+      "voiceMatchedRequestedCulture": false,
+      "filePath": "prisma/seed-assets/listening/b1-project-meeting.wav",
+      "objectPath": "phase7/listening/b1-project-meeting.wav",
+      "bytes": 715670,
+      "sha256": "6868c55211ca180b91d28aaba145197de5e727990de529555cbeda6ce55fe5c8"
+    },
+    {
+      "slug": "b2-ielts-city-gardens",
+      "level": "B2",
+      "expectedAccent": "British English",
+      "provider": "windows-sapi",
+      "requestedCulture": "en-GB",
+      "actualVoiceName": "Microsoft Zira Desktop",
+      "actualCulture": "en-US",
+      "voices": [
+        {
+          "speaker": "Lecturer",
+          "voiceName": "Microsoft Zira Desktop",
+          "culture": "en-US"
+        }
+      ],
+      "voiceMatchedRequestedCulture": false,
+      "filePath": "prisma/seed-assets/listening/b2-ielts-city-gardens.wav",
+      "objectPath": "phase7/listening/b2-ielts-city-gardens.wav",
+      "bytes": 725776,
+      "sha256": "6a121e02bacbffd85117f3519f6f4883358c501928f31ba68c7fff613678dd15"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath Leaderboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#777587",
+                        "on-tertiary-container": "#ffd4a4",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#005236",
+                        "inverse-on-surface": "#eaf1ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary": "#006c49",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-background": "#0b1c30",
+                        "tertiary-fixed": "#ffddb8",
+                        "inverse-primary": "#c3c0ff",
+                        "tertiary-container": "#885500",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#4f46e5",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "on-primary-container": "#dad7ff",
+                        "surface-container": "#e5eeff",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface-variant": "#464555",
+                        "on-secondary-fixed": "#002113",
+                        "primary-fixed": "#e2dfff",
+                        "on-secondary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-surface": "#0b1c30",
+                        "on-primary-fixed": "#0f0069",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "tertiary": "#684000",
+                        "inverse-surface": "#213145",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#4d44e3",
+                        "outline-variant": "#c7c4d8",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-container": "#00714d",
+                        "surface-bright": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface": "#f8f9ff",
+                        "primary": "#3525cd",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "base": "4px",
+                        "3xl": "64px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "container-max": "1280px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9ff;
+            color: #0b1c30;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .leaderboard-list {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .leaderboard-list::-webkit-scrollbar {
+            display: none;
+        }
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-background sticky top-0 z-40 w-full flex justify-between items-center px-margin-mobile py-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">language</span>
+<h1 class="text-headline-md font-headline-md text-primary">FluentPath</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile pt-sm">
+<!-- User Stats Header -->
+<section class="mb-lg">
+<div class="relative overflow-hidden rounded-3xl bg-primary-container p-6 text-on-primary-container shadow-lg border border-primary/20">
+<!-- Decorative background elements -->
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+<div class="absolute -left-12 -bottom-12 w-48 h-48 bg-primary-fixed/20 rounded-full blur-3xl"></div>
+<div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-white/30 shadow-sm relative group">
+<img class="w-full h-full object-cover" data-alt="A high-quality professional portrait of a young adult learner with a friendly smile, looking directly at the camera. The background is a soft, out-of-focus modern office space with natural light. The aesthetic is clean and corporate with a palette of soft blues and whites, matching a high-performance learning environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsUiHfac3jbXT-zDfJ0UYsMcui6unfFxvTuFwIg6VKoQIc9HKItGyYPx0moT7UCsDhsGOGSv4g9_vaDpQMNBNLB9Z7JZpMIUcXJGWe4xBWfZKnj-fr7bkXLCPXI74SxmbfE0tu11DuQdq5Kpgi4YNbo72-CzLC5bwWKXz_BOLLLBWcADRAE8j4vSqaGOdU8z1mv9PMG_NXPWZrdmw0cxk9eKgJJSnP51PUNU0-i1LTRgARzMZ2Sae9WwvQjnQzcKBqg5dSGHyaQYM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md">Alex Johnson</h2>
+<p class="text-body-md opacity-90">Upper Intermediate • Spanish</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 md:flex md:gap-8">
+<div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
+<p class="text-label-md uppercase tracking-wider opacity-80 mb-1">Rank</p>
+<p class="text-headline-sm font-headline-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary-container">military_tech</span>
+                                #12
+                            </p>
+</div>
+<div class="bg-white/10 p-4 rounded-2xl backdrop-blur-sm border border-white/10">
+<p class="text-label-md uppercase tracking-wider opacity-80 mb-1">Total XP</p>
+<p class="text-headline-sm font-headline-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary-fixed">electric_bolt</span>
+                                4,250
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Ranking Toggle & Filter -->
+<section class="mb-md flex flex-col sm:flex-row items-center justify-between gap-4">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Leaderboard</h3>
+<div class="bg-surface-container-high p-1.5 rounded-full flex gap-1 border border-outline-variant/30">
+<button class="px-6 py-2 rounded-full text-label-md font-label-md transition-all duration-300 bg-primary text-on-primary shadow-sm" id="btn-weekly" onclick="switchTab('weekly')">Weekly</button>
+<button class="px-6 py-2 rounded-full text-label-md font-label-md transition-all duration-300 text-on-surface-variant hover:bg-surface-variant/50" id="btn-all-time" onclick="switchTab('all-time')">All-time</button>
+</div>
+</section>
+<!-- Leaderboard List -->
+<section class="space-y-3 leaderboard-list">
+<!-- Rank 1-3 Featured -->
+<div class="grid grid-cols-3 gap-3 mb-6 items-end">
+<!-- Rank 2 -->
+<div class="flex flex-col items-center">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-full border-4 border-surface-dim overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a woman with vibrant energy and a focused expression, set against a bright, minimalist studio background. The lighting is crisp and modern, featuring clean shadows and a sophisticated light-mode UI color palette of whites and soft teals." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuHhHC2ppeKTe_EVBqLJV_krKO2pZmMf6vmjQVXL5PoZGQpRpbUtMN1pGhl2UylUe8awRgNjLIhMrZ9wws2M3ktl6nC4GOWDmciB3annuKr9hScNHE-jgmVulCL1KIB3I11Unos8dE8z7TYg2sMLJ409WHJAouAttMkx8IR-kmLAgmb-rpjoffu4OO7h4OuVUsNS_kdYvwEJIVwJHqQq0TFWVfQ5HEapduRIAJAH87l0hn3D0kALMDTO0OMjB5ryjuQmyRBTMU3jc"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-surface-dim text-on-surface w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold border-2 border-background">2</div>
+</div>
+<p class="text-label-md font-label-md truncate w-full text-center">Elena R.</p>
+<p class="text-body-sm font-bold text-primary">5,120</p>
+</div>
+<!-- Rank 1 -->
+<div class="flex flex-col items-center">
+<div class="relative mb-3 scale-110">
+<span class="material-symbols-outlined absolute -top-8 left-1/2 -translate-x-1/2 text-tertiary-fixed-dim animate-bounce" style="font-size: 32px; font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<div class="w-20 h-20 rounded-full border-4 border-tertiary-fixed-dim overflow-hidden shadow-xl ring-4 ring-tertiary-container/10">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male student in a bright library setting, looking optimistic and smart. The visual style is professional digital photography with a corporate modern feel. High-key lighting highlights his expression, with the background filled with blurred books and warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMWb1lKhWlOseuepmkoQ8rsUN-Jy6YISGhJydhy-E6kwuhh6zSWpxjFQUBb0rLLI5r71B06VnWRK7ypIZtRtpbZJOsjbCQ5nMar9rtEPp6SLJSdcc0Y8mgq_uHPsahaZ_dv3r7hlGqoMhH99m0VT3JyBOTDJXsC2vBMrrghXOlx4gYOYhS4qtaijS2bXJdCHQrkAlMCb7j0FPIF-guSDsuxSqk7TcxKoyjbbzUt5kohV117MVd5RFeQvk6wJTC9W-inLpb7UA6RKE"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-tertiary-fixed-dim text-on-tertiary-fixed w-7 h-7 rounded-full flex items-center justify-center text-[12px] font-bold border-2 border-background shadow-lg">1</div>
+</div>
+<p class="text-body-md font-bold truncate w-full text-center">Marco V.</p>
+<p class="text-body-md font-extrabold text-primary">5,840</p>
+</div>
+<!-- Rank 3 -->
+<div class="flex flex-col items-center">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-full border-4 border-on-tertiary-fixed-variant overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="Creative professional looking thoughtfully towards the side, in a modern co-working space. The atmosphere is vibrant yet professional, with soft natural lighting and a clean color palette of neutral greys and indigo accents. Modern corporate portraiture style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUfMhm-bNv9viFRA0hE_8Gbo0tbcuCA6PPVKE2Pzah6Blz1N12VvC_eoFkpZ2ShyFwy4Zx7Uzg8v6wUL0yvtU-jRQAmAAi-QMml9ynC9uPxb7oZXK0GPfJfwmX_eBwc7eJVkyTheRdmsa4LqScf0WeO6N8KQcM7-CnV4sYU9dLIbo5EcTjKMP-SjfRdo3vSnT2bNp4mw-bP8XwFnc9V9k3HBwuYriUZGfRRu5tCxlGicO00Q3dTP_Pfb1WD2wHiKH6BnuSF6rlUMs"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-on-tertiary-fixed-variant text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold border-2 border-background">3</div>
+</div>
+<p class="text-label-md font-label-md truncate w-full text-center">Sarah K.</p>
+<p class="text-body-sm font-bold text-primary">4,980</p>
+</div>
+</div>
+<!-- List Entries -->
+<div class="space-y-2">
+<!-- Row 4 -->
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/30 hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="text-label-md font-bold w-6 text-on-surface-variant">4</span>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Headshot of a friendly man with glasses, looking professional and approachable. The background is a clean white and light grey gradient. The lighting is soft and even, typical of a modern digital profile avatar, emphasizing trust and clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzA1rQ-CRdaI-CI23HswQRIJmsO0giz3qS8lsHXSk5tmJdsdfiB5nAsudPLG0oCAfQfVarfQ-s-q8L2DDzVAk5ZHn7EvbAOLxGnbvaB4Y1MYJDUhc5DiFqjjdOBdBrWTTFJTxvdXQqEaXAS778LgE-rQQMp-THG126DS-gfo3501qVaVOwAo9BdxdbW-kZp_tMLkxR43DwlIHTQNQcLmd6AKt4GlZi10hovtgsmrR7OdCNGUFOW4m_sW3DVtuHICzHSWMJc8M5kGI"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-bold">Liam Chen</p>
+</div>
+<div class="flex items-center gap-1">
+<p class="text-body-md font-bold text-on-surface">4,810</p>
+<span class="text-label-md text-on-surface-variant">XP</span>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/30 hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="text-label-md font-bold w-6 text-on-surface-variant">5</span>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young woman with a creative style, smiling brightly. The setting is a minimalist modern room with pops of indigo and teal. Crisp studio lighting creates a professional yet engaging personality-driven avatar for an educational platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZ01itZ6D7qGMk2HbIldFxbgL_LwRBBBQRCI-Khqg4ZFTF6JsRqowq9-Mmj0gm4A3HjKnEDfSbsd4T3vt8-SX4s7HWz25zob4y6JlMBN6OxqiGiSNC8wfD63Kbb8J69xVlWW-K8gCRaUzVYkjUnnBQG_bky1K1A0Z3Ivi8PRPCCpLr3NC54lLFijl3rzTJmfRMGFU2Dm-G_JjOg51Xm0wNOQ1e3WeufPYVwHC9nXbfztkr4KN-tP-zEMliy0T9A9CRJL637yKsxl0"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-bold">Chloe Miller</p>
+</div>
+<div class="flex items-center gap-1">
+<p class="text-body-md font-bold text-on-surface">4,750</p>
+<span class="text-label-md text-on-surface-variant">XP</span>
+</div>
+</div>
+<!-- Spacer for visual rhythm -->
+<div class="flex justify-center py-2">
+<div class="w-1 h-1 bg-outline-variant rounded-full mx-1"></div>
+<div class="w-1 h-1 bg-outline-variant rounded-full mx-1"></div>
+<div class="w-1 h-1 bg-outline-variant rounded-full mx-1"></div>
+</div>
+<!-- Current User Row (Rank #12) -->
+<div class="flex items-center gap-4 bg-primary-container p-4 rounded-2xl border border-primary/20 shadow-md transform scale-[1.02] relative z-20">
+<span class="text-label-md font-bold w-6 text-on-primary-container">12</span>
+<div class="w-10 h-10 rounded-full overflow-hidden ring-2 ring-on-primary-container/30">
+<img class="w-full h-full object-cover" data-alt="A professional portrait of a young man, styled as a modern user avatar. He has a friendly and intelligent look, set in a bright, high-key office environment. The palette focuses on crisp whites and subtle blue tones to convey a sense of high-performance and focused learning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCtafel8CvqmPhxUCRC8gn7R_jFKErkkcDoSuxCIx_Sv25Yx6VStvSCy4ke6dP3Ly9S8-lzUWUujdrO0YjMiAma0gU0nRgTTyOtYZ2D2qTpfQcW53gTx0v_OHu0P9NPc1NYwmxgpEsExMck9m9y6QnmfNGlbIB1Ft0bIv472lz4jM5cd-AzGkDJRZTTRaADUaxspyc2u0WIylyhdhmA80OAtZ_XG1-540s1UbOTlaZpenLFAjRkiSQIegcDwY0-ov5OUM-mHRhrdE"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-bold text-on-primary">Alex Johnson (You)</p>
+</div>
+<div class="flex items-center gap-1">
+<p class="text-body-md font-bold text-on-primary">4,250</p>
+<span class="text-label-md text-on-primary-container/80">XP</span>
+</div>
+</div>
+<!-- Row 13 -->
+<div class="flex items-center gap-4 bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/30 hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="text-label-md font-bold w-6 text-on-surface-variant">13</span>
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Close up avatar of a young man with a focused expression, against a blurred library background. The aesthetic is educational and serious yet modern. Neutral color tones and high-quality digital photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqo3StXd5_--h_BOgJH8dfbnIVV769XRSUBiefHVVdtUNf5sEoN7ej3qPz6p5K4e9PFKu9BBjJ8hEFP6qneh_yU1TGMtSX8mPwxNsBzU_d9cTUSjPmBD1_C77hmO5V-DXAesGKcSFWLbGiVx0LmjcStr1WNN1nIzplThIK1bf_5gbhEf9XOrcHyuNemzD6Lzfie_uG5S7HzfJEXyDii5d-SL5A9u9G7rTRJ9M5116kR0Ex3pyXhmutzxpWfepyPfpk02aS5m18tsU"/>
+</div>
+<div class="flex-grow">
+<p class="text-body-md font-bold">David Park</p>
+</div>
+<div class="flex items-center gap-1">
+<p class="text-body-md font-bold text-on-surface">4,120</p>
+<span class="text-label-md text-on-surface-variant">XP</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-xs py-sm bg-surface shadow-lg border-t border-outline-variant z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-label-md font-label-md">Grammar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">translate</span>
+<span class="text-label-md font-label-md">Vocabulary</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-2xl px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="text-label-md font-label-md">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="text-label-md font-label-md">More</span>
+</a>
+</nav>
+<script>
+        function switchTab(tab) {
+            const weeklyBtn = document.getElementById('btn-weekly');
+            const allTimeBtn = document.getElementById('btn-all-time');
+            
+            if (tab === 'weekly') {
+                weeklyBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                weeklyBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant/50');
+                
+                allTimeBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                allTimeBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant/50');
+            } else {
+                allTimeBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                allTimeBtn.classList.remove('text-on-surface-variant', 'hover:bg-surface-variant/50');
+                
+                weeklyBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                weeklyBtn.classList.add('text-on-surface-variant', 'hover:bg-surface-variant/50');
+            }
+        }
+    </script>
+</body></html>

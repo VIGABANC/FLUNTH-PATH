@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reading Lab - The Future of Sustainable Cities</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary-container": "#dad7ff",
+                      "surface": "#f8f9ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-background": "#0b1c30",
+                      "inverse-surface": "#213145",
+                      "primary-fixed": "#e2dfff",
+                      "on-tertiary-container": "#ffd4a4",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary-fixed": "#0f0069",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-tint": "#4d44e3",
+                      "tertiary-fixed": "#ffddb8",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "tertiary-container": "#885500",
+                      "outline-variant": "#c7c4d8",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9ff",
+                      "on-surface-variant": "#464555",
+                      "surface-container": "#e5eeff",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary-container": "#00714d",
+                      "surface-dim": "#cbdbf5",
+                      "primary": "#3525cd",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-fixed": "#002113",
+                      "on-surface": "#0b1c30",
+                      "tertiary": "#684000",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary": "#006c49",
+                      "error-container": "#ffdad6",
+                      "outline": "#777587"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "base": "4px",
+                      "2xl": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 md:pb-0 font-body-md">
+<!-- TopAppBar from JSON -->
+<header class="docked full-width top-0 bg-surface dark:bg-inverse-surface shadow-sm sticky z-30">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container transition-colors rounded-full p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img alt="User Profile Photo" class="w-full h-full object-cover" data-alt="A small, professional profile photo of a user in a clean, modern style. The lighting is soft and neutral, fitting a corporate or educational platform avatar. The background is a simple, unobtrusive gradient." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCInyz4tjeGg-P1KcFsGD3fVI6ecyHp2ndmWUgQ3W8WQUFOWUpaBSqt-3FTex490j50kmF1cAahq0WN8s-1FiTmRJDcg3Pl39g3AA0XVLiqlDY7eHJ6WtyQcVCWk2iEDmxs4skiCDTW6cwd8KRj2tZKvMsfiuDaLkGffBu2Pv4r0RtKiddRyFjTqHxXNRI4eNF-A-7HuXiz-lgD5BCAipJogKWEdshKo3HzSFD8Nvdjis_jSYtZOODj6adj5ve7vFBSHIEvsib9-V4"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">FluentPath</h1>
+</div>
+<div class="flex items-center">
+<button class="text-on-surface-variant dark:text-outline-variant hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors rounded-full p-2 cursor-pointer active:scale-95 transition-transform">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<div class="flex max-w-container-max mx-auto">
+<!-- NavigationDrawer from JSON (Desktop) -->
+<aside class="hidden md:flex flex-col bg-surface-container-high dark:bg-inverse-surface shadow-xl h-[calc(100vh-4rem)] w-80 sticky top-16 transition-all duration-300 ease-in-out">
+<div class="p-md border-b border-outline-variant dark:border-outline">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of an adult learner in an academic setting. Soft natural light highlights the subject's focused expression. The background subtly hints at a modern library or study room, reinforcing the educational theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEAptEEdKPx0si2QT0ht3mj-Spm7R9LdKc9WghIEanG7abRJde7ufEGpeGtYMqWxo1i83ErL2XrZijOUs_QQm3xAd2hIraqfrn86YRgCTVf2ipHbHG5JLROQhgmBmsIxZ3UbC9FgmbVI_UxlhQTjTNRsEqMufWIYpKcUxWkZG8e3hg5Ac7cQH-4-IwqwrRFrVyH1TUY3DEZX11o0Zos7s2HWomxldA419L-kdGGsFwjsieookNPH9drDTZjg3GKTUmqKk4cOyFVcI"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Daily Goal: 85%</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">B2 Upper Intermediate</p>
+<p class="font-label-md text-label-md text-outline">IELTS Focus</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 py-4">
+<ul class="space-y-1 pr-4">
+<li>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors rounded-r-full" href="#">
+<span class="material-symbols-outlined" data-icon="library_books">library_books</span>
+<span class="font-body-md text-body-md">Lesson Library</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors rounded-r-full" href="#">
+<span class="material-symbols-outlined" data-icon="school">school</span>
+<span class="font-body-md text-body-md">IELTS Prep</span>
+</a>
+</li>
+<li>
+<!-- Active State for Reading Lab -->
+<a class="flex items-center gap-4 px-6 py-3 bg-primary-container dark:bg-primary-fixed text-on-primary-container dark:text-on-primary-fixed rounded-r-full font-bold transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-body-md text-body-md">Reading Lab</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 px-6 py-3 text-on-surface-variant dark:text-outline-variant hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-colors rounded-r-full" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-body-md text-body-md">AI Tutor Settings</span>
+</a>
+</li>
+</ul>
+</nav>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 px-margin-mobile md:px-lg py-lg md:py-xl overflow-y-auto">
+<!-- Progress Indicator -->
+<div class="mb-lg max-w-3xl mx-auto">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Lesson Progress</span>
+<span class="font-body-sm text-body-sm text-primary font-medium">60%</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 60%;"></div>
+</div>
+</div>
+<!-- Passage Meta -->
+<div class="max-w-3xl mx-auto mb-xl">
+<div class="flex flex-wrap items-center gap-4 mb-4">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">B2</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">450 Words</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 4 min read</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-md">The Future of Sustainable Cities</h1>
+</div>
+<!-- Passage Canvas -->
+<article class="max-w-3xl mx-auto bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg md:p-xl relative mb-2xl leading-relaxed">
+<p class="font-body-lg text-body-lg text-on-surface mb-6">
+                    As global populations continue to surge, the concept of urban living is undergoing a radical transformation. The traditional model of a city, characterized by sprawling concrete and heavy reliance on fossil fuels, is becoming obsolete. Instead, urban planners and environmentalists are championing the development of sustainable cities—metropolitan areas designed with environmental impact at the forefront.
+                </p>
+<p class="font-body-lg text-body-lg text-on-surface mb-6">
+                    A key element of these future cities is the integration of green <span class="relative inline-block cursor-pointer text-primary border-b-2 border-primary border-dashed hover:bg-surface-variant transition-colors" id="vocab-word-1">infrastructure</span>.
+                    
+                    <!-- Popover (Hidden by default, shown for demonstration) -->
+</p><div class="absolute z-20 left-1/2 -translate-x-1/2 mt-2 w-72 bg-surface-container-high rounded-xl shadow-lg border border-outline-variant p-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">infrastructure</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-mono">/ˈɪn.frəˌstrʌk.tʃər/</p>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+</div>
+<div class="mb-4">
+<span class="inline-block bg-surface-variant text-on-surface-variant font-label-md text-label-md px-2 py-0.5 rounded mr-2">Noun</span>
+<span class="font-body-md text-body-md text-on-surface">البنية التحتية</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">The basic physical and organizational structures and facilities (e.g. buildings, roads, power supplies) needed for the operation of a society or enterprise.</p>
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-body-md text-body-md py-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="bookmark_add">bookmark_add</span>
+                            Save to Flashcards
+                        </button>
+<!-- Popover arrow -->
+<div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-surface-container-high border-t border-l border-outline-variant transform rotate-45"></div>
+</div>
+
+                    This approach goes beyond simply planting more trees; it involves creating cohesive ecosystems within urban environments. This includes extensive networks of parks, living roofs, and urban forests that not only enhance air quality but also mitigate the urban heat island effect, providing natural cooling systems for densely populated areas.
+                <p></p>
+<p class="font-body-lg text-body-lg text-on-surface mb-6">
+                    Furthermore, transportation networks are being reimagined. The emphasis is shifting away from private, combustion-engine vehicles towards comprehensive public transit systems, cycling lanes, and pedestrian-friendly zones. Smart grids are being deployed to optimize energy distribution, largely sourced from renewable inputs like solar and wind. By embracing these holistic strategies, sustainable cities aim to create resilient, livable environments that can adapt to the challenges of climate change while fostering robust economic growth.
+                </p>
+</article>
+<!-- Comprehension Question Area -->
+<div class="max-w-3xl mx-auto bg-surface-container rounded-xl p-lg border border-outline-variant mb-xl">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined">quiz</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Comprehension Check</h3>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-6 font-medium">According to the text, why is urban planning critical?</p>
+<div class="space-y-3">
+<label class="flex items-center p-4 rounded-lg border border-outline-variant hover:bg-surface-variant cursor-pointer transition-colors">
+<input class="form-radio text-primary focus:ring-primary h-5 w-5 border-outline" name="q1" type="radio"/>
+<span class="ml-3 font-body-md text-body-md text-on-surface">To increase the use of fossil fuels.</span>
+</label>
+<label class="flex items-center p-4 rounded-lg border-2 border-primary bg-primary-fixed-dim cursor-pointer transition-colors">
+<input checked="" class="form-radio text-primary focus:ring-primary h-5 w-5 border-outline" name="q1" type="radio"/>
+<span class="ml-3 font-body-md text-body-md text-on-surface font-medium">To design metropolitan areas with environmental impact at the forefront.</span>
+</label>
+<label class="flex items-center p-4 rounded-lg border border-outline-variant hover:bg-surface-variant cursor-pointer transition-colors">
+<input class="form-radio text-primary focus:ring-primary h-5 w-5 border-outline" name="q1" type="radio"/>
+<span class="ml-3 font-body-md text-body-md text-on-surface">To build more sprawling concrete structures.</span>
+</label>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-body-md text-body-md font-medium hover:bg-surface-tint transition-colors shadow-sm">
+                        Submit Answer
+                    </button>
+</div>
+</div>
+</main>
+<!-- Floating Toolbar (Tools) -->
+<div class="fixed right-6 bottom-24 md:bottom-12 md:right-12 flex flex-col gap-3 z-40">
+<button class="w-12 h-12 bg-surface-container-high text-on-surface rounded-full shadow-lg border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors" title="Increase Text Size">
+<span class="material-symbols-outlined">text_increase</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-high text-on-surface rounded-full shadow-lg border border-outline-variant flex items-center justify-center hover:bg-surface-variant transition-colors" title="Decrease Text Size">
+<span class="material-symbols-outlined">text_decrease</span>
+</button>
+<button class="w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center hover:bg-surface-tint transition-transform hover:scale-105 active:scale-95" title="Narrate Passage">
+<span class="material-symbols-outlined fill text-[28px]">play_arrow</span>
+</button>
+<button class="w-12 h-12 bg-tertiary-container text-on-tertiary-container rounded-full shadow-lg flex items-center justify-center hover:opacity-90 transition-colors mt-2" title="Ask AI Tutor">
+<span class="material-symbols-outlined">smart_toy</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar from JSON (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-2 pt-1 bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md mt-1">Grammar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+<span class="font-label-md text-label-md mt-1">Vocabulary</span>
+</a>
+<!-- Active State Logic for Mobile Bottom Nav -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-md text-label-md mt-1">Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+<span class="font-label-md text-label-md mt-1">More</span>
+</a>
+</nav>
+</body></html>

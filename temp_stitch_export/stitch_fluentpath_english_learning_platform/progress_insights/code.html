@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Progress Analytics Overview - FluentPath</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed": "#07006c",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d2d9f4",
+                        "surface": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-primary-container": "#eeefff",
+                        "surface-tint": "#0053db",
+                        "secondary": "#4648d4",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#6063ee",
+                        "primary-container": "#2563eb",
+                        "outline-variant": "#c3c6d7",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "surface-container-low": "#f2f3ff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "outline": "#737686",
+                        "primary": "#004ac6",
+                        "surface-container-high": "#e2e7ff",
+                        "tertiary": "#943700",
+                        "on-surface-variant": "#434655",
+                        "tertiary-container": "#bc4800",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary-fixed": "#e1e0ff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-variant": "#dae2fd",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "background": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "secondary-fixed-dim": "#c0c1ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem",
+                        "2xl": "1rem"
+                    },
+                    spacing: {
+                        "md": "16px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "2xl": "48px"
+                    },
+                    fontFamily: {
+                        "label-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    fontSize: {
+                        "label-md": ["14px", { lineHeight: "1.5", letterSpacing: "0.01em", fontWeight: "500" }],
+                        "caption": ["12px", { lineHeight: "1.4", fontWeight: "400" }],
+                        "body-lg": ["18px", { lineHeight: "1.75", fontWeight: "400" }],
+                        "display": ["48px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-lg": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "headline-md": ["24px", { lineHeight: "1.4", fontWeight: "600" }],
+                        "headline-lg-mobile": ["24px", { lineHeight: "1.3", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d7;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737686;
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-rows: repeat(7, 1fr);
+            grid-auto-flow: column;
+            gap: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased overflow-hidden flex h-screen w-full">
+<aside class="hidden md:flex flex-col bg-surface-container-low h-full w-80 rounded-e-full shadow-sm fixed inset-y-0 left-0 z-[60] p-md overflow-y-auto">
+<div class="flex items-center gap-md mb-xl p-sm">
+<img alt="User avatar" class="w-12 h-12 rounded-full object-cover border border-outline-variant" data-alt="A professional studio portrait of a young adult language learner with a bright, optimistic expression. The lighting is soft and even, typical of a high-quality ID photo, set against a pristine, seamless white background. The subject is wearing smart-casual attire in cool tones that complement a modern, corporate-modern app interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ3i1NmfIPN11AYrjQ9mK9o2iGPaVODh4Nk-IgX7IyI8SsowjKeUEjiCJdC12PzaerCSYtPhgIi75-YhHvZHtUbK57JxFdZid4PXqeIHGKTTbDr-oyfDptIx-H1vrSGGUk9XZcGUI6ZSX_3ONGY1v6OuFvZnD4nCUTiVsfuLzlSXk1kKtoBBFKrmmbnD99LsLmc-e1rz7A9tsWu1xkUhFxXj-jOtMNOLYNzLWncfqVMfHw2tWKUyHiGroOKcR7slzkMFlOX1m6fxk"/>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary">Alex Johnson</span>
+<span class="font-label-md text-label-md text-on-surface-variant">B2 Upper Intermediate</span>
+<span class="font-caption text-caption text-primary-fixed-dim">Daily Goal: 80%</span>
+</div>
+</div>
+<nav class="flex flex-col gap-sm flex-1">
+<a class="flex items-center gap-md p-md rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-md p-md rounded-full bg-secondary-container text-on-secondary-container font-bold transition-all duration-300 ease-in-out font-label-md text-label-md shadow-sm" href="#">
+<span class="material-symbols-outlined icon-fill">person</span>
+                Profile
+            </a>
+<a class="flex items-center gap-md p-md rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+                Leaderboard
+            </a>
+<a class="flex items-center gap-md p-md rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant">
+<a class="flex items-center gap-md p-md rounded-full text-on-surface-variant hover:bg-surface-container-highest transition-all duration-300 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0 md:ml-80">
+<header class="flex justify-between items-center px-md py-sm w-full sticky top-0 z-50 bg-surface border-b border-outline-variant transition-colors duration-200">
+<div class="flex items-center gap-md">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full md:hidden" data-alt="A polished, minimalist app icon or avatar placeholder for a language learning platform. It features a stylized, abstract geometric shape representing speech and connection, rendered in deep primary blue (#004ac6) and soft surface container tones. The design is flat, modern, and highly legible at small sizes, set against a transparent or clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_rwm-IN40ppZhYL_xhGurctKKaWzaLSrXeQhwmUQ62QQt5hpy0b4UBZnrRMN2ggL0gAE-EwJkTjTshmEBtWFeLhC5y1FiMbtBr6xWrwuRs3xUBwK02TlEnAZ6Vu5iA1jSu0o9pp_NBzxDmdH7KN9hhbPytZAz4gp7DMj_5ObcVa57fD2BkFpT1N27DQBVKIw3dMf1tAPz0PZz5kMdu76m11rJvp6rLC31CgCaOt5eLBejO31OBiVMarLBpy1vRM_RhjNkGmym_FU"/>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">FluentPath</h1>
+</div>
+<button class="p-sm rounded-full text-on-surface-variant hover:bg-surface-container transition-colors duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto bg-surface pb-2xl md:pb-lg p-md md:p-lg lg:p-xl">
+<div class="max-w-7xl mx-auto space-y-xl">
+<section class="flex flex-col md:flex-row gap-md items-start md:items-center justify-between">
+<div>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Analytics Overview</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Track your progression towards C1 fluency.</p>
+</div>
+<div class="flex gap-md w-full md:w-auto">
+<div class="flex-1 md:flex-none flex items-center gap-sm bg-tertiary-container text-on-tertiary-container px-lg py-sm rounded-xl shadow-sm border border-tertiary-fixed-dim/20">
+<span class="material-symbols-outlined icon-fill text-tertiary">local_fire_department</span>
+<div>
+<div class="font-headline-md text-headline-md font-bold leading-none">12</div>
+<div class="font-caption text-caption opacity-90">Day Streak</div>
+</div>
+</div>
+<div class="flex-1 md:flex-none flex items-center gap-sm bg-primary-container text-on-primary-container px-lg py-sm rounded-xl shadow-sm border border-primary-fixed-dim/20">
+<span class="material-symbols-outlined icon-fill text-primary">stars</span>
+<div>
+<div class="font-headline-md text-headline-md font-bold leading-none">2.4k</div>
+<div class="font-caption text-caption opacity-90">Total XP</div>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+<article class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm border border-outline-variant lg:col-span-2 flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Activity</h3>
+<select class="bg-surface-container text-on-surface font-label-md text-label-md border-none rounded-lg py-xs px-sm focus:ring-2 focus:ring-primary">
+<option>This Week</option>
+<option>Last Week</option>
+</select>
+</div>
+<div class="flex-1 flex items-end justify-between gap-sm pt-md relative min-h-[200px]">
+<div class="absolute left-0 top-0 bottom-6 w-full flex flex-col justify-between pointer-events-none opacity-40">
+<div class="border-t border-outline-variant w-full h-0"></div>
+<div class="border-t border-outline-variant w-full h-0"></div>
+<div class="border-t border-outline-variant w-full h-0"></div>
+<div class="border-t border-outline-variant w-full h-0"></div>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-surface-container-highest rounded-t-md h-[40%] relative transition-all duration-300 group-hover:bg-primary-fixed-dim">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">45 min</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm">Mon</span>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-primary rounded-t-md h-[85%] relative transition-all duration-300 shadow-[0_4px_12px_rgba(0,74,198,0.2)] hover:brightness-110">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">90 min</div>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold mt-sm">Tue</span>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-surface-container-highest rounded-t-md h-[60%] relative transition-all duration-300 group-hover:bg-primary-fixed-dim">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">60 min</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm">Wed</span>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-surface-container-highest rounded-t-md h-[30%] relative transition-all duration-300 group-hover:bg-primary-fixed-dim">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">30 min</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm">Thu</span>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-surface-container-highest rounded-t-md h-[75%] relative transition-all duration-300 group-hover:bg-primary-fixed-dim">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">80 min</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm">Fri</span>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-surface-container-highest rounded-t-md h-[20%] relative transition-all duration-300 group-hover:bg-primary-fixed-dim">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">20 min</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm">Sat</span>
+</div>
+<div class="flex flex-col items-center flex-1 group z-10">
+<div class="w-full max-w-[48px] bg-surface-container-highest rounded-t-md h-[10%] relative transition-all duration-300 group-hover:bg-primary-fixed-dim">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface font-caption text-caption px-sm py-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">10 min</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-sm">Sun</span>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm border border-outline-variant flex flex-col items-center text-center">
+<h3 class="font-headline-md text-headline-md text-on-surface w-full text-left mb-md">Skill Radar</h3>
+<div class="relative w-full max-w-[240px] aspect-square">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 100">
+<polygon class="text-surface-container-highest" fill="none" points="50,10 88,38 73,82 27,82 12,38" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-container-highest" fill="none" points="50,20 80,42 68,76 32,76 20,42" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-container-highest" fill="none" points="50,30 72,46 63,70 37,70 28,46" stroke="currentColor" stroke-width="1"></polygon>
+<polygon class="text-surface-container-highest" fill="none" points="50,40 64,50 58,64 42,64 36,50" stroke="currentColor" stroke-width="1"></polygon>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1" x1="50" x2="50" y1="50" y2="10"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1" x1="50" x2="88" y1="50" y2="38"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1" x1="50" x2="73" y1="50" y2="82"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1" x1="50" x2="27" y1="50" y2="82"></line>
+<line class="text-surface-container-highest" stroke="currentColor" stroke-width="1" x1="50" x2="12" y1="50" y2="38"></line>
+<polygon class="text-primary opacity-20" fill="currentColor" points="50,25 75,45 60,65 35,75 25,40"></polygon>
+<polygon class="text-primary" fill="none" points="50,25 75,45 60,65 35,75 25,40" stroke="currentColor" stroke-linejoin="round" stroke-width="2"></polygon>
+<circle class="text-primary" cx="50" cy="25" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="75" cy="45" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="60" cy="65" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="35" cy="75" fill="currentColor" r="2"></circle>
+<circle class="text-primary" cx="25" cy="40" fill="currentColor" r="2"></circle>
+</svg>
+<span class="absolute -top-4 left-1/2 -translate-x-1/2 font-caption text-caption text-on-surface-variant font-medium">Grammar</span>
+<span class="absolute top-1/4 -right-8 font-caption text-caption text-on-surface-variant font-medium">Vocab</span>
+<span class="absolute bottom-4 -right-4 font-caption text-caption text-on-surface-variant font-medium">Reading</span>
+<span class="absolute bottom-4 -left-4 font-caption text-caption text-on-surface-variant font-medium">Writing</span>
+<span class="absolute top-1/4 -left-8 font-caption text-caption text-on-surface-variant font-medium">Speaking</span>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm border border-outline-variant lg:col-span-2">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Mastery Heatmap</h3>
+<p class="font-caption text-caption text-on-surface-variant mb-md">Study intensity over the last 60 days.</p>
+<div class="overflow-x-auto pb-sm">
+<div class="min-w-[500px]">
+<div class="flex text-caption font-caption text-outline mb-xs ml-6 justify-between pr-4">
+<span>Oct</span><span>Nov</span><span>Dec</span>
+</div>
+<div class="flex">
+<div class="flex flex-col justify-between text-caption font-caption text-outline pr-xs pb-4">
+<span>Mon</span>
+<span>Wed</span>
+<span>Fri</span>
+</div>
+<div class="heatmap-grid flex-1">
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+</div>
+</div>
+<div class="flex justify-end items-center gap-xs mt-sm font-caption text-caption text-outline">
+<span>Less</span>
+<div class="w-3 h-3 rounded-sm bg-surface-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-sm bg-primary-container"></div>
+<div class="w-3 h-3 rounded-sm bg-primary"></div>
+<span>More</span>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm border border-outline-variant md:col-span-1 lg:col-span-1">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-error">warning</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Weak Spots</h3>
+</div>
+<ul class="space-y-md">
+<li class="bg-error-container text-on-error-container p-md rounded-xl border border-error/20 flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md font-bold">Third Conditional</span>
+<span class="font-caption text-caption opacity-80">45% Accuracy</span>
+</div>
+<button class="self-start text-error text-label-md font-label-md font-bold flex items-center gap-xs hover:underline decoration-2 underline-offset-4">
+                                    Review Lesson <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</li>
+<li class="bg-surface-container text-on-surface p-md rounded-xl border border-outline-variant flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md font-bold">Past Perfect Continuous</span>
+<span class="font-caption text-caption text-on-surface-variant">52% Accuracy</span>
+</div>
+<button class="self-start text-primary text-label-md font-label-md font-bold flex items-center gap-xs hover:underline decoration-2 underline-offset-4">
+                                    Review Lesson <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</li>
+<li class="bg-surface-container text-on-surface p-md rounded-xl border border-outline-variant flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md font-bold">Phrasal Verbs (Get)</span>
+<span class="font-caption text-caption text-on-surface-variant">60% Accuracy</span>
+</div>
+<button class="self-start text-primary text-label-md font-label-md font-bold flex items-center gap-xs hover:underline decoration-2 underline-offset-4">
+                                    Practice Set <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</li>
+</ul>
+</article>
+<article class="bg-surface-container-lowest rounded-2xl p-lg shadow-sm border border-outline-variant md:col-span-2 lg:col-span-3">
+<div class="flex justify-between items-center mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">IELTS Trend Estimation</h3>
+<p class="font-caption text-caption text-on-surface-variant">Estimated band score over the last 6 months.</p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-lg font-label-md text-label-md font-bold">
+                                Current: 7.0
+                            </div>
+</div>
+<div class="w-full h-[200px] relative">
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none z-0">
+<div class="border-t border-dashed border-outline-variant w-full flex items-center"><span class="absolute left-0 -translate-y-1/2 bg-surface-container-lowest pr-2 text-caption font-caption text-outline">8.0</span></div>
+<div class="border-t border-dashed border-outline-variant w-full flex items-center"><span class="absolute left-0 -translate-y-1/2 bg-surface-container-lowest pr-2 text-caption font-caption text-outline">7.0</span></div>
+<div class="border-t border-dashed border-outline-variant w-full flex items-center"><span class="absolute left-0 -translate-y-1/2 bg-surface-container-lowest pr-2 text-caption font-caption text-outline">6.0</span></div>
+<div class="border-t border-solid border-outline w-full flex items-center"><span class="absolute left-0 -translate-y-1/2 bg-surface-container-lowest pr-2 text-caption font-caption text-outline">5.0</span></div>
+</div>
+<svg class="w-full h-full absolute inset-0 z-10 overflow-visible pt-4 pl-8 pb-4" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="trendGradient" x1="0" x2="0" y1="0" y2="1">
+<stop class="text-secondary" offset="0%" stop-color="currentColor" stop-opacity="0.2"></stop>
+<stop class="text-secondary" offset="100%" stop-color="currentColor" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<polyline class="text-secondary" fill="none" points="0,80 20,70 40,75 60,50 80,40 100,33" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></polyline>
+<polygon fill="url(#trendGradient)" points="0,100 0,80 20,70 40,75 60,50 80,40 100,33 100,100"></polygon>
+<circle class="text-secondary" cx="0" cy="80" fill="currentColor" r="1.5"></circle>
+<circle class="text-secondary" cx="20" cy="70" fill="currentColor" r="1.5"></circle>
+<circle class="text-secondary" cx="40" cy="75" fill="currentColor" r="1.5"></circle>
+<circle class="text-secondary" cx="60" cy="50" fill="currentColor" r="1.5"></circle>
+<circle class="text-secondary" cx="80" cy="40" fill="currentColor" r="1.5"></circle>
+<circle class="text-secondary" cx="100" cy="33" fill="currentColor" r="1.5"></circle>
+</svg>
+<div class="absolute bottom-0 left-8 right-0 flex justify-between transform translate-y-full pt-sm text-caption font-caption text-on-surface-variant">
+<span>Jun</span>
+<span>Jul</span>
+<span>Aug</span>
+<span>Sep</span>
+<span>Oct</span>
+<span>Nov</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</main>
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center px-sm pb-safe bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-transform font-label-md text-label-md my-sm" href="#">
+<span class="material-symbols-outlined icon-fill">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform active:scale-90 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Grammar</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform active:scale-90 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">translate</span>
+<span>Vocab</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform active:scale-90 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">exercise</span>
+<span>Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-transform active:scale-90 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span>More</span>
+</a>
+</nav>
+</div>
+</body></html>

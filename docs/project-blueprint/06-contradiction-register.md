@@ -1,0 +1,21 @@
+# Step 1 Contradiction Register
+
+## Required Contradictions
+
+| ID | Topic | Evidence | Current-state conclusion | Step 2 decision required |
+|---|---|---|---|---|
+| CON-001 | Replit versus Lovable Cloud deployment | README and ADRs describe current Next.js/Supabase/Prisma architecture; no Lovable Cloud, Replit-specific deployment, CI/CD, Docker or platform manifest was found. `.env.example` uses Supabase/PostgreSQL URLs. | Deployment target is Unknown. Supabase services are observed; Replit/Lovable are not observed as deploy targets. | Choose canonical deployment and operational model. |
+| CON-002 | Clerk versus Lovable/Supabase authentication | `package.json` contains Supabase packages and no Clerk package. ADR-0001 explicitly chooses Supabase Auth over Clerk. Auth source uses Supabase server clients. | Supabase Auth is current implementation. Clerk references are stale/provider-adapted requirements, not current state. | Confirm Supabase Auth as target or approve a migration. |
+| CON-003 | FSRS versus SM-2 references | `ts-fsrs`, schema comments, flashcard code and UI copy reference FSRS; no SM-2 source reference was found in current scan. | FSRS is current scheduler. | Treat FSRS as canonical unless external product requirements require SM-2 compatibility. |
+| CON-004 | Permanent source intelligence versus one-time acquisition | Admin import/review routes exist; no Firecrawl dependency or permanent source-intelligence service was observed. Master plan references Firecrawl/Playwright one-time acquisition. | Current implementation has admin import/review surfaces and Playwright test tooling, not a confirmed Firecrawl/source-intelligence runtime. | Decide whether one-time source acquisition is required, and if so define provider, allowlists, staging and rights workflow. |
+| CON-005 | Planned routes versus implemented routes | Current route inventory shows broad public/auth/learner/admin/API routes. Older audit claims several missing routes; current build route list contradicts that. | Most planned visible route surfaces are implemented. | Step 2 should define canonical route map and remove stale route names such as `/_authenticated/*` if Next.js App Router remains target. |
+| CON-006 | Planned database entities versus actual migrations | Prisma schema has 115 models and 41 enums. Migration `0001_initial` exists. `npx prisma migrate status` passed in Step 1. Older docs claim no migrations or migration status timeout. | Current local environment has migration evidence. | Decide migration governance, rollback and environment verification requirements. |
+| CON-007 | Claimed modules versus working modules | Phase completion docs claim all ten phases complete; source/tests show broad implementation, but Step 1 `npx tsc --noEmit` fails and several production-live integrations remain unverified. Admin/analytics/tutor retain in-process stores. | Modules exist, but production readiness is not equal to route/source presence. | Step 2 must define completion criteria requiring persistence, auth, tests, provider verification and environment gates. |
+
+## Additional Contradictions
+
+| ID | Topic | Evidence | Current-state conclusion | Step 2 decision required |
+|---|---|---|---|---|
+| CON-008 | Standard versus Advanced blueprint depth | Current classifier wrote `Standard`; existing brownfield context classified `Advanced`. | Standard is the latest script output; Advanced may be justified by domain breadth and data sensitivity. | Select final Step 2 blueprint depth explicitly. |
+| CON-009 | Next.js versus TanStack Start target | `package.json`, `src/app`, Next build output and AGENTS.md mention Next.js 16 docs. Some plan text mentions TanStack Start unless evidence shows otherwise. | Next.js 16 App Router is current implementation. | Confirm Next.js 16 App Router as target and read relevant Next docs before code changes. |
+| CON-010 | In-process helpers versus durable Prisma target | Prisma models exist for analytics/tutor/admin state, but several runtime helper stores use Maps/arrays. | Current implementation is mixed durable/in-process. | Decide which in-process stores are acceptable transient caches and which must be Prisma-backed before release. |

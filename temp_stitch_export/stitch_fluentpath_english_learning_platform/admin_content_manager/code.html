@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Admin Content Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#07006c",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d2d9f4",
+                        "surface": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-primary-container": "#eeefff",
+                        "surface-tint": "#0053db",
+                        "secondary": "#4648d4",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#283044",
+                        "secondary-container": "#6063ee",
+                        "primary-container": "#2563eb",
+                        "outline-variant": "#c3c6d7",
+                        "surface-bright": "#faf8ff",
+                        "primary-fixed": "#dbe1ff",
+                        "on-surface": "#131b2e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#eaedff",
+                        "surface-container-low": "#f2f3ff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "error-container": "#ffdad6",
+                        "outline": "#737686",
+                        "primary": "#004ac6",
+                        "surface-container-high": "#e2e7ff",
+                        "tertiary": "#943700",
+                        "on-surface-variant": "#434655",
+                        "tertiary-container": "#bc4800",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "secondary-fixed": "#e1e0ff",
+                        "inverse-primary": "#b4c5ff",
+                        "surface-variant": "#dae2fd",
+                        "on-secondary-fixed-variant": "#2f2ebe",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#ffede6",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "background": "#faf8ff",
+                        "on-background": "#131b2e",
+                        "secondary-fixed-dim": "#c0c1ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "3xl": "64px",
+                        "xl": "32px",
+                        "2xl": "48px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.75", "fontWeight": "400" }],
+                        "display": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles from design system */
+        body {
+            background-color: #faf8ff; /* background */
+            color: #131b2e; /* on-background */
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+
+        /* Tonal elevation for light mode as per style guidance */
+        .elevation-flat {
+            border: none;
+            box-shadow: none;
+        }
+        
+        .elevation-low {
+            border: 1px solid #e5e7eb; /* neutral-200 equivalent */
+            box-shadow: none;
+        }
+        
+        .elevation-mid {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+            border: none;
+        }
+        
+        .elevation-high {
+            box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.12);
+            border: none;
+        }
+
+        /* Glassmorphism utility for modern UI requirement */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hide scrollbar for clean horizontal scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background flex flex-col min-h-screen relative pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-background flex justify-between items-center px-md py-sm w-full sticky top-0 z-50 docked full-width border-b border-outline-variant dark:border-outline flat no shadows transition-colors duration-200">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="menu">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">FluentPath</h1>
+</div>
+<div class="flex items-center gap-md">
+<button aria-label="Notifications" class="text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-variant p-sm rounded-full transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest border border-outline-variant flex-shrink-0">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional headshot of an administrator user, taken in a bright, modern office setting with natural lighting. The lighting is high-key and soft, contributing to a clean, light-mode corporate aesthetic. The overall mood is approachable yet authoritative, utilizing a subtle palette of soft blues and crisp whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaFI_dktjO-9Milnt4Yy1fHlg4MZUJtbE92QWwks6ioyhXWkGNeGQ_btZ2WW_o__mjY2aMI8A0yNxqvlx6tZDv7zv3Qn5LT5hYYdV1gqE0QHmnVTE4cBdK5wHzoOnKx5carmTt9OUn43-7UfrFhj0ttQTh3QZivh-7CYZWHkv2_hrMs_7etdECx5dy-m8mzrZrL1djW4Jfgyvyr3yWThG9d9Q6vPaKXDKVBgGsEegV-qTKZYcu2qtNgvP0lXm1JWO9_OFC7IYOpDI"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Side Navigation Shell for Desktop (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col w-64 h-full bg-surface-container-low border-r border-outline-variant shadow-sm py-lg overflow-y-auto sticky top-[64px] z-[40]">
+<nav class="flex-1 px-md flex flex-col gap-sm">
+<!-- Using semantic intent to highlight Dashboard for Content Management -->
+<a class="flex items-center gap-md px-md py-sm rounded-full bg-secondary-container text-on-secondary-container font-bold font-label-md text-label-md transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined fill" data-icon="dashboard" data-weight="fill">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+                    Grammar
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="translate">translate</span>
+                    Vocab
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="exercise">exercise</span>
+                    Practice
+                </a>
+<a class="flex items-center gap-md px-md py-sm rounded-full text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all duration-300 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="more_horiz">more_horiz</span>
+                    More
+                </a>
+</nav>
+<div class="mt-auto px-lg pt-lg border-t border-outline-variant">
+<div class="flex flex-col items-start gap-xs">
+<span class="font-label-md text-label-md font-bold text-on-surface">Admin Mode</span>
+<span class="font-caption text-caption text-on-surface-variant">Content Management</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 p-md md:p-lg overflow-y-auto bg-background">
+<!-- Page Header & Global Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background hidden md:block">Lesson Management</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background md:hidden">Lesson Management</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Curate and review course content.</p>
+</div>
+<div class="flex flex-wrap items-center gap-sm">
+<button class="flex items-center gap-xs px-md py-sm rounded-full border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors duration-200">
+<span class="material-symbols-outlined text-[18px]" data-icon="upload_file">upload_file</span>
+                        Import CSV
+                    </button>
+<button class="flex items-center gap-xs px-md py-sm rounded-full bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity duration-200 elevation-mid">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        Create New Lesson
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout for Controls & Analytics Summary -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg mb-xl">
+<!-- Search & Filters Container (Spans 8 cols on large screens) -->
+<div class="lg:col-span-8 glass-panel rounded-xl p-md flex flex-col gap-md elevation-low bg-surface">
+<!-- Search Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-3xl pr-md py-sm rounded-lg border border-outline-variant bg-surface focus:ring-2 focus:ring-primary focus:border-transparent outline-none font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant transition-all" placeholder="Search lessons by title or keyword..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex flex-wrap items-center gap-md">
+<!-- Domain Filter -->
+<div class="relative min-w-[150px]">
+<select class="w-full appearance-none pl-md pr-xl py-sm rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none cursor-pointer">
+<option disabled="" selected="" value="">Domain</option>
+<option value="grammar">Grammar</option>
+<option value="reading">Reading</option>
+<option value="listening">Listening</option>
+<option value="speaking">Speaking</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+<!-- Status Filter -->
+<div class="relative min-w-[150px]">
+<select class="w-full appearance-none pl-md pr-xl py-sm rounded-lg border border-outline-variant bg-surface text-on-surface font-label-md text-label-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none cursor-pointer">
+<option disabled="" selected="" value="">Status</option>
+<option value="published">Published</option>
+<option value="review">In Review</option>
+<option value="draft">Draft</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface pointer-events-none" data-icon="arrow_drop_down">arrow_drop_down</span>
+</div>
+<!-- Active Filter Chips -->
+<div class="flex items-center gap-xs ml-auto">
+<span class="font-caption text-caption text-on-surface-variant mr-xs">Active:</span>
+<div class="flex items-center gap-xs px-sm py-unit rounded-md bg-surface-container-high text-on-surface font-caption text-caption">
+                                All Domains
+                                <button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-[14px]" data-icon="close">close</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats (Spans 4 cols on large screens) -->
+<div class="lg:col-span-4 grid grid-cols-2 gap-sm">
+<div class="rounded-xl border border-outline-variant bg-surface p-md flex flex-col justify-center items-center text-center">
+<span class="font-display text-display text-primary">42</span>
+<span class="font-label-md text-label-md text-on-surface-variant">In Review</span>
+</div>
+<div class="rounded-xl border border-outline-variant bg-surface-container-low p-md flex flex-col justify-center items-center text-center">
+<span class="font-display text-display text-on-surface">18</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Drafts</span>
+</div>
+</div>
+</div>
+<!-- List of Lessons (Cards) - Asymmetric Grid Layout -->
+<div class="flex flex-col gap-lg">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Lessons</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-lg">
+<!-- Card 1: Published -->
+<article class="rounded-xl border border-outline-variant bg-surface p-md flex flex-col gap-md elevation-low hover:elevation-mid transition-shadow duration-300 cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm px-sm py-unit rounded-full bg-surface-container-highest text-on-surface font-caption text-caption w-fit">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                Published
+                            </div>
+<span class="font-caption text-caption text-on-surface-variant">v 1.2</span>
+</div>
+<div>
+<span class="font-caption text-caption text-primary uppercase tracking-wider mb-unit block">Grammar</span>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-2">Unit 4: Advanced Conditionals</h4>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-variant"></div>
+<div class="w-6 h-6 rounded-full border border-surface bg-surface-dim"></div>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-unit rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</article>
+<!-- Card 2: In Review -->
+<article class="rounded-xl border border-outline-variant bg-surface p-md flex flex-col gap-md elevation-low hover:elevation-mid transition-shadow duration-300 cursor-pointer group">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm px-sm py-unit rounded-full bg-tertiary-container text-on-tertiary-container font-caption text-caption w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="pending">pending</span>
+                                In Review
+                            </div>
+<span class="font-caption text-caption text-error font-medium">Needs Approval</span>
+</div>
+<div>
+<span class="font-caption text-caption text-tertiary uppercase tracking-wider mb-unit block">Reading</span>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-tertiary transition-colors line-clamp-2">IELTS Reading: Matching Headings</h4>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-caption text-caption text-on-surface-variant">Modified 2h ago</span>
+<button class="text-on-surface-variant hover:text-tertiary transition-colors p-unit rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+</article>
+<!-- Card 3: Draft -->
+<article class="rounded-xl border border-outline border-dashed bg-surface-container-lowest p-md flex flex-col gap-md hover:border-primary hover:bg-surface transition-all duration-300 cursor-pointer group opacity-80 hover:opacity-100">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm px-sm py-unit rounded-full bg-surface-variant text-on-surface-variant font-caption text-caption w-fit">
+<span class="material-symbols-outlined text-[14px]" data-icon="draft">draft</span>
+                                Draft
+                            </div>
+</div>
+<div>
+<span class="font-caption text-caption text-on-surface-variant uppercase tracking-wider mb-unit block">Grammar</span>
+<h4 class="font-body-lg text-body-lg font-semibold text-on-surface group-hover:text-primary transition-colors line-clamp-2">Irregular Verbs: Part 2</h4>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant flex justify-between items-center">
+<span class="font-caption text-caption text-on-surface-variant">Created yesterday</span>
+<button class="text-on-surface-variant hover:text-primary transition-colors p-unit rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_note">edit_note</span>
+</button>
+</div>
+</article>
+</div>
+</div>
+<!-- Spacer to ensure content isn't hidden behind BottomNavBar on mobile -->
+<div class="h-24 md:h-8"></div>
+</main>
+</div>
+<!-- BottomNavBar (Visible on Mobile, Hidden on Desktop) -->
+<!-- Custom logic: The prompt specifies "Bottom navigation for Admin: Content, Users, AI Settings, Audit Log." -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center px-sm pb-safe bg-surface dark:bg-on-background border-t border-outline-variant dark:border-outline flat no shadows z-50">
+<!-- Content - Active -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-1 font-label-md text-label-md scale-95 active:scale-90 transition-transform mt-sm mb-sm" href="#">
+<span class="material-symbols-outlined fill" data-icon="folder" data-weight="fill">folder</span>
+<span class="font-caption text-caption mt-unit">Content</span>
+</a>
+<!-- Users - Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed-dim scale-95 active:scale-90 transition-transform mt-sm mb-sm" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-caption text-caption mt-unit hidden xs:block">Users</span>
+</a>
+<!-- AI Settings - Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed-dim scale-95 active:scale-90 transition-transform mt-sm mb-sm" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-caption text-caption mt-unit hidden xs:block">AI</span>
+</a>
+<!-- Audit Log - Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant p-2 font-label-md text-label-md hover:text-primary dark:hover:text-primary-fixed-dim scale-95 active:scale-90 transition-transform mt-sm mb-sm" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-caption text-caption mt-unit hidden xs:block">Audit</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for select elements to ensure ring styling behaves correctly on focus
+        document.querySelectorAll('select').forEach(select => {
+            select.addEventListener('focus', () => {
+                select.parentElement.classList.add('ring-2', 'ring-primary', 'rounded-lg');
+            });
+            select.addEventListener('blur', () => {
+                select.parentElement.classList.remove('ring-2', 'ring-primary', 'rounded-lg');
+            });
+        });
+    </script>
+</body></html>

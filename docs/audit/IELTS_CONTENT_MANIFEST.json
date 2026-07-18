@@ -1,0 +1,6229 @@
+{
+  "generatedAt": "2026-07-04T10:44:44.225Z",
+  "generator": {
+    "provider": "fluentpath-internal-generator",
+    "model": "phase11-original-content-v1",
+    "promptVersion": "phase11-content-contract-v1",
+    "batch": "phase11-batch-001"
+  },
+  "counts": {
+    "academicMocks": 10,
+    "generalTrainingMocks": 10,
+    "listeningSectionTests": 20,
+    "academicReadingSectionTests": 20,
+    "generalTrainingReadingSectionTests": 20,
+    "academicWritingTask1Prompts": 30,
+    "generalTrainingWritingTask1Prompts": 30,
+    "writingTask2Prompts": 50,
+    "speakingSets": 30,
+    "lifeSkillsA1Sets": 6,
+    "lifeSkillsA2Sets": 6,
+    "lifeSkillsB1Sets": 6,
+    "listeningDrills": 260,
+    "readingDrills": 280,
+    "audioAssets": 20,
+    "visualAssets": 30
+  },
+  "tests": [
+    {
+      "slug": "academic-listening-section-1",
+      "title": "Academic listening section test 1",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-2",
+      "title": "Academic listening section test 2",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-3",
+      "title": "Academic listening section test 3",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-4",
+      "title": "Academic listening section test 4",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-5",
+      "title": "Academic listening section test 5",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-6",
+      "title": "Academic listening section test 6",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-7",
+      "title": "Academic listening section test 7",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-8",
+      "title": "Academic listening section test 8",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-9",
+      "title": "Academic listening section test 9",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-10",
+      "title": "Academic listening section test 10",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-11",
+      "title": "Academic listening section test 11",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-12",
+      "title": "Academic listening section test 12",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-13",
+      "title": "Academic listening section test 13",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-14",
+      "title": "Academic listening section test 14",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-15",
+      "title": "Academic listening section test 15",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-16",
+      "title": "Academic listening section test 16",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-17",
+      "title": "Academic listening section test 17",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-18",
+      "title": "Academic listening section test 18",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-19",
+      "title": "Academic listening section test 19",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-listening-section-20",
+      "title": "Academic listening section test 20",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-1",
+      "title": "Academic reading section test 1",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-2",
+      "title": "Academic reading section test 2",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-3",
+      "title": "Academic reading section test 3",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-4",
+      "title": "Academic reading section test 4",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-5",
+      "title": "Academic reading section test 5",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-6",
+      "title": "Academic reading section test 6",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-7",
+      "title": "Academic reading section test 7",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-8",
+      "title": "Academic reading section test 8",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-9",
+      "title": "Academic reading section test 9",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-10",
+      "title": "Academic reading section test 10",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-11",
+      "title": "Academic reading section test 11",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-12",
+      "title": "Academic reading section test 12",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-13",
+      "title": "Academic reading section test 13",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-14",
+      "title": "Academic reading section test 14",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-15",
+      "title": "Academic reading section test 15",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-16",
+      "title": "Academic reading section test 16",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-17",
+      "title": "Academic reading section test 17",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-18",
+      "title": "Academic reading section test 18",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-19",
+      "title": "Academic reading section test 19",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-reading-section-20",
+      "title": "Academic reading section test 20",
+      "testType": "ACADEMIC",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-1",
+      "title": "General Training reading section test 1",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-2",
+      "title": "General Training reading section test 2",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-3",
+      "title": "General Training reading section test 3",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-4",
+      "title": "General Training reading section test 4",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-5",
+      "title": "General Training reading section test 5",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-6",
+      "title": "General Training reading section test 6",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-7",
+      "title": "General Training reading section test 7",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-8",
+      "title": "General Training reading section test 8",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-9",
+      "title": "General Training reading section test 9",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-10",
+      "title": "General Training reading section test 10",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-11",
+      "title": "General Training reading section test 11",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-12",
+      "title": "General Training reading section test 12",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-13",
+      "title": "General Training reading section test 13",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-14",
+      "title": "General Training reading section test 14",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-15",
+      "title": "General Training reading section test 15",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-16",
+      "title": "General Training reading section test 16",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-17",
+      "title": "General Training reading section test 17",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-18",
+      "title": "General Training reading section test 18",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-19",
+      "title": "General Training reading section test 19",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-reading-section-20",
+      "title": "General Training reading section test 20",
+      "testType": "GENERAL_TRAINING",
+      "mode": "SECTION_TEST",
+      "version": 1,
+      "sectionCount": 1,
+      "questionCount": 40,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-1",
+      "title": "Academic full mock 1",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-2",
+      "title": "Academic full mock 2",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-3",
+      "title": "Academic full mock 3",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-4",
+      "title": "Academic full mock 4",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-5",
+      "title": "Academic full mock 5",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-6",
+      "title": "Academic full mock 6",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-7",
+      "title": "Academic full mock 7",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-8",
+      "title": "Academic full mock 8",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-9",
+      "title": "Academic full mock 9",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-mock-10",
+      "title": "Academic full mock 10",
+      "testType": "ACADEMIC",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-1",
+      "title": "General Training full mock 1",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-2",
+      "title": "General Training full mock 2",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-3",
+      "title": "General Training full mock 3",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-4",
+      "title": "General Training full mock 4",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-5",
+      "title": "General Training full mock 5",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-6",
+      "title": "General Training full mock 6",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-7",
+      "title": "General Training full mock 7",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-8",
+      "title": "General Training full mock 8",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-9",
+      "title": "General Training full mock 9",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general-training-mock-10",
+      "title": "General Training full mock 10",
+      "testType": "GENERAL_TRAINING",
+      "mode": "FULL_MOCK",
+      "version": 1,
+      "sectionCount": 4,
+      "questionCount": 80,
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    }
+  ],
+  "writingPrompts": [
+    {
+      "slug": "academic-writing-task-1-1",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "bar_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-2",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "pie_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-3",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "table",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-4",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "mixed_charts",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-5",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "map",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-6",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "process",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-7",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "line_graph",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-8",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "bar_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-9",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "pie_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-10",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "table",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-11",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "mixed_charts",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-12",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "map",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-13",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "process",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-14",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "line_graph",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-15",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "bar_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-16",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "pie_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-17",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "table",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-18",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "mixed_charts",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-19",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "map",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-20",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "process",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-21",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "line_graph",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-22",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "bar_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-23",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "pie_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-24",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "table",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-25",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "mixed_charts",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-26",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "map",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-27",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "process",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-28",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "line_graph",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-29",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "bar_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-1-30",
+      "testType": "academic",
+      "taskNumber": 1,
+      "taskFamily": "pie_chart",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-1",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "semi_formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-2",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "informal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-3",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "request",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-4",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "complaint",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-5",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "explanation",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-6",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "apology",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-7",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-8",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "semi_formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-9",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "informal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-10",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "request",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-11",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "complaint",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-12",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "explanation",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-13",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "apology",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-14",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-15",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "semi_formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-16",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "informal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-17",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "request",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-18",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "complaint",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-19",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "explanation",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-20",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "apology",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-21",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-22",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "semi_formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-23",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "informal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-24",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "request",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-25",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "complaint",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-26",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "explanation",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-27",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "apology",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-28",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-29",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "semi_formal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-1-30",
+      "testType": "general_training",
+      "taskNumber": 1,
+      "taskFamily": "informal_letter",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-1",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-2",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-3",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-4",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-5",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-6",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-7",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-8",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-9",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-10",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-11",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-12",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-13",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-14",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-15",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-16",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-17",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-18",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-19",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-20",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-21",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-22",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-23",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-24",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-25",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-26",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-27",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-28",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-29",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-30",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-31",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-32",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-33",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-34",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-35",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-36",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-37",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-38",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-39",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-40",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-41",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-42",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-43",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-44",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "advantages_disadvantages",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-45",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "problem_solution",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-46",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "two_part",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-47",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "positive_negative",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-48",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "mixed_direct",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "academic-writing-task-2-49",
+      "testType": "academic",
+      "taskNumber": 2,
+      "taskFamily": "opinion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "general_training-writing-task-2-50",
+      "testType": "general_training",
+      "taskNumber": 2,
+      "taskFamily": "discussion",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    }
+  ],
+  "speakingSets": [
+    {
+      "slug": "ielts-speaking-set-1",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-2",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-3",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-4",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-5",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-6",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-7",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-8",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-9",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-10",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-11",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-12",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-13",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-14",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-15",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-16",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-17",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-18",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-19",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-20",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-21",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-22",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-23",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-24",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-25",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-26",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-27",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-28",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-29",
+      "level": "B2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "ielts-speaking-set-30",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    }
+  ],
+  "lifeSkillsSets": [
+    {
+      "slug": "life-skills-a1-1",
+      "level": "A1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a1-2",
+      "level": "A1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a1-3",
+      "level": "A1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a1-4",
+      "level": "A1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a1-5",
+      "level": "A1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a1-6",
+      "level": "A1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a2-1",
+      "level": "A2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a2-2",
+      "level": "A2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a2-3",
+      "level": "A2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a2-4",
+      "level": "A2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a2-5",
+      "level": "A2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-a2-6",
+      "level": "A2",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-b1-1",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-b1-2",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-b1-3",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-b1-4",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-b1-5",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    },
+    {
+      "slug": "life-skills-b1-6",
+      "level": "B1",
+      "status": "approved_for_import",
+      "provenance": "phase11-batch-001"
+    }
+  ],
+  "drills": [
+    {
+      "slug": "listening-mc-single-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-single-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-single",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-mc-multiple-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-mc-multiple",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-matching-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-matching",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-plan-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-plan",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-map-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-map",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-diagram-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-form-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-form",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-note-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-table-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-flowchart-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-summary-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-sentence-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-1",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-2",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-3",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-4",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-5",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-6",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-7",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-8",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-9",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-10",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-11",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-12",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-13",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-14",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-15",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-16",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-17",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-18",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-19",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "listening-short-answer-drill-20",
+      "skill": "LISTENING",
+      "questionTypeCode": "listening-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-mc-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-mc",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-tfng-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-tfng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-ynng-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-ynng",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-match-info-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-match-info",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-headings-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-headings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-features-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-features",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-endings-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-endings",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-sentence-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-sentence",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-summary-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-summary",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-note-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-note",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-table-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-table",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-flowchart-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-flowchart",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-diagram-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-diagram",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-1",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-2",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-3",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-4",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-5",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-6",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-7",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-8",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-9",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-10",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-11",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-12",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-13",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-14",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-15",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-16",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-17",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-18",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-19",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    },
+    {
+      "slug": "reading-short-answer-drill-20",
+      "skill": "READING",
+      "questionTypeCode": "reading-short-answer",
+      "questionCount": 3,
+      "status": "approved_for_import"
+    }
+  ],
+  "assets": [
+    {
+      "id": "audio-1",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-1",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-2",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-2",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-3",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-3",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-4",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-4",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-5",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-5",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-6",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-6",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-7",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-7",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-8",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-8",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-9",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-9",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-10",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-10",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-11",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-11",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-12",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-12",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-13",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-13",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-14",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-14",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-15",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-15",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-16",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-16",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-17",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-17",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-18",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-18",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-19",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-19",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "audio-20",
+      "kind": "audio",
+      "taskRef": "academic-listening-section-20",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath script and local synthetic audio rendering; no official IELTS audio used."
+    },
+    {
+      "id": "visual-1",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-1",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-2",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-2",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-3",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-3",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-4",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-4",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-5",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-5",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-6",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-6",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-7",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-7",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-8",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-8",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-9",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-9",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-10",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-10",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-11",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-11",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-12",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-12",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-13",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-13",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-14",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-14",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-15",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-15",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-16",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-16",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-17",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-17",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-18",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-18",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-19",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-19",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-20",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-20",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-21",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-21",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-22",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-22",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-23",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-23",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-24",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-24",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-25",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-25",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-26",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-26",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-27",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-27",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-28",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-28",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-29",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-29",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    },
+    {
+      "id": "visual-30",
+      "kind": "visual",
+      "taskRef": "academic-writing-task-1-30",
+      "status": "approved_for_import",
+      "provenance": "Original FluentPath visual data; no official IELTS visual used."
+    }
+  ],
+  "validation": {
+    "ok": true,
+    "duplicates": [],
+    "objectiveQuestionCount": 4000,
+    "missingAnswerKeys": []
+  },
+  "review": {
+    "status": "approved_for_import",
+    "duplicateCheck": "Deterministic slugs are unique and validated by tests before import.",
+    "similarityCheck": "No official IELTS source text is used; content is generated from FluentPath-owned templates and topic seeds.",
+    "rightsStatus": "original_fluentpath_content"
+  }
+}

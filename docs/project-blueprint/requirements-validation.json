@@ -1,0 +1,20 @@
+{
+  "total_requirements": 39,
+  "unique_ids": 39,
+  "findings": {
+    "Blocking": [],
+    "High": [],
+    "Medium": [],
+    "Improvement": [
+      "BR-001: statement may bundle multiple requirements (consider splitting).",
+      "FR-002: statement may bundle multiple requirements (consider splitting).",
+      "FR-010: statement may bundle multiple requirements (consider splitting).",
+      "SEC-005: statement may bundle multiple requirements (consider splitting).",
+      "SEC-006: statement may bundle multiple requirements (consider splitting).",
+      "OPS-003: statement may bundle multiple requirements (consider splitting).",
+      "INT-001: statement may bundle multiple requirements (consider splitting).",
+      "INT-002: statement may bundle multiple requirements (consider splitting)."
+    ]
+  },
+  "blocking_count": 0
+}

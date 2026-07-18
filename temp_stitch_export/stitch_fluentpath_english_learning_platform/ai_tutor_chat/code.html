@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - AI Tutor</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "primary": "#3525cd",
+                        "on-surface": "#0b1c30",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#684000",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#4f46e5",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#6ffbbe",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#885500",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#777587",
+                        "on-secondary-container": "#00714d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-fixed": "#e2dfff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#6cf8bb",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface-variant": "#464555",
+                        "surface-tint": "#4d44e3",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#dad7ff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    fontFamily: {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "display-lg-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+                        "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom Scrollbar for Chat Area */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background-color: theme('colors.outline-variant');
+            border-radius: 10px;
+        }
+        
+        /* Pulse Animation for Recording Status */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            80% { transform: scale(1.5); opacity: 0; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .recording-pulse::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: theme('colors.error');
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background h-screen w-screen overflow-hidden flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Header (Tutor Info) -->
+<header class="flex-shrink-0 bg-surface shadow-sm z-10 px-margin-mobile md:px-lg py-md flex items-center justify-between">
+<div class="flex items-center gap-md">
+<button class="p-2 rounded-full hover:bg-surface-container-highest transition-colors text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<div class="flex items-center gap-sm">
+<div class="relative w-10 h-10 rounded-full overflow-hidden border border-outline-variant">
+<img alt="AI Tutor Avatar" class="w-full h-full object-cover" data-alt="A highly detailed portrait of a friendly, professional AI avatar. The avatar is designed in a modern, clean 3D illustration style, appearing approachable and intelligent. Lighting is bright, soft, and even, set against a pristine white background. The color palette emphasizes deep indigo and soft white, reflecting a corporate yet modern educational aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy4N1VLnG_5eJmegCSOnA9W_ea1RlmVjHx9vAE7zufYPmfsAS3SNfIfS5OxPSZBaAvaDiLIsAkhddc0USoH_um8EQkPHbI6aJQB3xPUbGtkqYZ7lGUorRY3cKPwu6LYWVtAZbDGiR_quBDIGeIHwhrr29qV2aGDK--W1YuOTGPGpDIXmafN0MK7z7COnlRpD-urbIWeRZokMuvlXhpqLS_wkoCN40k2o6kpmWgbY0CDdwlG_AT50t2-eWEQJrlMOPNWvl7_E-1sWo"/>
+<!-- Online Indicator -->
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full border-2 border-surface"></div>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">FluentPath Tutor</h1>
+<p class="font-label-md text-label-md text-secondary">Online</p>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-highest transition-colors text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<main class="flex-1 overflow-y-auto chat-scroll p-margin-mobile md:p-lg flex flex-col gap-lg bg-surface-container-low max-w-container-max mx-auto w-full">
+<!-- Date Separator -->
+<div class="flex justify-center my-2">
+<span class="bg-surface-variant text-on-surface-variant font-label-md text-label-md px-3 py-1 rounded-full">Today, 10:42 AM</span>
+</div>
+<!-- AI Message -->
+<div class="flex items-start gap-sm max-w-[85%] md:max-w-[70%]">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 mt-1 border border-outline-variant hidden md:block">
+<img alt="AI Avatar" class="w-full h-full object-cover" data-alt="A small thumbnail portrait of a friendly, professional AI avatar. The avatar is designed in a modern, clean 3D illustration style, appearing approachable and intelligent. Bright, soft lighting on a white background. Indigo and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVGgdtfn_u7wnXmFAXww3mchH5x-h8yyLWCT20N49yU14iCxb7n3KDVfrYFssj3Ege-OyJY_AdE4ZctMcLWO749qF-1XVTzddVc7_G27BR-PFfe4pojESSXxMhXLu-r3rkf9ZY2jbBhpBe7eWsKJpVnNnhgX61ofPueIPogG2191PPeixueVAukwYTsgIDhbwvVzJOzUKMND-sI4ald6vxMnbv3MXfjUfPAR4ktpKtrN3a7CqTo6bH9QJntO8TOXqAoxtf-QhbdGI"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="bg-surface border border-outline-variant text-on-surface p-md rounded-2xl rounded-tl-sm shadow-sm">
+<p class="font-body-md text-body-md">Hola! Ready to practice some Spanish today? Let's start with something simple. How would you order a coffee in a cafe in Madrid?</p>
+</div>
+<span class="font-label-md text-label-md text-outline px-1">10:42 AM</span>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-start justify-end gap-sm max-w-[85%] md:max-w-[70%] self-end">
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary text-on-primary p-md rounded-2xl rounded-tr-sm shadow-sm">
+<p class="font-body-md text-body-md">Uh, un café por favor?</p>
+</div>
+<span class="font-label-md text-label-md text-outline px-1">10:43 AM</span>
+</div>
+</div>
+<!-- AI Message (Feedback & Expansion) -->
+<div class="flex items-start gap-sm max-w-[85%] md:max-w-[70%]">
+<div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 mt-1 border border-outline-variant hidden md:block">
+<img alt="AI Avatar" class="w-full h-full object-cover" data-alt="A small thumbnail portrait of a friendly, professional AI avatar. Modern, clean 3D illustration style. Bright, soft lighting on a white background. Indigo and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARdrNxeESfgvi40VtwEWDB07iPbLPJwmhstW6oYK2Dc8lsVlqYrg55tUEbwpyPPaMjDmN_a_JTQxGWsvOW-SKmX-H_qmFlsmILLofoikxK51-hDq6BG_QStURAB4cMnUlPeLd_Bzy8iBxq9Sf7JB0uJeLyGJoMxIBQ41SnFbh7S99Iz-9wH402TdKIsXDn1fnfiu8QOk8eqXXDvE-s8HQndDwWGg0XPjXDSbK8J4-LBbsmFPwSchV-bkDicg2TnAW4d7j5GeFWqXs"/>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<div class="bg-surface border border-outline-variant text-on-surface p-md rounded-2xl rounded-tl-sm shadow-sm w-full">
+<p class="font-body-md text-body-md mb-3">That works! "Un café, por favor" is perfectly acceptable and understood everywhere.</p>
+<div class="bg-surface-container p-sm rounded-lg border border-outline-variant/30 mb-3">
+<p class="font-body-sm text-body-sm text-on-surface">If you want to sound more native, you might specify the type of coffee. For example, a coffee with milk is <strong class="text-primary font-semibold">un café con leche</strong>.</p>
+</div>
+<p class="font-body-md text-body-md">Would you like to try ordering a 'café con leche' and asking for the bill?</p>
+</div>
+<span class="font-label-md text-label-md text-outline px-1">10:44 AM</span>
+</div>
+</div>
+<!-- Push empty space so input stays at bottom if content is short -->
+<div class="mt-auto"></div>
+</main>
+<!-- Bottom Input Area (Fixed) -->
+<div class="flex-shrink-0 bg-surface border-t border-outline-variant shadow-lg z-20">
+<!-- Suggested Chips -->
+<div class="px-margin-mobile md:px-lg py-sm flex gap-sm overflow-x-auto no-scrollbar whitespace-nowrap bg-surface-container-lowest">
+<button class="flex items-center gap-1 bg-surface-container-high hover:bg-surface-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-full border border-outline-variant transition-colors">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">psychology</span>
+                Explain this grammar rule
+            </button>
+<button class="flex items-center gap-1 bg-surface-container-high hover:bg-surface-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-full border border-outline-variant transition-colors">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">record_voice_over</span>
+                Give me an example
+            </button>
+<button class="flex items-center gap-1 bg-surface-container-high hover:bg-surface-variant text-on-surface-variant font-label-md text-label-md px-4 py-2 rounded-full border border-outline-variant transition-colors">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">translate</span>
+                Translate to English
+            </button>
+</div>
+<!-- Input Box -->
+<div class="px-margin-mobile md:px-lg py-md pb-6 md:pb-md flex items-end gap-sm max-w-container-max mx-auto w-full">
+<button class="p-3 text-on-surface-variant hover:text-primary transition-colors flex-shrink-0 rounded-full hover:bg-surface-container-highest">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">add_circle</span>
+</button>
+<div class="flex-1 bg-surface-container rounded-2xl border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all flex items-end min-h-[56px] py-1 px-2 relative">
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none max-h-32 min-h-[40px] font-body-md text-body-md text-on-surface placeholder:text-outline py-2 px-2 overflow-y-auto" oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px'" placeholder="Type your response..." rows="1"></textarea>
+<!-- Microphone Button (Inside Input) -->
+<button class="p-2 mb-1 mr-1 text-primary hover:bg-primary-container hover:text-on-primary-container rounded-full transition-colors flex-shrink-0 flex items-center justify-center relative group" id="mic-btn">
+<span class="material-symbols-outlined group-[.recording]:hidden" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="material-symbols-outlined hidden group-[.recording]:block text-error" style="font-variation-settings: 'FILL' 1;">stop_circle</span>
+<div class="hidden group-[.recording]:block recording-pulse"></div>
+</button>
+</div>
+<button class="p-3 bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container rounded-full shadow-sm transition-transform active:scale-95 flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple Mic Toggle Interaction
+        const micBtn = document.getElementById('mic-btn');
+        micBtn.addEventListener('click', () => {
+            micBtn.classList.toggle('recording');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Speaking Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-variant": "#d3e4fe",
+                    "surface-container-highest": "#d3e4fe",
+                    "on-primary-container": "#dad7ff",
+                    "surface": "#f8f9ff",
+                    "inverse-primary": "#c3c0ff",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-tertiary-fixed": "#2a1700",
+                    "surface-container-high": "#dce9ff",
+                    "surface-bright": "#f8f9ff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "on-background": "#0b1c30",
+                    "inverse-surface": "#213145",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-container": "#ffd4a4",
+                    "secondary-container": "#6cf8bb",
+                    "on-primary-fixed": "#0f0069",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-tint": "#4d44e3",
+                    "tertiary-fixed": "#ffddb8",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "tertiary-container": "#885500",
+                    "outline-variant": "#c7c4d8",
+                    "error": "#ba1a1a",
+                    "background": "#f8f9ff",
+                    "on-surface-variant": "#464555",
+                    "surface-container": "#e5eeff",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-container": "#00714d",
+                    "surface-dim": "#cbdbf5",
+                    "primary": "#3525cd",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "primary-container": "#4f46e5",
+                    "on-secondary-fixed": "#002113",
+                    "on-surface": "#0b1c30",
+                    "tertiary": "#684000",
+                    "surface-container-low": "#eff4ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary": "#006c49",
+                    "error-container": "#ffdad6",
+                    "outline": "#777587"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "container-max": "1280px",
+                    "md": "16px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "3xl": "64px",
+                    "xl": "32px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "2xl": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim font-headline-md text-headline-md shadow-sm docked full-width top-0 w-full z-10 flex justify-between items-center px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full hidden md:block">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">FluentPath</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container dark:hover:bg-surface-container-highest transition-colors cursor-pointer active:scale-95 transition-transform p-2 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0 cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a student in a modern, brightly lit academic setting. The person is looking directly at the camera with a subtle, confident smile. The background is a blurred university library with clean, neutral tones and soft lighting, creating a focused and studious atmosphere. The overall style is clean, corporate, and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxMgUE_e2Qaar99268gKYEktAbgGCzOerRhVhpKIwGvkegSSAWS5TZb7LhUcEjwLzbVn24AsTWC7y5sd118WT29hJX6U2fMt3ssRWxJ-H6yPeLwiANgiHpYkw5mMuLpMsUK0R2lTdEuqg-Q-BJmw4AgPY3UceEr0EShUlRNe8c-i-jerPAw9q8FCvJ6eSRENPc6BrUXE9JTRQ-6OLfhjaHkPSKCilkpHEj56L_E_-JixqzfALBTVtDSWyNOZ6J2R-AVz7plpPJuAM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-margin-mobile md:p-lg w-full max-w-3xl mx-auto mb-20 md:mb-0">
+<!-- Task Header -->
+<div class="text-center mb-8">
+<span class="inline-block bg-surface-container text-primary font-label-md text-label-md px-3 py-1 rounded-full mb-4 uppercase tracking-wider">IELTS Part 2 Simulation</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background mb-2">Describe a person you admire.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">You should say who this person is, how you know them, and explain why you admire them.</p>
+</div>
+<!-- Studio Interface -->
+<div class="w-full bg-surface dark:bg-inverse-surface rounded-xl border border-outline-variant shadow-sm p-6 md:p-8 flex flex-col gap-6 relative overflow-hidden">
+<!-- Preparation Phase (Active initially for demo) -->
+<div class="flex flex-col gap-4" id="prep-phase">
+<div class="flex justify-between items-center mb-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Preparation Time</span>
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">timer</span>
+<span class="font-headline-md text-headline-md font-bold" id="prep-timer">00:59</span>
+</div>
+</div>
+<div class="relative">
+<label class="sr-only" for="notes">Your Notes</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md text-body-md text-on-surface placeholder-on-surface-variant focus:ring-2 focus:ring-primary focus:border-primary transition-all resize-none" id="notes" placeholder="Jot down your keywords here..." rows="4"></textarea>
+<div class="absolute bottom-3 right-3 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm align-middle mr-1">edit_note</span>Notes
+                    </div>
+</div>
+<button class="mt-4 w-full md:w-auto self-center bg-primary text-on-primary hover:bg-primary-container active:scale-95 transition-all py-3 px-8 rounded-full font-headline-sm text-headline-sm flex items-center gap-2 justify-center" id="start-recording-btn">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
+                    Start Recording Now
+                </button>
+</div>
+<!-- Recording Phase (Hidden initially) -->
+<div class="hidden flex flex-col items-center gap-8 py-4" id="recording-phase">
+<!-- Audio Visualizer Mock -->
+<div class="w-full h-24 flex items-center justify-center gap-1 opacity-50">
+<div class="w-2 h-4 bg-primary rounded-full animate-[pulse_1s_ease-in-out_infinite]"></div>
+<div class="w-2 h-8 bg-primary rounded-full animate-[pulse_1.2s_ease-in-out_infinite_0.1s]"></div>
+<div class="w-2 h-12 bg-primary rounded-full animate-[pulse_0.9s_ease-in-out_infinite_0.2s]"></div>
+<div class="w-2 h-6 bg-primary rounded-full animate-[pulse_1.1s_ease-in-out_infinite_0.3s]"></div>
+<div class="w-2 h-16 bg-primary rounded-full animate-[pulse_0.8s_ease-in-out_infinite_0.4s]"></div>
+<div class="w-2 h-10 bg-primary rounded-full animate-[pulse_1.3s_ease-in-out_infinite_0.5s]"></div>
+<div class="w-2 h-4 bg-primary rounded-full animate-[pulse_1s_ease-in-out_infinite_0.6s]"></div>
+</div>
+<div class="text-center">
+<div class="font-display-lg text-display-lg font-bold text-on-surface mb-2" id="rec-timer">00:00</div>
+<div class="font-body-md text-body-md text-on-surface-variant">/ 02:00</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="w-14 h-14 rounded-full border-2 border-outline-variant text-on-surface-variant flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="w-20 h-20 rounded-full bg-error text-on-error flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all ring-4 ring-error/20">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">stop</span>
+</button>
+<button class="w-14 h-14 rounded-full border-2 border-outline-variant text-on-surface-variant flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">restart_alt</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden bg-surface-container-low dark:bg-inverse-surface text-primary dark:text-primary-fixed-dim font-label-md text-label-md border-t border-outline-variant dark:border-outline shadow-lg fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-2 pt-1 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Grammar</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-fixed-dim text-on-secondary-container dark:text-on-secondary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<span>Practice</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined">translate</span>
+<span>Vocabulary</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim active:scale-90 transition-all duration-200 p-2" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span>More</span>
+</a>
+</nav>
+<script>
+        // Simple mock interaction for the simulation
+        document.getElementById('start-recording-btn').addEventListener('click', function() {
+            document.getElementById('prep-phase').classList.add('hidden');
+            document.getElementById('recording-phase').classList.remove('hidden');
+            
+            // Simple timer mock
+            let seconds = 0;
+            const recTimer = document.getElementById('rec-timer');
+            setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                recTimer.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        });
+    </script>
+</body></html>

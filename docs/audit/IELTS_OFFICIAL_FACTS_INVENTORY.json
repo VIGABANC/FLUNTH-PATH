@@ -1,0 +1,374 @@
+{
+  "generatedAt": "2026-07-03",
+  "verificationDate": "2026-07-03",
+  "tooling": {
+    "firecrawl": {
+      "requested": true,
+      "available": false,
+      "limitation": "No Firecrawl Search, Map, Scrape, Crawl or Interact tool is installed or callable in this Codex session."
+    },
+    "webVerification": {
+      "used": true,
+      "scope": "Approved public official IELTS pages only. Factual metadata was collected; no official questions, passages, audio, visuals, model answers or descriptor tables were copied."
+    }
+  },
+  "rightsPolicy": {
+    "status": "REFERENCE_ONLY",
+    "decision": "Official IELTS sources may be cited for factual format metadata, public URLs, criterion names and rights evidence only. FluentPath must not copy, republish, modify or store official IELTS test content, descriptors, recordings, images, marks or sample answers.",
+    "sourceUrl": "https://ielts.org/legal/ielts-copyright-and-trade-mark-statement"
+  },
+  "sources": [
+    {
+      "id": "ielts-test-types",
+      "url": "https://ielts.org/take-a-test/test-types",
+      "publisher": "IELTS",
+      "category": "test_types",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "Academic and General Training share Listening and Speaking.",
+        "Academic and General Training differ in Reading and Writing."
+      ]
+    },
+    {
+      "id": "ielts-academic-test",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+      "publisher": "IELTS",
+      "category": "academic_format",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "Academic has Listening, Reading, Writing and Speaking.",
+        "Listening is approximately 30 minutes.",
+        "Reading is 60 minutes.",
+        "Writing is 60 minutes.",
+        "Speaking is 11-14 minutes."
+      ]
+    },
+    {
+      "id": "ielts-general-training-test",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-general-training-test",
+      "publisher": "IELTS",
+      "category": "general_training_format",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "General Training uses shared Listening and Speaking with Academic.",
+        "General Training Reading and Writing are different from Academic."
+      ]
+    },
+    {
+      "id": "ielts-listening-format",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-listening",
+      "publisher": "IELTS",
+      "category": "listening_format",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "Listening has 4 parts.",
+        "Listening has 40 questions.",
+        "Each correct Listening answer receives 1 mark.",
+        "Listening question types include multiple choice, matching, plan/map/diagram labelling and completion-style tasks."
+      ]
+    },
+    {
+      "id": "ielts-scoring-detail",
+      "url": "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail",
+      "publisher": "IELTS",
+      "category": "scoring",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "Overall IELTS band score is the average of four section band scores rounded to the nearest half band.",
+        "A .25 average rounds up to the next half band.",
+        "A .75 average rounds up to the next whole band.",
+        "Listening and Reading contain 40 questions scored with 1 mark per correct answer and converted to whole or half bands."
+      ]
+    },
+    {
+      "id": "ielts-writing-resources",
+      "url": "https://ielts.org/take-a-test/preparation-resources/writing-test-resources",
+      "publisher": "IELTS",
+      "category": "writing_assessment",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "Writing criteria names include Task Achievement or Task Response, Coherence and Cohesion, Lexical Resource, and Grammatical Range and Accuracy.",
+        "Writing Task 1 minimum is 150 words and suggested time is about 20 minutes.",
+        "Writing Task 2 minimum is 250 words and suggested time is about 40 minutes.",
+        "Task 2 carries more weight than Task 1."
+      ]
+    },
+    {
+      "id": "ielts-online",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-online",
+      "publisher": "IELTS",
+      "category": "delivery_mode",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "IELTS Online is an Academic test delivery mode.",
+        "IELTS Online has the same Academic format, scoring and timing as Academic on paper or computer.",
+        "IELTS Online is not accepted for immigration purposes."
+      ]
+    },
+    {
+      "id": "ielts-ukvi",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration",
+      "publisher": "IELTS",
+      "category": "ukvi",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "UKVI Life Skills A1, A2 and B1 are Listening and Speaking pass/fail tests.",
+        "UKVI four-skill routes use Listening, Reading, Writing and Speaking with IELTS band-score requirements."
+      ]
+    },
+    {
+      "id": "ielts-life-skills-format",
+      "url": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test/life-skills-test-format-in-detail",
+      "publisher": "IELTS",
+      "category": "life_skills",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "Life Skills is taken with an examiner and one other test taker.",
+        "Life Skills takes around 20 minutes.",
+        "Life Skills tasks reflect everyday speaking and listening communication."
+      ]
+    },
+    {
+      "id": "ielts-preparation-resources",
+      "url": "https://ielts.org/take-a-test/preparation-resources",
+      "publisher": "IELTS",
+      "category": "public_resources",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "IELTS publishes official preparation resources and sample question pages."
+      ]
+    },
+    {
+      "id": "ielts-sample-questions",
+      "url": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions",
+      "publisher": "IELTS",
+      "category": "public_resources",
+      "rightsStatus": "REFERENCE_ONLY",
+      "approved": true,
+      "factsUsed": [
+        "IELTS publishes official sample test question pages; FluentPath records links only and does not copy sample content."
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "academic",
+      "code": "ACADEMIC",
+      "name": "IELTS Academic",
+      "purpose": "Academic and higher-education oriented English-language assessment practice metadata.",
+      "deliveryModes": ["paper", "computer", "online"],
+      "skills": ["LISTENING", "READING", "WRITING", "SPEAKING"],
+      "scoringType": "band_1_9",
+      "scoreRange": "0-9 whole and half bands",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    },
+    {
+      "id": "general-training",
+      "code": "GENERAL_TRAINING",
+      "name": "IELTS General Training",
+      "purpose": "General, work and migration oriented English-language assessment practice metadata.",
+      "deliveryModes": ["paper", "computer"],
+      "skills": ["LISTENING", "READING", "WRITING", "SPEAKING"],
+      "scoringType": "band_1_9",
+      "scoreRange": "0-9 whole and half bands",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-general-training-test",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    },
+    {
+      "id": "ukvi-academic",
+      "code": "UKVI_ACADEMIC",
+      "name": "IELTS for UKVI Academic",
+      "purpose": "UK visa and immigration secure-test-centre relationship metadata for Academic practice.",
+      "deliveryModes": ["approved_test_centre"],
+      "skills": ["LISTENING", "READING", "WRITING", "SPEAKING"],
+      "scoringType": "band_1_9",
+      "scoreRange": "0-9 whole and half bands",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    },
+    {
+      "id": "ukvi-general-training",
+      "code": "UKVI_GENERAL_TRAINING",
+      "name": "IELTS for UKVI General Training",
+      "purpose": "UK visa and immigration secure-test-centre relationship metadata for General Training practice.",
+      "deliveryModes": ["approved_test_centre"],
+      "skills": ["LISTENING", "READING", "WRITING", "SPEAKING"],
+      "scoringType": "band_1_9",
+      "scoreRange": "0-9 whole and half bands",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    },
+    {
+      "id": "life-skills-a1",
+      "code": "LIFE_SKILLS_A1",
+      "name": "IELTS for UKVI Life Skills A1",
+      "purpose": "Speaking and Listening pass/fail practice metadata for A1 UKVI Life Skills contexts.",
+      "deliveryModes": ["approved_test_centre"],
+      "skills": ["LISTENING", "SPEAKING"],
+      "scoringType": "pass_fail",
+      "scoreRange": "Pass/Fail",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    },
+    {
+      "id": "life-skills-a2",
+      "code": "LIFE_SKILLS_A2",
+      "name": "IELTS for UKVI Life Skills A2",
+      "purpose": "Speaking and Listening pass/fail practice metadata for A2 UKVI Life Skills contexts.",
+      "deliveryModes": ["approved_test_centre"],
+      "skills": ["LISTENING", "SPEAKING"],
+      "scoringType": "pass_fail",
+      "scoreRange": "Pass/Fail",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    },
+    {
+      "id": "life-skills-b1",
+      "code": "LIFE_SKILLS_B1",
+      "name": "IELTS for UKVI Life Skills B1",
+      "purpose": "Speaking and Listening pass/fail practice metadata for B1 UKVI Life Skills contexts.",
+      "deliveryModes": ["approved_test_centre"],
+      "skills": ["LISTENING", "SPEAKING"],
+      "scoringType": "pass_fail",
+      "scoreRange": "Pass/Fail",
+      "officialUrl": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test",
+      "preparationUrl": "https://ielts.org/take-a-test/preparation-resources",
+      "sampleResourceUrl": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/life-skills-sample-questions",
+      "active": true,
+      "rightsStatus": "REFERENCE_ONLY",
+      "lastVerifiedDate": "2026-07-03"
+    }
+  ],
+  "sections": [
+    {
+      "skill": "LISTENING",
+      "sharedBy": ["ACADEMIC", "GENERAL_TRAINING"],
+      "durationMinutes": 30,
+      "parts": 4,
+      "questionCount": 40,
+      "scoring": "1 mark per correct answer; converted to IELTS whole/half band scale.",
+      "sourceIds": ["ielts-academic-test", "ielts-listening-format", "ielts-scoring-detail"]
+    },
+    {
+      "skill": "READING",
+      "sharedBy": [],
+      "durationMinutes": 60,
+      "parts": 3,
+      "questionCount": 40,
+      "scoring": "1 mark per correct answer; converted to IELTS whole/half band scale.",
+      "sourceIds": ["ielts-academic-test", "ielts-scoring-detail"]
+    },
+    {
+      "skill": "WRITING",
+      "durationMinutes": 60,
+      "taskCount": 2,
+      "task1MinimumWords": 150,
+      "task2MinimumWords": 250,
+      "task1SuggestedMinutes": 20,
+      "task2SuggestedMinutes": 40,
+      "scoring": "Task 1 and Task 2 are assessed independently; Task 2 carries more weight.",
+      "sourceIds": ["ielts-academic-test", "ielts-writing-resources"]
+    },
+    {
+      "skill": "SPEAKING",
+      "durationMinutesRange": [11, 14],
+      "partCount": 3,
+      "sharedBy": ["ACADEMIC", "GENERAL_TRAINING"],
+      "sourceIds": ["ielts-academic-test", "ielts-general-training-test"]
+    }
+  ],
+  "writingCriteriaNames": [
+    "Task Achievement",
+    "Task Response",
+    "Coherence and Cohesion",
+    "Lexical Resource",
+    "Grammatical Range and Accuracy"
+  ],
+  "speakingCriteriaNames": [
+    "Fluency and Coherence",
+    "Lexical Resource",
+    "Grammatical Range and Accuracy",
+    "Pronunciation"
+  ],
+  "questionTypes": {
+    "listening": [
+      "multiple choice - one answer",
+      "multiple choice - multiple answers",
+      "matching",
+      "plan labelling",
+      "map labelling",
+      "diagram labelling",
+      "form completion",
+      "note completion",
+      "table completion",
+      "flow-chart completion",
+      "summary completion",
+      "sentence completion",
+      "short-answer questions"
+    ],
+    "academicReading": [
+      "multiple choice",
+      "identifying information - True/False/Not Given",
+      "identifying writer views - Yes/No/Not Given",
+      "matching information",
+      "matching headings",
+      "matching features",
+      "matching sentence endings",
+      "sentence completion",
+      "summary completion",
+      "note completion",
+      "table completion",
+      "flow-chart completion",
+      "diagram-label completion",
+      "short-answer questions"
+    ],
+    "generalTrainingReading": [
+      "multiple choice",
+      "identifying information - True/False/Not Given",
+      "matching information",
+      "matching headings",
+      "matching features",
+      "sentence completion",
+      "summary completion",
+      "note completion",
+      "table completion",
+      "flow-chart completion",
+      "short-answer questions"
+    ]
+  }
+}

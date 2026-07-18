@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - IELTS Locked Exam Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#885500",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-fixed": "#0f0069",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "primary": "#3525cd",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface-variant": "#464555",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#006c49",
+                        "surface-dim": "#cbdbf5",
+                        "primary-container": "#4f46e5",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-background": "#0b1c30",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-container": "#00714d",
+                        "tertiary": "#684000",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffddb8",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "outline-variant": "#c7c4d8",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-high": "#dce9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom styles for disabled/locked exam feel */
+        .exam-locked-bg {
+            background-color: #0b1c30; /* Using on-background for a dark, secure feel */
+        }
+        .exam-locked-surface {
+            background-color: #1a2b42; /* Slightly lighter than background */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="exam-locked-bg text-on-primary min-h-screen flex flex-col font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar - Locked Exam Mode Variant -->
+<!-- Suppressed standard navigation due to transactional/focused nature of Exam Mode -->
+<header class="fixed top-0 w-full z-50 bg-error dark:bg-error-container border-b border-error dark:border-error-container shadow-sm flex justify-between items-center px-margin-mobile md:px-lg h-16 max-w-container-max mx-auto" role="banner">
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md text-on-error dark:text-on-error-container font-bold tracking-tight">FluentPath</span>
+<span class="bg-on-error dark:bg-on-error-container text-error dark:text-error-container font-label-md text-label-md px-2 py-1 rounded-sm uppercase tracking-wider ml-md hidden sm:inline-block">Exam Mode</span>
+</div>
+<!-- Persistent Countdown Timer -->
+<div aria-label="Time Remaining" class="flex items-center gap-xs bg-on-error/20 dark:bg-on-error-container/20 px-sm py-xs rounded-lg">
+<span class="material-symbols-outlined text-on-error dark:text-on-error-container" style="font-variation-settings: 'FILL' 0;">timer</span>
+<span class="font-headline-sm text-headline-sm text-on-error dark:text-on-error-container font-mono tracking-widest" id="exam-timer">59:42</span>
+</div>
+<div aria-hidden="true" class="flex items-center gap-sm opacity-50 cursor-not-allowed" title="Notifications disabled during exam">
+<span class="material-symbols-outlined text-on-error dark:text-on-error-container" data-icon="notifications_off" style="font-variation-settings: 'FILL' 0;">notifications_off</span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-3xl px-margin-mobile md:px-lg max-w-3xl mx-auto w-full flex flex-col gap-lg focus:outline-none" role="main" tabindex="-1">
+<!-- Exam Instructions / Context -->
+<section class="exam-locked-surface p-lg rounded-xl shadow-lg border border-outline-variant/20">
+<h1 class="font-headline-md text-headline-md text-on-primary mb-sm">IELTS Reading Practice Test 1</h1>
+<p class="font-body-md text-body-md text-outline-variant">Section 1: Questions 1-13. Read the passage carefully and answer the questions that follow.</p>
+</section>
+<!-- Reading Passage Area -->
+<section class="exam-locked-surface p-lg rounded-xl shadow-lg border border-outline-variant/20 overflow-y-auto max-h-[442px] relative custom-scrollbar">
+<!-- Helper Tools Toolbar (Disabled) -->
+<div class="sticky top-0 right-0 flex justify-end gap-sm mb-md p-sm bg-exam-locked-surface/90 backdrop-blur-sm border-b border-outline-variant/10">
+<button aria-disabled="true" class="flex items-center gap-xs px-sm py-xs rounded-md bg-surface-variant/10 text-outline cursor-not-allowed opacity-50" title="Tutor disabled during exam">
+<span class="material-symbols-outlined text-[18px]" data-icon="school">school</span>
+<span class="font-label-md text-label-md hidden sm:inline">Tutor</span>
+</button>
+<button aria-disabled="true" class="flex items-center gap-xs px-sm py-xs rounded-md bg-surface-variant/10 text-outline cursor-not-allowed opacity-50" title="Translate disabled during exam">
+<span class="material-symbols-outlined text-[18px]" data-icon="translate">translate</span>
+<span class="font-label-md text-label-md hidden sm:inline">Translate</span>
+</button>
+<button aria-disabled="true" class="flex items-center gap-xs px-sm py-xs rounded-md bg-surface-variant/10 text-outline cursor-not-allowed opacity-50" title="Dictionary disabled during exam">
+<span class="material-symbols-outlined text-[18px]" data-icon="menu_book">menu_book</span>
+<span class="font-label-md text-label-md hidden sm:inline">Dictionary</span>
+</button>
+</div>
+<div class="prose prose-invert max-w-none font-body-lg text-body-lg text-on-primary/90 leading-relaxed space-y-md">
+<h2 class="font-headline-sm text-headline-sm text-primary-fixed">The History of the Tortoise</h2>
+<p>If you go back far enough, everything lived in the sea. At various points in evolutionary history, enterprising individuals within many different animal groups moved out onto the land, sometimes even to the most parched deserts, taking their own private seawater with them in blood and cellular fluids. In addition to the reptiles, birds, mammals and insects which we see all around us, other groups that have succeeded out of water include scorpions, snails, crustaceans such as woodlice and land crabs, millipedes and centipedes, spiders and various worms.</p>
+<p>And we mustn't forget the plants, without whose prior invasion of the land none of the other migrations could have happened. Moving from water to land involved a major redesign of every aspect of life, including breathing and reproduction.</p>
+<p>Nevertheless, a good number of thoroughgoing land animals later turned around, abandoned their hard-earned terrestrial re-tooling, and returned to the water again. Seals have only gone part way back. They show us what the intermediates might have been like, on the way to extreme cases such as whales and dugongs.</p>
+</div>
+</section>
+<!-- Question Area -->
+<section class="exam-locked-surface p-lg rounded-xl shadow-lg border border-outline-variant/20">
+<div class="mb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary-fixed mb-xs">Questions 1-3</h3>
+<p class="font-body-sm text-body-sm text-outline-variant italic">Answer the questions below. Choose NO MORE THAN TWO WORDS from the passage for each answer.</p>
+</div>
+<form class="space-y-lg">
+<!-- Question 1 -->
+<div class="flex flex-col gap-sm">
+<label class="font-body-md text-body-md text-on-primary" for="q1">1. What had to transfer onto land before animals could migrate?</label>
+<input autocomplete="off" class="bg-surface-variant/10 border border-outline-variant/50 text-on-primary rounded-md px-md py-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed focus:border-transparent font-body-md text-body-md w-full max-w-md transition-shadow" id="q1" name="q1" placeholder="Type your answer here" spellcheck="false" type="text"/>
+</div>
+<!-- Question 2 -->
+<div class="flex flex-col gap-sm">
+<label class="font-body-md text-body-md text-on-primary" for="q2">2. Which aspects of animal life had to undergo a major redesign?</label>
+<input autocomplete="off" class="bg-surface-variant/10 border border-outline-variant/50 text-on-primary rounded-md px-md py-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed focus:border-transparent font-body-md text-body-md w-full max-w-md transition-shadow" id="q2" name="q2" placeholder="Type your answer here" spellcheck="false" type="text"/>
+</div>
+<!-- Question 3 -->
+<div class="flex flex-col gap-sm">
+<label class="font-body-md text-body-md text-on-primary" for="q3">3. Which animals represent a partial return to marine life?</label>
+<input autocomplete="off" class="bg-surface-variant/10 border border-outline-variant/50 text-on-primary rounded-md px-md py-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed focus:border-transparent font-body-md text-body-md w-full max-w-md transition-shadow" id="q3" name="q3" placeholder="Type your answer here" spellcheck="false" type="text"/>
+</div>
+</form>
+</section>
+</main>
+<!-- Bottom Action Bar - Transactional/Linear Flow -->
+<footer class="fixed bottom-0 w-full z-50 bg-exam-locked-surface border-t border-outline-variant/20 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)] px-margin-mobile md:px-lg py-sm flex justify-between items-center max-w-container-max mx-auto">
+<div class="flex gap-sm">
+<!-- Pagination/Navigation within exam -->
+<button aria-label="Previous Section" class="px-md py-sm bg-surface-variant/10 hover:bg-surface-variant/20 text-on-primary rounded-lg font-label-md text-label-md flex items-center gap-xs transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+<span class="hidden sm:inline">Previous</span>
+</button>
+<button aria-label="Next Section" class="px-md py-sm bg-surface-variant/10 hover:bg-surface-variant/20 text-on-primary rounded-lg font-label-md text-label-md flex items-center gap-xs transition-colors">
+<span class="hidden sm:inline">Next</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<button aria-label="Finish Attempt" class="px-lg py-sm bg-error hover:bg-error/90 text-on-error dark:bg-error-container dark:text-on-error-container dark:hover:bg-error-container/90 rounded-full font-label-md text-label-md uppercase tracking-wider shadow-md transition-transform active:scale-95 flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="task_alt">task_alt</span>
+            Finish Attempt
+        </button>
+</footer>
+<script>
+        // Simple timer logic for demonstration
+        document.addEventListener('DOMContentLoaded', () => {
+            const timerElement = document.getElementById('exam-timer');
+            let timeLeft = 59 * 60 + 42; // 59:42 in seconds
+
+            setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    const minutes = Math.floor(timeLeft / 60);
+                    const seconds = timeLeft % 60;
+                    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    // Add warning class if less than 5 minutes
+                    if (timeLeft < 300 && !timerElement.classList.contains('animate-pulse')) {
+                        timerElement.classList.add('animate-pulse', 'text-error-container');
+                    }
+                }
+            }, 1000);
+        });
+    </script>
+</body></html>

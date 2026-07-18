@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Master English with AI-Powered Precision</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-primary-container": "#dad7ff",
+                      "surface": "#f8f9ff",
+                      "inverse-primary": "#c3c0ff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-container-high": "#dce9ff",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-background": "#0b1c30",
+                      "inverse-surface": "#213145",
+                      "primary-fixed": "#e2dfff",
+                      "on-tertiary-container": "#ffd4a4",
+                      "secondary-container": "#6cf8bb",
+                      "on-primary-fixed": "#0f0069",
+                      "secondary-fixed-dim": "#4edea3",
+                      "surface-tint": "#4d44e3",
+                      "tertiary-fixed": "#ffddb8",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "tertiary-container": "#885500",
+                      "outline-variant": "#c7c4d8",
+                      "error": "#ba1a1a",
+                      "background": "#f8f9ff",
+                      "on-surface-variant": "#464555",
+                      "surface-container": "#e5eeff",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-secondary-container": "#00714d",
+                      "surface-dim": "#cbdbf5",
+                      "primary": "#3525cd",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "primary-container": "#4f46e5",
+                      "on-secondary-fixed": "#002113",
+                      "on-surface": "#0b1c30",
+                      "tertiary": "#684000",
+                      "surface-container-low": "#eff4ff",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary": "#006c49",
+                      "error-container": "#ffdad6",
+                      "outline": "#777587"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "container-max": "1280px",
+                      "md": "16px",
+                      "gutter": "24px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "base": "4px",
+                      "2xl": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Header (Public Navigation) -->
+<header class="bg-surface shadow-sm sticky top-0 z-50 w-full py-4">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">
+                    language
+                </span>
+<span class="font-headline-md text-headline-md font-bold text-primary">
+                    FluentPath
+                </span>
+</div>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Log In</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-body-md font-semibold hover:bg-primary-container transition-all active:scale-95 shadow-md">
+                    Sign Up
+                </button>
+</nav>
+<button class="md:hidden text-on-surface-variant p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative pt-20 pb-32 overflow-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-primary-container opacity-10 blur-3xl"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-secondary-container opacity-10 blur-3xl"></div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg grid md:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-6 text-center md:text-left">
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+                        Master English with <span class="text-primary relative inline-block">AI-Powered Precision<svg class="absolute w-full h-3 -bottom-1 left-0 text-secondary-container opacity-50" preserveaspectratio="none" viewbox="0 0 100 10"><path d="M0,5 Q50,10 100,5" fill="none" stroke="currentColor" stroke-width="4"></path></svg></span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto md:mx-0">
+                        Accelerate your language journey. FluentPath creates dynamic, personalized curriculums designed to help you achieve fluency and conquer IELTS goals faster.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-headline-sm text-headline-sm hover:bg-primary-container hover:shadow-lg transition-all active:scale-95 flex items-center justify-center gap-2">
+                            Get Started
+                            <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<button class="bg-surface text-primary border-2 border-primary px-8 py-4 rounded-xl font-headline-sm text-headline-sm hover:bg-surface-container transition-all active:scale-95">
+                            See How it Works
+                        </button>
+</div>
+<div class="flex items-center justify-center md:justify-start gap-4 mt-6">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A small, circular avatar portrait of a smiling female student wearing a light blue top, bright, high-key lighting, clean modern educational aesthetic, soft pastel background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxFVwWqgC79gil6YEfp_xbP9mYiRriESV71iW3l0eJpbNLCfYWvhHXyTSUl-pnMnyPUqXu7pDRTqvzV3A6w-gN-1n30u9Fa6Zl49r6tXu0R3IJpn-3mjrsALliuy_bShcQIBhqNB0Bd_mSjzUmC9rXeGRfBQrkhA4nakqfkUfqwxC5RIs5SsRJ7orVU6ds_7YvI1lMp9Tlonnc7SaSJEV236iUx_q2SQ4ank8RSfhUJ8ycMLQE6ZXqcFzzf_IKQDGTRcQ7NLZZsc8"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A small, circular avatar portrait of a young male professional looking confident, wearing a white shirt, bright, high-key lighting, clean modern educational aesthetic, soft pastel background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKOd92cfYMBmiHeZ-5Izc2H6F6Tt9lgWEehls9zYJvm1LVE1z3GQQ3E7R-hnay-bXiZPbthivEx79b_a89_F2nQLl0ilYUHPjsQLem3sG72z_wgFrvIleaHIqzrrYedPTtvzrj9ut3_mGqcWw0JefUMvdyKRlN9KGbLoT76OQ4O7n0IP8Arnj4eM4kIMoiejiRjrZNZM7xiSxCcVoDQLUDhcBzlg_dbZ3bAtXHikZE08eSxvC-fwmiWqCxwoKaELnyybTjO_pYMzw"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A small, circular avatar portrait of an older woman studying, wearing reading glasses, bright, high-key lighting, clean modern educational aesthetic, soft pastel background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOTXBFfCLDimHwke6aXWG6f2SaqtHnurKCZDv63ySr7DG7wM1LKyaPr_mBgTtSLe4fRQQJbZXAQpgi50oF4RM3tasE_qAPCKKMFU4KRkcxiWhwVO69HTnaRK0z-E19-WcFAzuooP_dgXn1Bs_HMpmRMLANjoqbIW-61RhFjU81Uu_H9rVRQFOqy5QjErBhCQ6D7B9tndr0RyI9NsYhKPschwW-Mkvl_UBCCWTiKUhDYzV0k5fFems9JFeRpicm9g1DcIOh_GS1LZc"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Join 10,000+ serious learners.</p>
+</div>
+</div>
+<div class="relative w-full h-[400px] md:h-[500px] rounded-2xl overflow-hidden shadow-2xl bg-surface border border-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A high-quality 3D render or clean isometric illustration of a sleek modern digital interface floating on a light background. The interface shows a dashboard with progress charts indicating English language learning, vibrant purple and green accents, very clean, bright lighting, tech-forward educational style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxJpwSES1UhOaD495WP96UiEgVa94FOhuFKlmeOGNvpkFFxcVCTtlJTDHjFTwmhQJCzxEjGyz1NMinwwUS4rnsAr1Ol0jdoyizHaRWXKs7OvLy5ZUrv2bv6ayCYt6-KqL554p_psyjWyF52J1wD5A-0qK3OpnBWd_TriMMHShoHrC9OEluDxO6VIQfZcWYcB3jrB8Gx9L5hPuVN0J5yssHa2p3wvL1h6npMSsBycMISBsOHXvzr2EW7VT1uRP_0-zez3IhpuDTAYI"/>
+<!-- Floating UI Element Mockup -->
+<div class="absolute bottom-8 left-8 bg-surface p-4 rounded-xl shadow-lg border border-surface-variant flex items-center gap-4 animate-[bounce_3s_infinite_ease-in-out]">
+<div class="bg-secondary-container p-2 rounded-full text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Grammar Goal</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">Target Reached!</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Highlights (Bento Grid Style) -->
+<section class="bg-surface-container-low py-24">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg">
+<div class="text-center mb-16">
+<h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-4">Engineered for Results</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Experience a new standard of language learning tailored entirely to your pace and goals.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="bg-surface p-8 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+<div class="w-14 h-14 bg-primary-container rounded-xl flex items-center justify-center text-on-primary-container mb-2">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">route</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Personalized Paths</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our AI evaluates your current level and continuously adapts lessons to target your specific weaknesses, ensuring no time is wasted.</p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface p-8 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+<div class="w-14 h-14 bg-secondary-container rounded-xl flex items-center justify-center text-on-secondary-container mb-2">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">IELTS Focus</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Dedicated modules simulating actual exam conditions. Get precise scoring predictions and strategies tailored for Band 8.0+.</p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface p-8 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+<div class="w-14 h-14 bg-tertiary-container rounded-xl flex items-center justify-center text-on-tertiary-container mb-2">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">forum</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Real-time AI Feedback</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Practice speaking and writing with instant corrections on pronunciation, grammar, and vocabulary nuances as you type or speak.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface text-inverse-on-surface py-12 mt-auto">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-lg flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-2xl" style="font-variation-settings: 'FILL' 1;">
+                    language
+                </span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary-fixed-dim">
+                    FluentPath
+                </span>
+</div>
+<div class="flex flex-wrap justify-center gap-6 font-body-sm text-body-sm text-outline-variant">
+<a class="hover:text-primary-fixed-dim transition-colors" href="#">About</a>
+<a class="hover:text-primary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary-fixed-dim transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary-fixed-dim transition-colors" href="#">Contact</a>
+</div>
+<p class="font-label-md text-label-md text-outline">
+                © 2023 FluentPath. All rights reserved.
+            </p>
+</div>
+</footer>
+</body></html>

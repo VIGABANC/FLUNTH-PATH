@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "project": "FluentPath",
+    "step": 3,
+    "skill": "secure-project-engineer",
+    "mode": "read-only full audit",
+    "date": "2026-07-02",
+    "standards": [
+      "OWASP ASVS 5.0.0",
+      "OWASP Top 10:2025",
+      "OWASP LLMSVS 2.0"
+    ],
+    "gate": "PASS WITH RECORDED RISKS",
+    "scannerLimitations": [
+      "No semgrep, CodeQL, gitleaks, trufflehog, osv-scanner, trivy or syft were available locally.",
+      "npm audit was the only locally available dependency scanner.",
+      "No live Supabase RLS, OAuth provider, storage bucket policy or production header verification was performed."
+    ]
+  },
+  "findings": [
+    {
+      "id": "SEC-001",
+      "title": "Grammar AI tutor renders AI-controlled message content as unsanitized HTML",
+      "status": "Confirmed",
+      "confidence": "High",
+      "severity": "High",
+      "priority": "P1",
+      "cwe": ["CWE-79"],
+      "owasp": ["OWASP Top 10:2025 Broken Access Control / Injection-adjacent output handling", "ASVS v5.0.0 Encoding and Sanitization", "LLMSVS output handling"],
+      "files": [
+        {
+          "path": "src/components/grammar/ai-tutor-panel.tsx",
+          "lineStart": 142,
+          "lineEnd": 146
+        },
+        {
+          "path": "src/app/api/academy/tutor/route.ts",
+          "lineStart": 32,
+          "lineEnd": 47
+        },
+        {
+          "path": "src/lib/grammar/ai.ts",
+          "lineStart": 122,
+          "lineEnd": 130
+        }
+      ],
+      "sourceToSink": "Authenticated learner question enters POST /api/academy/tutor, is sent to generateGrammarTutorReply, Gemini JSON response is returned as reply.response, and the browser renders msg.content via dangerouslySetInnerHTML after regex replacement only.",
+      "missingOrBypassedControl": "No contextual HTML encoding, sanitizer, safe Markdown renderer or CSP backstop protects this AI-generated and user-influenced content path.",
+      "preconditions": "Authenticated learner can open the grammar AI tutor. Exploitability depends on influencing model output or fallback/user-controlled message content to include HTML/JS-bearing markup.",
+      "impact": "Script execution in the learner's browser can read page data, perform actions as the user, or undermine trust in checkpoint/tutor workflows.",
+      "safeReproduction": "In a local test, render AiTutorPanel with an assistant message containing HTML such as an image tag with an event handler and verify React inserts it through dangerouslySetInnerHTML. Do not run against production users.",
+      "remediation": "Remove dangerouslySetInnerHTML. Render plain text with React text nodes and explicit newline handling, or use a vetted Markdown renderer configured to disallow raw HTML. Add tests that model output containing HTML is displayed as text.",
+      "regressionTest": "Component test for AiTutorPanel or a small formatter helper asserting '<img onerror=...>' appears escaped/textual and no dangerous element is present.",
+      "residualRisk": "AI output can still be misleading or policy-violating; keep structured validation, answer-leak guardrails and content moderation separate from output encoding."
+    },
+    {
+      "id": "SEC-002",
+      "title": "Admin Phase 10 audit, content, user and AI ops state is stored in process memory despite durable Prisma models",
+      "status": "Confirmed",
+      "confidence": "High",
+      "severity": "Medium",
+      "priority": "P1",
+      "cwe": ["CWE-778", "CWE-664"],
+      "owasp": ["OWASP Top 10:2025 Security Misconfiguration", "ASVS v5.0.0 Logging and Error Handling", "ASVS v5.0.0 Access Control"],
+      "files": [
+        {
+          "path": "src/lib/admin/phase10-audit.ts",
+          "lineStart": 17,
+          "lineEnd": 42
+        },
+        {
+          "path": "src/lib/admin/phase10-content.ts",
+          "lineStart": 45,
+          "lineEnd": 109
+        },
+        {
+          "path": "src/lib/admin/phase10-ai-ops.ts",
+          "lineStart": 60,
+          "lineEnd": 180
+        },
+        {
+          "path": "src/lib/admin/phase10-users.ts",
+          "lineStart": 23,
+          "lineEnd": 82
+        },
+        {
+          "path": "prisma/schema.prisma",
+          "lineStart": 2421,
+          "lineEnd": 2635
+        }
+      ],
+      "sourceToSink": "Admin API routes call service functions such as appendAudit, createDraftContent, upsertAiModelAlias and assignRole. Those functions mutate module-level arrays/maps, while the Prisma schema already defines admin_audit_logs, admin_content_items, ai_model_aliases and related durable tables.",
+      "missingOrBypassedControl": "Durable write path and durable audit evidence for privileged operations are not used by the Phase 10 service layer.",
+      "preconditions": "Authenticated admin/editor/reviewer uses Phase 10 routes. A server restart, multiple server instances or deployment recycle drops or diverges the privileged state.",
+      "impact": "Privileged actions can be lost from the audit trail, role/content workflow state can diverge across instances, and incident reconstruction becomes unreliable.",
+      "safeReproduction": "In local tests, call a Phase 10 mutation, then clear/reload module state or restart the dev server and observe that in-memory audit/content/user/AI ops state is gone while durable tables remain unused.",
+      "remediation": "Move Phase 10 audit, content, user workflow and AI ops operations to Prisma-backed tables already present in schema. Keep in-memory helpers only as test doubles if needed.",
+      "regressionTest": "Route/service tests that create admin actions, query via a fresh Prisma-backed service instance and verify audit/content/role/AI ops data persists and is scoped by permission.",
+      "residualRisk": "True tamper-evident audit trails and external log shipping are still deployment concerns beyond local persistence."
+    },
+    {
+      "id": "SEC-003",
+      "title": "Application has no explicit security headers or CSP in Next.js configuration",
+      "status": "Confirmed",
+      "confidence": "High",
+      "severity": "Medium",
+      "priority": "P1",
+      "cwe": ["CWE-693", "CWE-1021"],
+      "owasp": ["OWASP Top 10:2025 Security Misconfiguration", "ASVS v5.0.0 Client-side Security"],
+      "files": [
+        {
+          "path": "next.config.ts",
+          "lineStart": 1,
+          "lineEnd": 7
+        }
+      ],
+      "sourceToSink": "All HTTP responses are served without application-defined headers such as Content-Security-Policy, X-Frame-Options/frame-ancestors, Referrer-Policy, X-Content-Type-Options and Permissions-Policy.",
+      "missingOrBypassedControl": "No framework-level security header policy is configured.",
+      "preconditions": "Any user visits the application. Risk increases when combined with client-side XSS or embedded/clickjacking contexts.",
+      "impact": "Browser hardening is weaker, XSS blast radius is larger, MIME sniffing/clickjacking defenses are absent from app config, and referrer data may leak more than intended.",
+      "safeReproduction": "Run the app locally and inspect response headers for a page route; confirm the app does not set the listed headers.",
+      "remediation": "Add Next.js headers() configuration with strict but compatible defaults. Include a staged CSP that permits required Supabase, storage and AI/media endpoints only where needed.",
+      "regressionTest": "Integration or unit test that calls the Next config headers function and asserts required header names and baseline directives exist.",
+      "residualRisk": "Final CSP may need deployment-domain tuning and report-only telemetry before strict production enforcement."
+    },
+    {
+      "id": "SEC-004",
+      "title": "AI and high-cost routes lack shared durable rate limits and quota enforcement",
+      "status": "Likely",
+      "confidence": "Medium",
+      "severity": "Medium",
+      "priority": "P1",
+      "cwe": ["CWE-770", "CWE-400"],
+      "owasp": ["OWASP Top 10:2025 Security Misconfiguration", "LLMSVS model operation and monitoring"],
+      "files": [
+        {
+          "path": "src/lib/analytics/tutor.ts",
+          "lineStart": 5,
+          "lineEnd": 39
+        },
+        {
+          "path": "src/app/api/academy/tutor/route.ts",
+          "lineStart": 18,
+          "lineEnd": 47
+        },
+        {
+          "path": "src/app/api/speaking/upload/route.ts",
+          "lineStart": 51,
+          "lineEnd": 100
+        }
+      ],
+      "sourceToSink": "Standalone tutor enforces 8 requests/minute in a process-local Map. Grammar tutor, media upload issuance and other AI/evaluation paths did not show a shared durable limiter in baseline evidence.",
+      "missingOrBypassedControl": "No centralized quota/rate-limit layer keyed by user, route, IP/session and provider cost bucket.",
+      "preconditions": "Authenticated learner repeatedly calls AI or signed-upload endpoints; in multi-instance deployment, process-local maps do not coordinate.",
+      "impact": "Resource exhaustion, provider cost abuse, storage churn and degraded service availability.",
+      "safeReproduction": "Use local authenticated tests with fake providers to send more than expected calls to each route and assert whether 429 responses occur consistently across fresh service instances.",
+      "remediation": "Introduce a reusable server-side rate-limit/usage helper backed by durable storage or an approved edge/cache store. Apply to AI tutor, grammar tutor, reading lookup fallback, writing/speaking evaluation and signed upload issuance.",
+      "regressionTest": "Route tests that exceed limits and receive 429 without calling the provider/storage helper.",
+      "residualRisk": "Distributed rate limiting depends on deployment storage choice and should be verified in staging."
+    },
+    {
+      "id": "SEC-005",
+      "title": "npm audit reports moderate dependency advisories in Next/PostCSS and Prisma dev dependency chain",
+      "status": "Confirmed",
+      "confidence": "High",
+      "severity": "Medium",
+      "priority": "P2",
+      "cwe": ["CWE-79", "CWE-22"],
+      "owasp": ["OWASP Top 10:2025 Software Supply Chain Failures"],
+      "files": [
+        {
+          "path": "security/npm-audit.json",
+          "lineStart": 1,
+          "lineEnd": 92
+        },
+        {
+          "path": "package.json",
+          "lineStart": 1,
+          "lineEnd": 90
+        }
+      ],
+      "sourceToSink": "npm audit reports 5 moderate advisories: Next transitive PostCSS XSS advisory, Prisma dev-chain @hono/node-server path advisory, @prisma/dev and prisma affected ranges.",
+      "missingOrBypassedControl": "Dependency update or advisory acceptance record is not yet present.",
+      "preconditions": "Affected vulnerable code path must be reachable in build/runtime. Scanner output alone was not used to assign High/Critical severity.",
+      "impact": "Potential supply-chain exposure in build/runtime dependency paths; exact exploitability requires package-specific reachability analysis.",
+      "safeReproduction": "Run `npm audit --json` locally and compare metadata and vulnerable package entries.",
+      "remediation": "Investigate official fixed versions for Next 16/PostCSS and Prisma 7. Prefer semver-compatible upgrades or documented advisory acceptance if the audit fix suggests downgrading/major regression.",
+      "regressionTest": "Run `npm audit --audit-level=high` for release gate and preserve an advisory note for any remaining moderate accepted risk.",
+      "residualRisk": "Moderate advisories may remain temporarily if upstream Next/Prisma versions have not published compatible fixes."
+    },
+    {
+      "id": "SEC-006",
+      "title": "Legacy IELTS in-memory attempt helper exports remain alongside persisted attempt implementation",
+      "status": "Informational",
+      "confidence": "Medium",
+      "severity": "Low",
+      "priority": "P3",
+      "cwe": ["CWE-664"],
+      "owasp": ["ASVS v5.0.0 Architecture and Design"],
+      "files": [
+        {
+          "path": "src/lib/ielts/attempt-store.ts",
+          "lineStart": 25,
+          "lineEnd": 101
+        },
+        {
+          "path": "src/app/api/ielts/attempts/route.ts",
+          "lineStart": 15,
+          "lineEnd": 35
+        }
+      ],
+      "sourceToSink": "The active IELTS attempt API uses persisted helpers with server-side userId. The same module still exports old Map-backed helpers that could be imported by future code.",
+      "missingOrBypassedControl": "Dead or legacy in-memory API surface is not clearly isolated as test-only/deprecated.",
+      "preconditions": "A future route or refactor imports legacy helpers instead of persisted helpers.",
+      "impact": "Possible regression to non-durable/cross-process IELTS attempt state if reused.",
+      "safeReproduction": "Static import search currently shows active route uses createPersistedAttempt/getPersistedAttempt/autosavePersistedAttempt/submitPersistedAttempt.",
+      "remediation": "Deprecate or move legacy helpers to tests, or add lint/test protection that production routes import only persisted helpers.",
+      "regressionTest": "Static test asserting API routes do not import legacy Map-backed IELTS helpers.",
+      "residualRisk": "Low while current production routes keep using persisted helpers."
+    }
+  ],
+  "positiveControls": [
+    {
+      "id": "POS-001",
+      "title": "IELTS attempts enforce authenticated user ownership and locked-mode score controls",
+      "evidence": [
+        "src/app/api/ielts/attempts/route.ts:15-35",
+        "src/app/api/ielts/attempts/[id]/route.ts:21-44",
+        "src/app/api/ielts/attempts/[id]/submit/route.ts:29-61"
+      ]
+    },
+    {
+      "id": "POS-002",
+      "title": "Writing submission route validates draft ownership and creates submissions with server-side userId",
+      "evidence": [
+        "src/app/api/writing/submit/route.ts:21-24",
+        "src/app/api/writing/submit/route.ts:39-46",
+        "src/app/api/writing/submit/route.ts:104-118"
+      ]
+    },
+    {
+      "id": "POS-003",
+      "title": "Speaking recording flows use private storage, token hashes and user-owned object paths",
+      "evidence": [
+        "src/lib/speaking/storage.ts:31-48",
+        "src/app/api/speaking/upload/route.ts:127-139",
+        "src/app/api/speaking/submissions/[id]/playback/route.ts:8-22"
+      ]
+    }
+  ]
+}

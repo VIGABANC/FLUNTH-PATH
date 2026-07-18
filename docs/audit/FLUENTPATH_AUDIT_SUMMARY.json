@@ -1,0 +1,289 @@
+{
+  "repositoryStatus": {
+    "build": "pass",
+    "typecheck": "pass",
+    "lint": "fail",
+    "tests": "partial"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "Foundations",
+      "completionPercent": 42,
+      "status": "partial",
+      "implemented": [
+        "Next.js App Router shell builds",
+        "Supabase auth helpers and middleware exist",
+        "Prisma PostgreSQL schema exists and validates",
+        "Dashboard and admin route groups exist"
+      ],
+      "partial": [
+        "Server-side authorization exists in many APIs but not all",
+        "Admin audit/role foundations exist but are not fully durable",
+        "Environment template exists but runtime validation is limited"
+      ],
+      "missing": [
+        "OpenAPI specification",
+        "Generated API client",
+        "Prisma migrations",
+        "Several public/legal/profile/settings routes",
+        "Architecture documentation"
+      ],
+      "broken": [
+        "npm run lint fails",
+        "Default Vitest run fails because phase4 smoke file has no Vitest suite",
+        "Playwright suite fails"
+      ],
+      "blockers": [
+        "No migration status verification",
+        "Provider mismatch must be clarified: repo uses Supabase, not Clerk"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Onboarding, Placement and Dashboard",
+      "completionPercent": 38,
+      "status": "partial",
+      "implemented": [
+        "Onboarding page/actions exist",
+        "Placement page/test client exists",
+        "Daily plan and placement models exist",
+        "Dashboard route exists"
+      ],
+      "partial": [
+        "Preference capture is present but validation is weak",
+        "Placement has schema and UI but mock fallback remains",
+        "Dashboard exists but evidence-based personalization is not fully verified"
+      ],
+      "missing": [
+        "Verified placement save/resume",
+        "Placement versioning flow",
+        "Confidence/evidence-count tests",
+        "Generated client integration"
+      ],
+      "broken": [],
+      "blockers": [
+        "No passing E2E coverage for onboarding/placement"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Grammar Academy",
+      "completionPercent": 48,
+      "status": "partial",
+      "implemented": [
+        "Grammar curriculum schema",
+        "Academy pages",
+        "Lesson viewer",
+        "Exercise renderer",
+        "Lesson completion API"
+      ],
+      "partial": [
+        "Mastery/delayed review models exist but behavior is not fully verified",
+        "Seed includes stubs plus limited full pilot content"
+      ],
+      "missing": [
+        "Real AI open-answer feedback",
+        "Real contextual academy tutor",
+        "Full reviewed 120-topic curriculum"
+      ],
+      "broken": [],
+      "blockers": []
+    },
+    {
+      "phase": 4,
+      "name": "Vocabulary, Verbs and Flashcards",
+      "completionPercent": 62,
+      "status": "partial",
+      "implemented": [
+        "Vocabulary and verb schema",
+        "Flashcard and FSRS-related schema",
+        "Vocabulary and Verb Atlas pages",
+        "Phase 4 smoke test passes"
+      ],
+      "partial": [
+        "FSRS scheduler and review UI exist but default test wiring is broken",
+        "Automatic cards exist for some sources"
+      ],
+      "missing": [
+        "Verified full Core 100 and 700 verb coverage",
+        "Cross-user deck tests",
+        "Complete source/licensing workflow"
+      ],
+      "broken": [
+        "Default Vitest includes phase4 smoke file and fails"
+      ],
+      "blockers": []
+    },
+    {
+      "phase": 5,
+      "name": "Reading Lab",
+      "completionPercent": 58,
+      "status": "partial",
+      "implemented": [
+        "Reading schema and pages",
+        "Authenticated reading attempts",
+        "Word lookup with DB/cache and AI fallback",
+        "Bookmarks, notes and saved cards"
+      ],
+      "partial": [
+        "Scoring exists but question-type breadth is incomplete",
+        "E2E auth test is stale"
+      ],
+      "missing": [
+        "Full accessibility/mobile verification",
+        "Broad deterministic scoring fixtures"
+      ],
+      "broken": [
+        "Playwright reading auth assertion expects /auth but app redirects to /login"
+      ],
+      "blockers": []
+    },
+    {
+      "phase": 6,
+      "name": "Writing Coach",
+      "completionPercent": 32,
+      "status": "broken",
+      "implemented": [
+        "Writing tasks, editor, submissions and assessment schema",
+        "Writing task pages",
+        "Structured evaluator wrapper"
+      ],
+      "partial": [
+        "Autosave is localStorage-based",
+        "AI assessment can persist structured output when configured"
+      ],
+      "missing": [
+        "Authenticated submission ownership",
+        "Durable server autosave",
+        "Verified immutable private submissions"
+      ],
+      "broken": [
+        "Submit route uses mock-user-123",
+        "Evaluator can return placeholder mock score"
+      ],
+      "blockers": [
+        "Real AI assessment requires GEMINI_API_KEY"
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Listening Lab and Speaking Studio",
+      "completionPercent": 60,
+      "status": "partial",
+      "implemented": [
+        "Listening and speaking schema",
+        "Accessible audio player",
+        "Database-backed listening attempts",
+        "Speaking upload/playback/delete routes with owner checks",
+        "Focused Phase 7 tests pass"
+      ],
+      "partial": [
+        "STT falls back when AI is not configured",
+        "Audio storage/RLS exists as SQL/helper but deployment not verified"
+      ],
+      "missing": [
+        "Live storage RLS verification",
+        "Real microphone/browser QA",
+        "Real uploaded audio asset verification"
+      ],
+      "broken": [],
+      "blockers": [
+        "Supabase service role/storage configuration required for runtime verification"
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "IELTS Centre",
+      "completionPercent": 43,
+      "status": "broken",
+      "implemented": [
+        "IELTS centre UI",
+        "Academic and General mock content",
+        "Question renderer",
+        "Deterministic scoring/conversion tests",
+        "Task 2 weighting and half-band rounding tests"
+      ],
+      "partial": [
+        "Locked exam UI exists",
+        "Assistance restrictions exist inside FluentPath UI/API"
+      ],
+      "missing": [
+        "Durable score history",
+        "Prisma-backed attempts/results",
+        "Owner-checked autosave/submit"
+      ],
+      "broken": [
+        "Attempts are in-memory",
+        "Attempt GET/PATCH/submit routes lack auth and ownership"
+      ],
+      "blockers": []
+    },
+    {
+      "phase": 9,
+      "name": "Progress Analytics and Tutor",
+      "completionPercent": 38,
+      "status": "partial",
+      "implemented": [
+        "Learning event schema",
+        "Weak-spot engine",
+        "Accessible chart component",
+        "Standalone tutor UI/API",
+        "Focused tests pass"
+      ],
+      "partial": [
+        "Tutor context/rate limit/prompt guard exist",
+        "Cost logs and history are in-memory"
+      ],
+      "missing": [
+        "Durable version-aware learning-event pipeline",
+        "Real event rollups/snapshots",
+        "Persistent tutor summaries and usage logs"
+      ],
+      "broken": [],
+      "blockers": [
+        "Dashboards auto-seed demo events"
+      ]
+    },
+    {
+      "phase": 10,
+      "name": "Admin and Content Tools",
+      "completionPercent": 34,
+      "status": "partial",
+      "implemented": [
+        "Role and permission policy",
+        "Admin dashboard UI",
+        "Phase 10 API routes",
+        "Validation/security-focused unit tests"
+      ],
+      "partial": [
+        "Workflow and AI ops concepts exist",
+        "Schemas exist for durable admin tables"
+      ],
+      "missing": [
+        "Prisma-backed content CRUD/workflow",
+        "Persistent AI ops metrics",
+        "Persistent audit logs",
+        "Real user/role management integration"
+      ],
+      "broken": [],
+      "blockers": [
+        "Most Phase 10 runtime stores are process-memory"
+      ]
+    }
+  ],
+  "security": {
+    "critical": 2,
+    "high": 2,
+    "medium": 2,
+    "low": 0
+  },
+  "recommendedNextPhase": 1,
+  "recommendedNextActions": [
+    "Fix Writing Coach authentication and ownership by replacing mock-user-123 with the signed-in user and direct endpoint tests.",
+    "Persist IELTS attempts/results in Prisma and enforce owner checks on create, read, autosave and submit.",
+    "Repair project gates: Next 16 lint command, default Vitest run, Playwright browsers and stale redirect assertion.",
+    "Add Prisma migrations or a documented migration strategy and make migration status verifiable.",
+    "Complete Phase 1 public/legal/profile/settings routes and architecture documentation."
+  ]
+}

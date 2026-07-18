@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Onboarding: Goals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "outline-variant": "#c7c4d8",
+                        "surface-container": "#e5eeff",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "inverse-primary": "#c3c0ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f8f9ff",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "primary": "#3525cd",
+                        "on-surface": "#0b1c30",
+                        "on-background": "#0b1c30",
+                        "tertiary": "#684000",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#4f46e5",
+                        "tertiary-fixed": "#ffddb8",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#6ffbbe",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#885500",
+                        "surface-container-low": "#eff4ff",
+                        "outline": "#777587",
+                        "on-secondary-container": "#00714d",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0f0069",
+                        "primary-fixed": "#e2dfff",
+                        "inverse-surface": "#213145",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#2a1700",
+                        "surface-variant": "#d3e4fe",
+                        "secondary-container": "#6cf8bb",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-high": "#dce9ff",
+                        "on-surface-variant": "#464555",
+                        "surface-tint": "#4d44e3",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-container": "#dad7ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        .goal-card {
+            transition: all 0.2s ease-in-out;
+        }
+        .goal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .goal-card.selected {
+            border-color: #3525cd; /* primary */
+            background-color: #eff4ff; /* surface-container-low */
+            box-shadow: 0 0 0 2px #3525cd;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- Header area, minimal for onboarding -->
+<header class="w-full flex items-center justify-between px-margin-mobile md:px-lg py-md max-w-container-max mx-auto">
+<div class="flex items-center gap-sm">
+<img alt="FluentPath Logo" class="w-8 h-8 rounded-DEFAULT object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuLWF7JtCFWpdRBCkfGyHItKwfkm4pcg6wobNL0T9XdHVHgPwBG09cB545ihGw6pBJzQQk8Q0tT4VnJ-OjNXB2i2r3ewdnZFxF3y61tjUTzKZu1wwJaBYOGLNJzbTkpszU454plR4SlC7xQ53Oc-DWdTwNeCFMJ2j5wrbwehOiUV8DydJyb-a75os_NpsE9GqgxiD40OhZN5z3bItxVtyexiOwRjDSgqC4_AMPrLSnP6hhzRC20sUi7Enk"/>
+<span class="font-headline-md text-headline-md font-bold text-primary">FluentPath</span>
+</div>
+<!-- Progress Indicator -->
+<div class="flex-1 max-w-xs mx-auto hidden md:block">
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-primary-container h-2 rounded-full progress-bar-fill" style="width: 25%"></div>
+</div>
+<p class="text-right mt-xs font-label-md text-label-md text-on-surface-variant">Step 1 of 4</p>
+</div>
+</header>
+<!-- Mobile Progress (visible only on small screens) -->
+<div class="w-full px-margin-mobile py-sm md:hidden bg-surface shadow-sm">
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary-container h-1.5 rounded-full progress-bar-fill" style="width: 25%"></div>
+</div>
+<p class="text-right mt-xs font-label-md text-label-md text-on-surface-variant">Step 1 of 4</p>
+</div>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center w-full max-w-container-max mx-auto px-margin-mobile md:px-lg py-xl md:py-2xl">
+<div class="w-full max-w-3xl flex flex-col items-center text-center mb-xl">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-sm">What is your primary goal?</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Selecting your goal helps us tailor your learning path and prioritize the most relevant vocabulary and grammar modules.</p>
+</div>
+<!-- Options Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md w-full max-w-3xl mb-2xl">
+<!-- Option 1: General English -->
+<button class="goal-card bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="selectGoal(this)" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-[24px]">language</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">General English</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Improve everyday communication skills for travel, socializing, and general fluency.</p>
+</button>
+<!-- Option 2: IELTS Academic -->
+<button class="goal-card bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="selectGoal(this)" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-[24px]">school</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">IELTS Academic</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Prepare for higher education abroad with academic reading, writing, and speaking practice.</p>
+</button>
+<!-- Option 3: IELTS General Training -->
+<button class="goal-card bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="selectGoal(this)" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-[24px]">work</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">IELTS General Training</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Focus on practical English skills needed for secondary education, work experience, or training programs.</p>
+</button>
+<!-- Option 4: Business English -->
+<button class="goal-card bg-surface-container-lowest border border-outline-variant rounded-lg p-lg flex flex-col items-start text-left cursor-pointer group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" onclick="selectGoal(this)" type="button">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center mb-md group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary text-[24px]">business_center</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Business English</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Enhance professional communication, presentations, emails, and corporate vocabulary.</p>
+</button>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<footer class="w-full bg-surface border-t border-outline-variant py-md px-margin-mobile md:px-lg fixed bottom-0 left-0">
+<div class="max-w-container-max mx-auto flex justify-between items-center">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors px-4 py-2 hidden md:block" disabled="">
+<!-- Disabled back button for step 1, but keeps layout balanced -->
+</button>
+<button class="bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-label-md text-label-md py-sm px-xl rounded-full transition-colors opacity-50 cursor-not-allowed w-full md:w-auto" disabled="" id="continueBtn">
+                Continue
+            </button>
+</div>
+</footer>
+<!-- Script to handle selection logic -->
+<script>
+        function selectGoal(element) {
+            // Remove 'selected' class from all cards
+            const cards = document.querySelectorAll('.goal-card');
+            cards.forEach(card => card.classList.remove('selected'));
+            
+            // Add 'selected' class to clicked card
+            element.classList.add('selected');
+
+            // Enable the continue button
+            const btn = document.getElementById('continueBtn');
+            btn.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-primary-container', 'text-on-primary-container');
+            btn.classList.add('bg-primary', 'text-on-primary');
+            btn.removeAttribute('disabled');
+        }
+    </script>
+</body></html>

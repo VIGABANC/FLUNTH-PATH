@@ -1,0 +1,2954 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum CefrLevel {
+  A1
+  A2
+  B1
+  B2
+}
+
+enum Skill {
+  GRAMMAR
+  VOCABULARY
+  READING
+  LISTENING
+  WRITING
+  SPEAKING
+}
+
+enum ExerciseType {
+  MULTIPLE_CHOICE
+  FILL_BLANK
+  WORD_ORDER
+  MATCHING
+  ERROR_CORRECTION
+  SENTENCE_REWRITE
+  DIALOGUE_COMPLETION
+  FREE_PRODUCTION
+  TRUE_FALSE
+  SHORT_ANSWER
+  TRANSLATION
+}
+
+enum SectionType {
+  DIAGNOSTIC
+  CONTEXT
+  MEANING_USE
+  FORM_TABLE
+  PRONUNCIATION_NOTES
+  TIMELINE
+  EXAMPLES
+  COMMON_ERRORS
+  CONTRAST
+  GUIDED_PRACTICE
+  CONTROLLED_PRACTICE
+  ERROR_CORRECTION
+  SENTENCE_TRANSFORMATION
+  DIALOGUE
+  FREE_PRODUCTION
+  CHECKPOINT
+}
+
+enum MasteryState {
+  NOT_STARTED
+  LEARNING
+  PRACTISED
+  MASTERED
+  NEEDS_REVIEW
+}
+
+enum ContentStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AdminRole {
+  CONTENT_EDITOR
+  REVIEWER
+  ADMINISTRATOR
+}
+
+enum EditorialStatus {
+  DRAFT
+  IN_REVIEW
+  CHANGES_REQUESTED
+  APPROVED
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AdminContentDomain {
+  COURSES
+  LEVELS
+  MODULES
+  GRAMMAR_LESSONS
+  EXERCISES
+  QUESTION_BANK
+  VOCABULARY
+  VERBS
+  READING_PASSAGES
+  LISTENING_CONTENT
+  WRITING_TASKS
+  SPEAKING_TASKS
+  IELTS_TESTS
+  MEDIA_ASSETS
+  TRANSLATIONS
+  SOURCE_RIGHTS
+}
+
+enum AiOpsFeature {
+  TUTOR
+  TRANSLATION
+  WORD_ANALYSIS
+  GRAMMAR_FEEDBACK
+  WRITING_ASSESSMENT
+  SPEECH_TO_TEXT
+  SPEAKING_ASSESSMENT
+  TEXT_TO_SPEECH
+  FALLBACK
+}
+
+enum AiOpsStatus {
+  DRAFT
+  STAGED
+  ACTIVE
+  ROLLED_BACK
+  RETIRED
+}
+
+enum AdminWorkflowKind {
+  DATA_EXPORT
+  DELETION
+}
+
+enum AdminWorkflowStatus {
+  REQUESTED
+  APPROVED
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum RightsStatus {
+  REFERENCE_ONLY
+  LICENSED
+  PUBLIC_DOMAIN
+  PERMISSION_REQUIRED
+}
+
+enum ListeningQuestionType {
+  MULTIPLE_CHOICE
+  DICTATION
+  MISSING_WORDS
+  SPEAKER_MATCHING
+  TRUE_FALSE_NOT_GIVEN
+  NOTE_COMPLETION
+  FORM_COMPLETION
+  SENTENCE_COMPLETION
+  IELTS_SECTION
+}
+
+enum SpeakingMode {
+  READ_ALOUD
+  REPEAT_AFTER_SPEAKER
+  SHADOWING
+  DESCRIBE_IMAGE
+  DAILY_QUESTION
+  ROLE_PLAY
+  ONE_MINUTE_CHALLENGE
+  IELTS_PART_1
+  IELTS_PART_2
+  IELTS_PART_3
+  FULL_SIMULATION
+}
+
+enum AudioAccessLevel {
+  PUBLIC_LICENSED
+  PRIVATE_LEARNING
+  PRIVATE_USER_RECORDING
+}
+
+enum SpeakingSubmissionStatus {
+  DRAFT
+  UPLOAD_ISSUED
+  UPLOADED
+  TRANSCRIBING
+  ASSESSING
+  COMPLETED
+  FAILED
+  DELETED
+}
+
+enum AudioQualityStatus {
+  POOR
+  USABLE
+  GOOD
+}
+
+enum DifficultyRating {
+  AGAIN
+  HARD
+  GOOD
+  EASY
+}
+
+enum VocabularyRegister {
+  INFORMAL
+  NEUTRAL
+  FORMAL
+  ACADEMIC
+}
+
+enum VerbRegularity {
+  REGULAR
+  IRREGULAR
+}
+
+enum VerbTransitivity {
+  TRANSITIVE
+  INTRANSITIVE
+  BOTH
+  LINKING
+}
+
+enum FlashcardType {
+  VOCABULARY
+  GRAMMAR
+  VERB
+  CLOZE
+  COLLOCATION
+  PHRASE
+  PERSONAL_MISTAKE
+}
+
+enum FlashcardSourceType {
+  VOCABULARY_ENTRY
+  VOCABULARY_SENSE
+  VERB
+  GRAMMAR_LESSON
+  READING_SELECTION
+  WRITING_ERROR
+  SPEAKING_ERROR
+  REPEATED_TEST_MISTAKE
+  PHRASE
+  COLLOCATION
+  PERSONAL_MISTAKE
+  CUSTOM
+}
+
+enum WritingTaskType {
+  GENERAL_EMAIL
+  GENERAL_DESCRIPTION
+  GENERAL_STORY
+  IELTS_TASK1
+  IELTS_TASK2
+}
+
+enum IeltsSection {
+  LISTENING
+  READING
+  WRITING
+  SPEAKING
+}
+
+enum UserRole {
+  STUDENT
+  EDITOR
+  CONTENT_EDITOR
+  REVIEWER
+  ADMIN
+  ADMINISTRATOR
+}
+
+enum LanguagePref {
+  ARABIC
+  FRENCH
+  BOTH
+  NONE
+}
+
+enum ExplanationPref {
+  ENGLISH_FIRST
+  BILINGUAL
+  TRANSLATION_FIRST
+}
+
+enum PronunciationPref {
+  BRITISH
+  AMERICAN
+  MIXED
+}
+
+enum IeltsType {
+  ACADEMIC
+  GENERAL_TRAINING
+  UKVI_ACADEMIC
+  UKVI_GENERAL_TRAINING
+  LIFE_SKILLS_A1
+  LIFE_SKILLS_A2
+  LIFE_SKILLS_B1
+  NONE
+}
+
+enum IeltsContentMode {
+  PRACTICE
+  SECTION_TEST
+  FULL_MOCK
+}
+
+enum IeltsQuestionKind {
+  MULTIPLE_CHOICE
+  MULTIPLE_CHOICE_MULTIPLE
+  MATCHING
+  MATCHING_INFORMATION
+  PLAN_MAP_DIAGRAM_LABELLING
+  PLAN_LABELLING
+  MAP_LABELLING
+  DIAGRAM_LABELLING
+  FORM_COMPLETION
+  NOTE_COMPLETION
+  TABLE_COMPLETION
+  FLOWCHART_COMPLETION
+  SUMMARY_COMPLETION
+  SENTENCE_COMPLETION
+  SHORT_ANSWER
+  TRUE_FALSE_NOT_GIVEN
+  YES_NO_NOT_GIVEN
+  MATCHING_HEADINGS
+  MATCHING_FEATURES
+  MATCHING_SENTENCE_ENDINGS
+}
+
+enum IeltsAttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED_SUBMITTED
+  ABANDONED
+}
+
+enum AnalyticsEventType {
+  STUDY_SESSION
+  LESSON_COMPLETION
+  GRAMMAR_ATTEMPT
+  MASTERY_UPDATE
+  VOCABULARY_REVIEW
+  READING_ATTEMPT
+  LISTENING_ATTEMPT
+  WRITING_ASSESSMENT
+  SPEAKING_ASSESSMENT
+  IELTS_TEST
+  ACHIEVEMENT
+}
+
+enum AnalyticsModule {
+  STUDY
+  GRAMMAR
+  VOCABULARY
+  READING
+  LISTENING
+  WRITING
+  SPEAKING
+  IELTS
+  ACHIEVEMENT
+}
+
+enum WeakSpotSeverity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AnalyticsTrend {
+  IMPROVING
+  STABLE
+  DECLINING
+}
+
+enum TutorMode {
+  EXPLAIN_GRAMMAR
+  COMPARE_STRUCTURES
+  GIVE_EXAMPLES
+  GENERATE_PRACTICE
+  QUIZ
+  CORRECT_SENTENCE
+  REVIEW_MISTAKES
+  EXPLAIN_DASHBOARD_INSIGHT
+  PLAN_STUDY_SESSION
+}
+
+enum LearningGoal {
+  IMPROVE_GENERAL
+  REACH_A2
+  REACH_B1
+  REACH_B2
+  PREPARE_IELTS_5_5
+  PREPARE_IELTS_6_PLUS
+  IMPROVE_GRAMMAR
+  IMPROVE_VOCABULARY
+  IMPROVE_READING
+  IMPROVE_WRITING
+  IMPROVE_LISTENING
+  IMPROVE_SPEAKING
+  PROFESSIONAL_ENGLISH
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// USER & PROFILE
+// ─────────────────────────────────────────────────────────────────────────────
+
+model UserProfile {
+  id          String   @id // matches Supabase auth.uid()
+  email       String   @unique
+  displayName String?
+  avatarUrl   String?
+  role        UserRole @default(STUDENT)
+
+  // Onboarding Preferences
+  learningGoal      LearningGoal      @default(IMPROVE_GENERAL)
+  languagePref      LanguagePref      @default(NONE)
+  explanationPref   ExplanationPref   @default(ENGLISH_FIRST)
+  pronunciationPref PronunciationPref @default(MIXED)
+  ieltsType         IeltsType         @default(NONE)
+  targetIeltsDate   DateTime?
+  nativeLanguage     String?
+  interfaceTheme     String           @default("system")
+  selfAssessment     Json?
+
+  studyGoalMinutes Int      @default(20)
+  studyDays        String[] // e.g. ["MON", "WED", "FRI"]
+  reminderTime     String? // e.g. "18:00"
+  timezone         String   @default("UTC")
+
+  cefrLevel       CefrLevel @default(A1)
+  targetCefrLevel CefrLevel @default(B2)
+  ieltsBandTarget Float?    @default(5.5)
+  xp              Int       @default(0)
+  streakDays      Int       @default(0)
+  lastStudyDate   DateTime?
+  onboardingDone  Boolean   @default(false)
+  placementDone   Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Relations
+  cefrProfile        CefrSkillProfile?
+  dailyPlans         DailyPlan[]
+  lessonCompletions  LessonCompletion[]
+  exerciseAttempts   ExerciseAttempt[]
+  flashcardDecks     FlashcardDeck[]
+  flashcards         Flashcard[]
+  flashcardReviews   FlashcardReview[]
+  writingSubmissions WritingSubmission[]
+  listeningAttempts   ListeningAttempt[]
+  speakingSubmissions SpeakingSubmission[]
+  ieltsMockAttempts  IeltsMockAttempt[]
+  mistakeBankEntries MistakeBankEntry[]
+  phrasebookEntries  PhrasebookEntry[]
+  userAchievements   UserAchievement[]
+  aiTutorSessions    AiTutorSession[]
+  savedWords         SavedWord[]
+
+  @@map("user_profiles")
+}
+
+model CefrSkillProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+
+  // Null means "not_assessed"
+  grammarLevel    CefrLevel?
+  vocabularyLevel CefrLevel?
+  readingLevel    CefrLevel?
+  listeningLevel  CefrLevel?
+  writingLevel    CefrLevel?
+  speakingLevel   CefrLevel?
+
+  confidence    String   @default("low") // "low", "medium", "high"
+  evidenceCount Int      @default(0)
+  strengths     String[]
+  gaps          String[]
+
+  updatedAt DateTime @updatedAt
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("cefr_skill_profiles")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PLACEMENT TEST
+// ─────────────────────────────────────────────────────────────────────────────
+
+model PlacementQuestion {
+  id            String    @id @default(cuid())
+  versionId     String?
+  skill         Skill
+  cefrLevel     CefrLevel
+  itemType      String    @default("multiple_choice")
+  difficulty    Float     @default(1.0)
+  discrimination Float?
+  conceptTags   String[]  @default([])
+  reviewStatus  String    @default("reviewed")
+  question      String
+  options       Json // string[]
+  correctAnswer String
+  acceptableAnswers String[] @default([])
+  sourceMetadata Json?
+  explanation   String?
+  orderIndex    Int
+
+  version   PlacementTestVersion? @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  responses PlacementResponse[]
+
+  @@map("placement_questions")
+}
+
+model PlacementTestResult {
+  id           String    @id @default(cuid())
+  userId       String
+  answers      Json // { questionId: string, answer: string, correct: boolean }[]
+  grammarScore Float
+  vocabScore   Float
+  readingScore Float     @default(0)
+  overallCefr  CefrLevel
+  confidence   String    @default("low")
+  evidenceCount Int      @default(0)
+  skillEstimates Json    @default("[]")
+  weakConcepts String[]  @default([])
+  recommendedStart CefrLevel?
+  completedAt  DateTime  @default(now())
+
+  @@map("placement_test_results")
+}
+
+model PlacementAttempt {
+  id           String   @id @default(cuid())
+  userId       String
+  versionId    String?
+  status       String   @default("in_progress") // in_progress, completed
+  currentSkill Skill    @default(GRAMMAR)
+  currentIndex Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  submittedAt  DateTime?
+  resultJson   Json?
+
+  version   PlacementTestVersion? @relation(fields: [versionId], references: [id], onDelete: SetNull)
+  responses PlacementResponse[]
+
+  @@map("placement_attempts")
+}
+
+model PlacementResponse {
+  id         String   @id @default(cuid())
+  attemptId  String
+  questionId String
+  userAnswer String
+  isCorrect  Boolean
+  createdAt  DateTime @default(now())
+
+  attempt  PlacementAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question PlacementQuestion @relation(fields: [questionId], references: [id])
+
+  @@unique([attemptId, questionId])
+  @@map("placement_responses")
+}
+
+model PlacementTest {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  title       String
+  status      ContentStatus @default(PUBLISHED)
+  description String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  versions PlacementTestVersion[]
+
+  @@map("placement_tests")
+}
+
+model PlacementTestVersion {
+  id                String        @id @default(cuid())
+  testId            String
+  version           Int
+  status            ContentStatus @default(PUBLISHED)
+  assessmentVersion String        @default("phase2-placement-v1")
+  contentSnapshot   Json
+  publishedAt       DateTime?
+  createdAt         DateTime      @default(now())
+
+  test      PlacementTest       @relation(fields: [testId], references: [id], onDelete: Cascade)
+  questions PlacementQuestion[]
+  attempts  PlacementAttempt[]
+
+  @@unique([testId, version])
+  @@map("placement_test_versions")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DAILY PLAN
+// ─────────────────────────────────────────────────────────────────────────────
+
+model DailyPlan {
+  id          String    @id @default(cuid())
+  userId      String
+  date        DateTime  @db.Date
+  tasks       Json // { type, referenceId, title, estimatedMinutes, done }[]
+  xpEarned    Int       @default(0)
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("daily_plans")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GRAMMAR ACADEMY — VERSIONED CURRICULUM
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Represents a top-level grouping (e.g. "A1 Grammar")
+model GrammarCourse {
+  id          String    @id @default(cuid())
+  cefrLevel   CefrLevel
+  title       String
+  slug        String    @unique
+  description String?
+  orderIndex  Int       @default(0)
+
+  modules GrammarModule[]
+
+  @@map("grammar_courses")
+}
+
+// A named grouping within a course (e.g. "Tenses", "Nouns")
+model GrammarModule {
+  id         String @id @default(cuid())
+  courseId   String
+  title      String
+  orderIndex Int    @default(0)
+
+  course  GrammarCourse   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons GrammarLesson[]
+
+  @@map("grammar_modules")
+}
+
+// A single teachable grammar point
+model GrammarLesson {
+  id                  String        @id @default(cuid())
+  moduleId            String
+  cefrLevel           CefrLevel
+  title               String
+  slug                String        @unique
+  learningObjective   String // can-do statement
+  grammarProfileNotes String? // EGP notes
+  estimatedMinutes    Int           @default(15)
+  orderIndex          Int           @default(0)
+  contentVersion      Int           @default(1)
+  contentStatus       ContentStatus @default(DRAFT)
+  reviewerId          String?
+
+  module         GrammarModule          @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  versions       GrammarLessonVersion[]
+  sections       LessonSection[]
+  prerequisites  GrammarPrerequisite[]  @relation("LessonPrereqs")
+  requiredBy     GrammarPrerequisite[]  @relation("RequiredByLesson")
+  concepts       GrammarLessonConcept[]
+  exercises      ExerciseTemplate[]
+  masteryRecords MasteryRecord[]
+  contentSources ContentSource[]
+  contentReviews ContentReview[]
+
+  @@map("grammar_lessons")
+}
+
+// Snapshot of lesson content at a specific version
+model GrammarLessonVersion {
+  id        String   @id @default(cuid())
+  lessonId  String
+  version   Int
+  snapshot  Json // full lesson data at this version
+  createdAt DateTime @default(now())
+
+  lesson GrammarLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, version])
+  @@map("grammar_lesson_versions")
+}
+
+// An individual section/block within a lesson
+model LessonSection {
+  id          String      @id @default(cuid())
+  lessonId    String
+  type        SectionType
+  orderIndex  Int
+  title       String?
+  content     Json // type-specific block data
+  arabicTrans Json? // optional Arabic content
+  frenchTrans Json? // optional French content
+
+  lesson    GrammarLesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  exercises ExerciseTemplate[]
+
+  @@map("lesson_sections")
+}
+
+// A named grammar concept (e.g. "Subject-verb agreement")
+model GrammarConcept {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  description String?
+  cefrLevel   CefrLevel
+
+  lessonConcepts GrammarLessonConcept[]
+
+  @@map("grammar_concepts")
+}
+
+// Many-to-many: lessons <-> concepts
+model GrammarLessonConcept {
+  lessonId  String
+  conceptId String
+
+  lesson  GrammarLesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  concept GrammarConcept @relation(fields: [conceptId], references: [id])
+
+  @@id([lessonId, conceptId])
+  @@map("grammar_lesson_concepts")
+}
+
+// Prerequisite: lesson X requires lesson Y to be practised first
+model GrammarPrerequisite {
+  lessonId       String // the lesson that has a prerequisite
+  prerequisiteId String // the lesson that must be done first
+
+  lesson       GrammarLesson @relation("LessonPrereqs", fields: [lessonId], references: [id], onDelete: Cascade)
+  prerequisite GrammarLesson @relation("RequiredByLesson", fields: [prerequisiteId], references: [id])
+
+  @@id([lessonId, prerequisiteId])
+  @@map("grammar_prerequisites")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// EXERCISE ENGINE
+// ─────────────────────────────────────────────────────────────────────────────
+
+// An exercise blueprint (can belong to a lesson or a section)
+model ExerciseTemplate {
+  id         String       @id @default(cuid())
+  lessonId   String
+  sectionId  String?
+  type       ExerciseType
+  orderIndex Int          @default(0)
+  block      String       @default("GUIDED_PRACTICE") // DIAGNOSTIC|CONTROLLED|CHECKPOINT|FREE_PRODUCTION
+  isGraded   Boolean      @default(true)
+  hint       String?
+  arabicHint String?
+  frenchHint String?
+
+  lesson    GrammarLesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  section   LessonSection? @relation(fields: [sectionId], references: [id])
+  questions Question[]
+
+  @@map("exercise_templates")
+}
+
+// A single question within an exercise
+model Question {
+  id          String    @id @default(cuid())
+  exerciseId  String
+  prompt      String // question stem
+  mediaUrl    String? // optional image
+  orderIndex  Int       @default(0)
+  cefrLevel   CefrLevel
+  explanation String? // shown after answer
+  arabicExpl  String?
+  frenchExpl  String?
+
+  exercise        ExerciseTemplate        @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  options         AnswerOption[]
+  acceptedAnswers AcceptableAnswer[]
+  feedbackEntries GrammarAnswerFeedback[]
+
+  @@map("questions")
+}
+
+// One selectable option (for MC, Matching, Word-Order)
+model AnswerOption {
+  id         String  @id @default(cuid())
+  questionId String
+  text       String
+  isCorrect  Boolean @default(false)
+  orderIndex Int     @default(0)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("answer_options")
+}
+
+// Accepted answer variants for fill-blank / sentence-rewrite
+model AcceptableAnswer {
+  id            String  @id @default(cuid())
+  questionId    String
+  answerText    String
+  caseSensitive Boolean @default(false)
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("acceptable_answers")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ATTEMPTS & FEEDBACK
+// ─────────────────────────────────────────────────────────────────────────────
+
+// A user's attempt to complete an exercise
+model GrammarAttempt {
+  id          String    @id @default(cuid())
+  userId      String
+  lessonId    String
+  contentVersion Int    @default(1)
+  phase       String // DIAGNOSTIC | PRACTICE | CHECKPOINT
+  score       Float?
+  maxScore    Float?
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  feedbackEntries GrammarAnswerFeedback[]
+
+  @@map("grammar_attempts")
+}
+
+// Individual answer feedback record
+model GrammarAnswerFeedback {
+  id                 String   @id @default(cuid())
+  attemptId          String
+  questionId         String
+  userAnswer         String
+  isCorrect          Boolean
+  isPartialCredit    Boolean  @default(false)
+  errorCategory      String?
+  aiExplanation      String? // AI-generated, null for deterministic
+  correctedAnswer    String?
+  ruleMatched        String?
+  confidenceScore    Float?
+  addedToMistakeBank Boolean  @default(false)
+  createdAt          DateTime @default(now())
+
+  attempt  GrammarAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question Question       @relation(fields: [questionId], references: [id])
+
+  @@map("grammar_answer_feedback")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MASTERY SYSTEM
+// ─────────────────────────────────────────────────────────────────────────────
+
+model MasteryRecord {
+  id                 String       @id @default(cuid())
+  userId             String
+  lessonId           String
+  state              MasteryState @default(NOT_STARTED)
+  checkpointScore    Float? // 0–100, must be >= 80 for mastery
+  productionDone     Boolean      @default(false)
+  delayedReviewDone  Boolean      @default(false)
+  criticalErrorCount Int          @default(0)
+  lastAttemptAt      DateTime?
+  nextReviewAt       DateTime? // spaced repetition schedule
+  updatedAt          DateTime     @updatedAt
+
+  lesson GrammarLesson @relation(fields: [lessonId], references: [id])
+
+  @@unique([userId, lessonId])
+  @@map("mastery_records")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CONTENT SOURCES & EDITORIAL REVIEW
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ContentSource {
+  id           String       @id @default(cuid())
+  lessonId     String
+  label        String // e.g. "BC-BE"
+  url          String
+  publisher    String
+  purpose      String // e.g. "Grammar research and lesson validation"
+  rightsStatus RightsStatus @default(REFERENCE_ONLY)
+  accessedAt   DateTime     @default(now())
+
+  lesson GrammarLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("content_sources")
+}
+
+model ContentReview {
+  id         String        @id @default(cuid())
+  lessonId   String
+  reviewerId String
+  status     ContentStatus
+  notes      String?
+  reviewedAt DateTime      @default(now())
+
+  lesson GrammarLesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("content_reviews")
+}
+
+// Tracks AI prompt versions for reproducibility
+model AiPromptVersion {
+  id        String   @id @default(cuid())
+  purpose   String   @unique // e.g. "GRAMMAR_FEEDBACK", "TUTOR_RESPONSE"
+  prompt    String
+  version   Int      @default(1)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@map("ai_prompt_versions")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LESSON COMPLETION & LEGACY TEST TRACKING
+// ─────────────────────────────────────────────────────────────────────────────
+
+model LessonCompletion {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonSlug  String
+  contentVersion Int   @default(1)
+  score       Float    @default(100)
+  mastered    Boolean  @default(false)
+  completedAt DateTime @default(now())
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonSlug])
+  @@map("lesson_completions")
+}
+
+model ExerciseAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonSlug  String
+  userAnswer  String
+  correct     Boolean
+  attemptedAt DateTime @default(now())
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("exercise_attempts")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VOCABULARY BUILDER
+// ─────────────────────────────────────────────────────────────────────────────
+
+model VocabularyWord {
+  id                 String             @id @default(cuid())
+  slug               String             @unique
+  headword           String
+  lemma              String
+  partOfSpeech       String
+  cefrLevel          CefrLevel
+  frequencyBand      String?
+  frequencyRank      Int?
+  simpleDefinition   String
+  arabicTranslation  String
+  frenchTranslation  String
+  britishIpa         String?
+  americanIpa        String?
+  pronunciationNotes Json?
+  originalExamples   String[]
+  collocations       Json?
+  synonyms           String[]
+  antonyms           String[]
+  wordFamily         Json?
+  register           VocabularyRegister @default(NEUTRAL)
+  commonMistakes     Json?
+  topicTags          String[]
+  academicRelevance  Int                @default(0)
+  ieltsRelevance     Int                @default(0)
+  sourceName         String             @default("Original FluentPath editorial content")
+  sourceUrl          String?
+  rightsStatus       RightsStatus       @default(REFERENCE_ONLY)
+  rightsNotes        String?
+  contentStatus      ContentStatus      @default(REVIEW)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  senses     VocabularySense[]
+  savedBy    SavedWord[]
+  flashcards Flashcard[]
+
+  @@index([cefrLevel, partOfSpeech])
+  @@index([lemma])
+  @@index([frequencyRank])
+  @@map("vocabulary_words")
+}
+
+model VocabularySense {
+  id                String    @id @default(cuid())
+  entryId           String
+  senseNumber       Int
+  cefrLevel         CefrLevel
+  definition        String
+  arabicTranslation String
+  frenchTranslation String
+  originalExample   String
+  contextLabel      String?
+  collocations      Json?
+  synonyms          String[]
+  antonyms          String[]
+  grammarNotes      String?
+  commonMistakes    Json?
+  academicRelevance Boolean   @default(false)
+  ieltsRelevance    Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+
+  entry      VocabularyWord @relation(fields: [entryId], references: [id], onDelete: Cascade)
+  flashcards Flashcard[]
+
+  @@unique([entryId, senseNumber])
+  @@index([cefrLevel])
+  @@map("vocabulary_senses")
+}
+
+model SavedWord {
+  id           String       @id @default(cuid())
+  userId       String
+  wordId       String
+  senseId      String?
+  notes        String?
+  masteryState MasteryState @default(LEARNING)
+  savedAt      DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  user UserProfile    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word VocabularyWord @relation(fields: [wordId], references: [id])
+
+  @@unique([userId, wordId])
+  @@index([userId, masteryState])
+  @@map("saved_words")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// VERB ATLAS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Verb {
+  id                String           @id @default(cuid())
+  slug              String           @unique
+  base              String           @unique
+  cefrLevel         CefrLevel
+  thirdPerson       String
+  pastSimple        String
+  pastParticiple    String
+  presentParticiple String
+  regularity        VerbRegularity
+  britishVariant    String?
+  americanVariant   String?
+  britishIpa        String?
+  americanIpa       String?
+  meanings          Json
+  arabicTranslation String
+  frenchTranslation String
+  transitivity      VerbTransitivity @default(BOTH)
+  patterns          Json
+  tenseExamples     Json
+  collocations      Json?
+  commonErrors      Json?
+  confusingVerbs    Json?
+  miniTest          Json?
+  sourceName        String           @default("Original FluentPath editorial content")
+  rightsStatus      RightsStatus     @default(REFERENCE_ONLY)
+  contentStatus     ContentStatus    @default(REVIEW)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  phrasalVerbs PhrasalVerb[]
+  flashcards   Flashcard[]
+
+  @@index([cefrLevel, regularity])
+  @@index([transitivity])
+  @@map("verbs")
+}
+
+model PhrasalVerb {
+  id                String    @id @default(cuid())
+  verbId            String
+  phrasal           String
+  cefrLevel         CefrLevel
+  meaning           String
+  example           String
+  arabicTranslation String?
+  frenchTranslation String?
+  separable         Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+
+  verb Verb @relation(fields: [verbId], references: [id], onDelete: Cascade)
+
+  @@unique([verbId, phrasal])
+  @@map("phrasal_verbs")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// READING LAB
+// ─────────────────────────────────────────────────────────────────────────────
+
+model ReadingPassage {
+  id                      String        @id @default(cuid())
+  cefrLevel               CefrLevel
+  title                   String
+  slug                    String        @unique
+  content                 String // plain text, paragraph-split
+  wordCount               Int
+  genre                   String        @default("General")
+  topic                   String?
+  estimatedMinutes        Int           @default(3)
+  targetVocabularyIds     String[]      @default([])
+  targetGrammarConceptIds String[]      @default([])
+  learningObjectives      String[]      @default([])
+  audioAssetId            String?
+  audioLicenseType        RightsStatus  @default(REFERENCE_ONLY)
+  audioAttribution        String?
+  rightsStatus            String        @default("Original FluentPath content")
+  sourceRecords           Json?
+  status                  ContentStatus @default(PUBLISHED)
+  imageUrl                String?
+  source                  String?
+  isIeltsStyle            Boolean       @default(false)
+  orderIndex              Int           @default(0)
+  version                 Int           @default(1)
+
+  questions       ReadingQuestion[]
+  bookmarks       UserPassageBookmark[]
+  attempts        ReadingAttempt[]
+  notes           ReadingNote[]
+  annotations     PassageAnnotation[]
+  passageVersions ReadingPassageVersion[]
+
+  // Keep for legacy structure fallback if needed
+  exercises ReadingExercise[]
+
+  @@map("reading_passages")
+}
+
+model ReadingExercise {
+  id          String       @id @default(cuid())
+  passageId   String
+  type        ExerciseType
+  question    String
+  options     Json?
+  answer      String
+  explanation String?
+  orderIndex  Int
+
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@map("reading_exercises")
+}
+
+model ReadingPassageVersion {
+  id        String   @id @default(cuid())
+  passageId String
+  version   Int
+  snapshot  Json
+  createdAt DateTime @default(now())
+
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@unique([passageId, version])
+  @@map("reading_passage_versions")
+}
+
+model PassageAnnotation {
+  id           String   @id @default(cuid())
+  userId       String
+  passageId    String
+  startIndex   Int
+  endIndex     Int
+  selectedText String
+  color        String?  @default("yellow")
+  noteText     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@map("passage_annotations")
+}
+
+model ReadingNote {
+  id        String   @id @default(cuid())
+  userId    String
+  passageId String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@map("reading_notes")
+}
+
+model ReadingQuestion {
+  id          String       @id @default(cuid())
+  passageId   String
+  type        ExerciseType
+  question    String
+  explanation String?
+  targetSkill String?
+  cefrLevel   CefrLevel
+  orderIndex  Int
+  version     Int          @default(1)
+
+  passage   ReadingPassage        @relation(fields: [passageId], references: [id], onDelete: Cascade)
+  options   ReadingAnswerOption[]
+  responses ReadingResponse[]
+
+  @@map("reading_questions")
+}
+
+model ReadingAnswerOption {
+  id                  String  @id @default(cuid())
+  questionId          String
+  text                String
+  isCorrect           Boolean @default(false)
+  distractorRationale String?
+  orderIndex          Int
+
+  question ReadingQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("reading_answer_options")
+}
+
+model ReadingAttempt {
+  id          String    @id @default(cuid())
+  userId      String
+  passageId   String
+  score       Float?
+  maxScore    Float?
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  isIeltsMock Boolean   @default(false)
+  activeTime  Int       @default(0) // seconds (idle-filtered)
+
+  passage   ReadingPassage    @relation(fields: [passageId], references: [id], onDelete: Cascade)
+  responses ReadingResponse[]
+
+  @@map("reading_attempts")
+}
+
+model ReadingResponse {
+  id         String  @id @default(cuid())
+  attemptId  String
+  questionId String
+  userAnswer String // stores option ID or text
+  isCorrect  Boolean
+  feedback   String?
+
+  attempt  ReadingAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question ReadingQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@map("reading_responses")
+}
+
+model WordLookupCache {
+  id           String   @id @default(cuid())
+  word         String
+  lemma        String
+  partOfSpeech String
+  sense        String
+  contextHash  String
+  language     String
+  result       Json
+  createdAt    DateTime @default(now())
+
+  @@unique([word, lemma, sense, contextHash, language])
+  @@map("word_lookup_cache")
+}
+
+model UserPassageBookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  passageId String
+  createdAt DateTime @default(now())
+
+  passage ReadingPassage @relation(fields: [passageId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, passageId])
+  @@map("user_passage_bookmarks")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FSRS FLASHCARDS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model FlashcardDeck {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  description String?
+  isAuto      Boolean  @default(false)
+  source      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user       UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  flashcards Flashcard[]
+
+  @@unique([userId, name])
+  @@map("flashcard_decks")
+}
+
+model Flashcard {
+  id                String              @id @default(cuid())
+  userId            String
+  deckId            String
+  type              FlashcardType
+  sourceType        FlashcardSourceType @default(CUSTOM)
+  sourceId          String?
+  sourceSenseId     String?
+  vocabularyWordId  String?
+  vocabularySenseId String?
+  verbId            String?
+  front             String
+  back              String
+  clozeText         String?
+  hint              String?
+  imageUrl          String?
+  context           Json?
+  tags              String[]
+  duplicateKey      String
+  suspended         Boolean             @default(false)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  user            UserProfile       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deck            FlashcardDeck     @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  vocabularyWord  VocabularyWord?   @relation(fields: [vocabularyWordId], references: [id])
+  vocabularySense VocabularySense?  @relation(fields: [vocabularySenseId], references: [id])
+  verb            Verb?             @relation(fields: [verbId], references: [id])
+  fsrsState       FsrsState?
+  reviews         FlashcardReview[]
+
+  @@unique([userId, duplicateKey])
+  @@index([userId, type])
+  @@index([deckId])
+  @@map("flashcards")
+}
+
+model FsrsState {
+  id            String            @id @default(cuid())
+  cardId        String            @unique
+  due           DateTime          @default(now())
+  stability     Float             @default(0)
+  difficulty    Float             @default(0)
+  elapsedDays   Int               @default(0)
+  scheduledDays Int               @default(0)
+  learningSteps Int               @default(0)
+  reps          Int               @default(0)
+  lapses        Int               @default(0)
+  state         Int               @default(0) // 0=New,1=Learning,2=Review,3=Relearning
+  lastRating    DifficultyRating?
+  lastReview    DateTime?
+  updatedAt     DateTime          @updatedAt
+
+  card Flashcard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@index([due])
+  @@map("flashcard_review_states")
+}
+
+model FlashcardReview {
+  id             String           @id @default(cuid())
+  userId         String
+  cardId         String
+  rating         DifficultyRating
+  reviewedAt     DateTime         @default(now())
+  elapsedDays    Int
+  scheduledDays  Int
+  stateBefore    Json
+  stateAfter     Json
+  idempotencyKey String
+
+  user UserProfile          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card Flashcard            @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  undo FlashcardReviewUndo?
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, reviewedAt])
+  @@map("flashcard_reviews")
+}
+
+model FlashcardReviewUndo {
+  id        String   @id @default(cuid())
+  reviewId  String   @unique
+  userId    String
+  createdAt DateTime @default(now())
+
+  review FlashcardReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("flashcard_review_undos")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// WRITING COACH
+// ─────────────────────────────────────────────────────────────────────────────
+
+model WritingTask {
+  id                  String   @id @default(cuid())
+  slug                String   @unique
+  version             Int      @default(1)
+  status              String   @default("DRAFT") // DRAFT, PUBLISHED
+  testType            String   // 'academic' | 'general_training' | 'general_english'
+  taskNumber          Int?     // 1 or 2
+  taskFamily          String?  // 'agree_disagree', 'line_graph', etc.
+  title               String
+  prompt              String
+  minimumWords        Int?
+  recommendedMinutes  Int?
+  sourceType          String?
+  assetId             String?
+  groundTruthJson     Json?    // AcademicTask1GroundTruth or GeneralTask1Metadata
+  requirementsJson    Json?    // Task2Requirement[]
+  createdBy           String?
+  reviewedBy          String?
+  publishedAt         DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  drafts       WritingDraft[]
+  submissions  WritingSubmission[]
+
+  @@map("writing_tasks")
+}
+
+model WritingDraft {
+  id             String   @id @default(cuid())
+  userId         String
+  taskId         String
+  taskVersion    Int
+  tiptapJson     Json?
+  plainText      String   @default("")
+  sanitizedHtml  String?
+  wordCount      Int      @default(0)
+  localRevision  Int      @default(0)
+  serverRevision Int      @default(0)
+  lastSavedAt    DateTime @default(now())
+
+  task        WritingTask       @relation(fields: [taskId], references: [id])
+  submissions WritingSubmission[]
+
+  @@unique([userId, taskId])
+  @@map("writing_drafts")
+}
+
+model WritingSubmission {
+  id                  String   @id @default(cuid())
+  userId              String
+  taskId              String
+  taskVersion         Int
+  draftId             String?
+  plainTextSnapshot   String
+  tiptapJsonSnapshot  Json?
+  submissionHash      String
+  effectiveWordCount  Int
+  startedAt           DateTime
+  submittedAt         DateTime @default(now())
+  timeUsedSeconds     Int
+  mode                String   // 'practice' | 'exam'
+  status              String   @default("PENDING_ASSESSMENT")
+
+  user        UserProfile         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task        WritingTask         @relation(fields: [taskId], references: [id])
+  draft       WritingDraft?       @relation(fields: [draftId], references: [id], onDelete: SetNull)
+  assessments WritingAssessment[]
+
+  @@map("writing_submissions")
+}
+
+model WritingAssessment {
+  id               String   @id @default(cuid())
+  submissionId     String
+  schemaVersion    String   @default("1.0")
+  rubricVersion    String
+  promptVersion    String
+  provider         String
+  model            String
+  assessmentJson   Json     // Full parsed AI response matching WritingAssessmentSchema
+  taskPracticeBand Float?
+  confidence       String   // 'low', 'medium', 'high'
+  status           String   // 'completed', 'failed', 'needs_task_data', etc
+  latencyMs        Int?
+  usageJson        Json?
+  createdAt        DateTime @default(now())
+
+  submission WritingSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  errors     WritingError[]
+
+  @@map("writing_assessments")
+}
+
+model WritingError {
+  id               String   @id @default(cuid())
+  assessmentId     String
+  startOffset      Int
+  endOffset        Int
+  category         String
+  severity         String
+  original         String
+  correction       String?
+  explanation      String
+  relatedLessonId  String?
+  learnerStatus    String   @default("NEW") // NEW, DISMISSED, SAVED
+
+  assessment WritingAssessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+
+  @@map("writing_errors")
+}
+
+model WritingRevision {
+  id                   String   @id @default(cuid())
+  originalSubmissionId String
+  revisedSubmissionId  String
+  comparisonJson       Json?
+  createdAt            DateTime @default(now())
+
+  @@map("writing_revisions")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LISTENING LAB
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AudioAsset {
+  id                 String           @id @default(cuid())
+  ownerId            String?
+  bucket             String
+  objectPath         String           @unique
+  accessLevel        AudioAccessLevel @default(PRIVATE_LEARNING)
+  mimeType           String
+  sizeBytes          Int?
+  durationMs         Int?
+  checksum           String?
+  rightsStatus       RightsStatus     @default(LICENSED)
+  rightsSummary      String
+  attribution        String?
+  voiceAccent        String?
+  voiceRegion        String?
+  voiceName          String?
+  speakerCount       Int              @default(1)
+  sourceMetadata     Json?
+  createdAt          DateTime         @default(now())
+  deletedAt          DateTime?
+
+  listeningVersions  ListeningActivityVersion[]
+  transcriptSegments TranscriptSegment[]
+  speakingSubmissions SpeakingSubmission[]
+
+  @@index([ownerId, accessLevel])
+  @@map("audio_assets")
+}
+
+model TranscriptSegment {
+  id                 String   @id @default(cuid())
+  audioAssetId       String?
+  listeningVersionId String?
+  speechTranscriptId String?
+  speakerLabel       String?
+  startMs            Int
+  endMs              Int
+  text               String
+  orderIndex         Int
+
+  audioAsset       AudioAsset?               @relation(fields: [audioAssetId], references: [id], onDelete: Cascade)
+  listeningVersion ListeningActivityVersion? @relation(fields: [listeningVersionId], references: [id], onDelete: Cascade)
+  speechTranscript SpeechTranscript?         @relation(fields: [speechTranscriptId], references: [id], onDelete: Cascade)
+
+  @@index([listeningVersionId, orderIndex])
+  @@index([speechTranscriptId, orderIndex])
+  @@map("transcript_segments")
+}
+
+model ListeningActivity {
+  id                 String        @id @default(cuid())
+  slug               String        @unique
+  cefrLevel          CefrLevel
+  title              String
+  description        String
+  topic              String
+  setting            String
+  objectives         String[]      @default([])
+  isIeltsStyle       Boolean       @default(false)
+  ieltsSection       Int?
+  status             ContentStatus @default(DRAFT)
+  orderIndex         Int           @default(0)
+  createdBy          String?
+  reviewedBy         String?
+  publishedAt        DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  versions ListeningActivityVersion[]
+  attempts ListeningAttempt[]
+
+  @@map("listening_activities")
+}
+
+model ListeningActivityVersion {
+  id                 String        @id @default(cuid())
+  activityId         String
+  version            Int
+  status             ContentStatus @default(DRAFT)
+  audioAssetId       String
+  durationMs         Int
+  transcript         String
+  transcriptPolicy   String        @default("visible_after_first_listen")
+  captionsKind       String        @default("learning")
+  speakerMetadata    Json
+  sourceRecords      Json?
+  publicationNotes   String?
+  createdAt          DateTime      @default(now())
+
+  activity           ListeningActivity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  audioAsset         AudioAsset        @relation(fields: [audioAssetId], references: [id])
+  transcriptSegments TranscriptSegment[]
+  questions          ListeningQuestion[]
+  attempts           ListeningAttempt[]
+
+  @@unique([activityId, version])
+  @@map("listening_activity_versions")
+}
+
+model ListeningQuestion {
+  id               String                @id @default(cuid())
+  versionId        String
+  type             ListeningQuestionType
+  prompt           String
+  instructions     String?
+  options          Json?
+  answerKey        Json
+  points           Int                   @default(1)
+  wordLimit        Int?
+  segmentStartMs   Int?
+  segmentEndMs     Int?
+  targetSkill      String?
+  explanation      String?
+  orderIndex       Int
+
+  version   ListeningActivityVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  responses ListeningResponse[]
+
+  @@index([versionId, orderIndex])
+  @@map("listening_questions")
+}
+
+model ListeningAttempt {
+  id                 String    @id @default(cuid())
+  userId             String
+  activityId         String
+  versionId          String
+  score              Float?
+  maxScore           Float?
+  startedAt          DateTime  @default(now())
+  completedAt        DateTime?
+  activeTimeSeconds  Int       @default(0)
+  playbackEvents     Json?
+  isIeltsPractice    Boolean   @default(false)
+
+  user      UserProfile              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity  ListeningActivity        @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  version   ListeningActivityVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  responses ListeningResponse[]
+
+  @@index([userId, activityId, startedAt])
+  @@map("listening_attempts")
+}
+
+model ListeningResponse {
+  id           String   @id @default(cuid())
+  attemptId    String
+  questionId   String
+  userAnswer   Json
+  isCorrect    Boolean
+  earnedPoints Float    @default(0)
+  feedback     String?
+  evidence     Json?
+  createdAt    DateTime @default(now())
+
+  attempt  ListeningAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question ListeningQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+  @@map("listening_responses")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SPEAKING STUDIO
+// ─────────────────────────────────────────────────────────────────────────────
+
+model SpeakingTask {
+  id            String        @id @default(cuid())
+  slug          String        @unique
+  cefrLevel     CefrLevel
+  mode          SpeakingMode
+  title         String
+  summary       String
+  status        ContentStatus @default(DRAFT)
+  orderIndex    Int           @default(0)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  versions    SpeakingTaskVersion[]
+  submissions SpeakingSubmission[]
+
+  @@map("speaking_tasks")
+}
+
+model SpeakingTaskVersion {
+  id                 String        @id @default(cuid())
+  taskId             String
+  version            Int
+  status             ContentStatus @default(DRAFT)
+  prompt             String
+  preparationSeconds Int           @default(0)
+  responseSeconds    Int           @default(120)
+  imageUrl           String?
+  referenceAudioId   String?
+  rolePlayJson       Json?
+  rubricMode         String        @default("cefr_practice")
+  relatedLessonIds   String[]      @default([])
+  sourceRecords      Json?
+  createdAt          DateTime      @default(now())
+
+  task        SpeakingTask         @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  submissions SpeakingSubmission[]
+
+  @@unique([taskId, version])
+  @@map("speaking_task_versions")
+}
+
+model SpeakingSubmission {
+  id                  String                   @id @default(cuid())
+  userId              String
+  taskId              String
+  taskVersionId       String
+  taskVersion         Int
+  status              SpeakingSubmissionStatus @default(DRAFT)
+  audioAssetId        String?
+  storageBucket       String                   @default("speaking-recordings")
+  storagePath         String?
+  uploadTokenHash     String?
+  uploadExpiresAt     DateTime?
+  mimeType            String?
+  sizeBytes           Int?
+  durationMs          Int?
+  consentToRecord     Boolean                  @default(false)
+  retentionDays       Int                      @default(30)
+  deleteAudioAfter    DateTime?
+  transcriptEditable  Boolean                  @default(true)
+  learnerTranscriptCorrection String?
+  failureReason       String?
+  createdAt           DateTime                 @default(now())
+  uploadedAt          DateTime?
+  submittedAt         DateTime?
+  deletedAt           DateTime?
+
+  user          UserProfile         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task          SpeakingTask        @relation(fields: [taskId], references: [id])
+  taskVersionRef SpeakingTaskVersion @relation(fields: [taskVersionId], references: [id])
+  audioAsset    AudioAsset?         @relation(fields: [audioAssetId], references: [id])
+  transcript    SpeechTranscript?
+  assessments   SpeakingAssessment[]
+  feedbackReports SpeakingFeedbackReport[]
+
+  @@index([userId, status, createdAt])
+  @@map("speaking_submissions")
+}
+
+model SpeechTranscript {
+  id                    String   @id @default(cuid())
+  submissionId          String   @unique
+  provider              String
+  model                 String
+  transcript            String
+  confidence            Float?
+  language              String   @default("en")
+  wordTimestamps        Json?
+  flaggedByLearner      Boolean  @default(false)
+  learnerCorrection     String?
+  transcriptErrorNotes  String?
+  createdAt             DateTime @default(now())
+
+  submission       SpeakingSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  transcriptSegments TranscriptSegment[]
+
+  @@map("speech_transcripts")
+}
+
+model SpeakingAssessment {
+  id                    String             @id @default(cuid())
+  submissionId          String
+  schemaVersion         String             @default("1.0")
+  rubricVersion         String
+  promptVersion         String
+  provider              String
+  model                 String
+  assessmentJson        Json
+  audioQuality          AudioQualityStatus
+  pronunciationAssessed Boolean            @default(false)
+  practiceBand          Float?
+  confidence            String
+  status                String
+  latencyMs             Int?
+  usageJson             Json?
+  createdAt             DateTime           @default(now())
+
+  submission SpeakingSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([submissionId, createdAt])
+  @@map("speaking_assessments")
+}
+
+model SpeakingFeedbackReport {
+  id           String   @id @default(cuid())
+  submissionId String
+  reportJson   Json
+  disputeStatus String  @default("none")
+  createdAt    DateTime @default(now())
+
+  submission SpeakingSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@map("speaking_feedback_reports")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IELTS PREP CENTRE
+// ─────────────────────────────────────────────────────────────────────────────
+
+model IeltsTest {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  title          String
+  testType       IeltsType
+  mode           IeltsContentMode
+  description    String?
+  status         ContentStatus   @default(DRAFT)
+  rightsStatus   RightsStatus    @default(LICENSED)
+  rightsSummary  String
+  createdBy      String?
+  reviewedBy     String?
+  publishedAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  versions IeltsTestVersion[]
+
+  @@map("ielts_tests")
+}
+
+model IeltsTestVersion {
+  id                 String        @id @default(cuid())
+  testId             String
+  version            Int
+  title              String
+  status             ContentStatus @default(DRAFT)
+  publicationDate    DateTime?
+  reviewer           String?
+  sourceMetadata     Json?
+  integrityPolicy    Json
+  contentSnapshot    Json
+  listeningShared    Boolean       @default(true)
+  speakingShared     Boolean       @default(true)
+  academicGeneralSeparated Boolean  @default(true)
+  createdAt          DateTime      @default(now())
+
+  test      IeltsTest              @relation(fields: [testId], references: [id], onDelete: Cascade)
+  sections  IeltsTestSection[]
+  tables    IeltsConversionTable[]
+  attempts  IeltsAttempt[]
+
+  @@unique([testId, version])
+  @@map("ielts_test_versions")
+}
+
+model IeltsTestSection {
+  id              String       @id @default(cuid())
+  versionId       String
+  skill           IeltsSection
+  sectionNumber   Int
+  title           String
+  instructions    String
+  durationMinutes Int
+  orderIndex      Int
+
+  version  IeltsTestVersion      @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  tasks    IeltsTask[]
+  attempts IeltsSectionAttempt[]
+
+  @@index([versionId, orderIndex])
+  @@map("ielts_sections")
+}
+
+model IeltsTask {
+  id             String @id @default(cuid())
+  sectionId      String
+  title          String
+  instructions   String
+  taskType       String
+  prompt         String?
+  passageTitle   String?
+  passageText    String?
+  transcript     String?
+  visualData     Json?
+  sourceMetadata Json?
+  orderIndex     Int
+
+  section   IeltsTestSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  questions IeltsQuestion[]
+  audioAssets IeltsAudioAsset[]
+  transcripts IeltsTranscript[]
+  visualAssets IeltsVisualAsset[]
+
+  @@index([sectionId, orderIndex])
+  @@map("ielts_tasks")
+}
+
+model IeltsQuestion {
+  id              String           @id @default(cuid())
+  taskId          String
+  questionNumber  Int
+  type            IeltsQuestionKind
+  prompt          String
+  instructions    String
+  options         Json?
+  displayData     Json?
+  answerKey       Json
+  wordLimit       Int?
+  points          Int              @default(1)
+  questionTypeTag String
+  orderIndex      Int
+
+  task      IeltsTask         @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  rules     IeltsAnswerRule[]
+  responses IeltsResponse[]
+
+  @@index([taskId, orderIndex])
+  @@map("ielts_questions")
+}
+
+model IeltsAnswerRule {
+  id                String  @id @default(cuid())
+  questionId        String
+  ruleKind          String
+  maxWords          Int?
+  acceptedAnswers   Json
+  caseSensitive     Boolean @default(false)
+  ignorePunctuation Boolean @default(true)
+  notes             String?
+
+  question IeltsQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@map("ielts_answer_rules")
+}
+
+model IeltsConversionTable {
+  id             String       @id @default(cuid())
+  versionId      String
+  skill          IeltsSection
+  testType       IeltsType
+  tableVersion   Int          @default(1)
+  conversionRows Json
+  rationale      String
+  reviewer       String?
+  createdAt      DateTime     @default(now())
+
+  version IeltsTestVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+
+  @@unique([versionId, skill, testType, tableVersion])
+  @@map("ielts_conversion_tables")
+}
+
+model IeltsAttempt {
+  id                   String             @id @default(cuid())
+  userId               String
+  testId               String
+  versionId            String
+  status               IeltsAttemptStatus @default(IN_PROGRESS)
+  testType             IeltsType
+  mode                 IeltsContentMode
+  lockedExamMode       Boolean            @default(false)
+  assistanceBlocked    Json
+  startedAt            DateTime           @default(now())
+  expiresAt            DateTime?
+  lastAutosavedAt      DateTime?
+  submittedAt          DateTime?
+  networkEvents        Json?
+  clientState          Json?
+  immutableAfterSubmit Boolean            @default(false)
+
+  version         IeltsTestVersion       @relation(fields: [versionId], references: [id])
+  sectionAttempts IeltsSectionAttempt[]
+  responses       IeltsResponse[]
+  result          IeltsResult?
+
+  @@index([userId, status, startedAt])
+  @@map("ielts_attempts")
+}
+
+model IeltsSectionAttempt {
+  id               String             @id @default(cuid())
+  attemptId        String
+  sectionId        String
+  skill            IeltsSection
+  status           IeltsAttemptStatus @default(IN_PROGRESS)
+  startedAt        DateTime           @default(now())
+  expiresAt        DateTime?
+  submittedAt      DateTime?
+  elapsedSeconds   Int                @default(0)
+  flaggedQuestions String[]           @default([])
+  unansweredCount  Int                @default(0)
+
+  attempt IeltsAttempt     @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  section IeltsTestSection @relation(fields: [sectionId], references: [id])
+
+  @@unique([attemptId, sectionId])
+  @@map("ielts_section_attempts")
+}
+
+model IeltsResponse {
+  id               String   @id @default(cuid())
+  attemptId        String
+  questionId       String
+  userAnswer       Json
+  autosaveRevision Int      @default(1)
+  flagged          Boolean  @default(false)
+  isCorrect        Boolean?
+  earnedPoints     Float?
+  evidence         Json?
+  timeSpentSeconds Int      @default(0)
+  savedAt          DateTime @default(now())
+
+  attempt  IeltsAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question IeltsQuestion @relation(fields: [questionId], references: [id])
+
+  @@unique([attemptId, questionId])
+  @@map("ielts_responses")
+}
+
+model IeltsResult {
+  id               String   @id @default(cuid())
+  attemptId        String   @unique
+  resultJson       Json
+  listeningBand    Float?
+  readingBand      Float?
+  writingBand      Float?
+  speakingBand     Float?
+  overallBand      Float?
+  readinessScore   Int
+  confidence       String
+  unofficialNotice String
+  createdAt        DateTime @default(now())
+
+  attempt IeltsAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  skillEstimates IeltsSkillEstimate[]
+
+  @@map("ielts_results")
+}
+
+model IeltsStrategyLesson {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  skill          String
+  testType       IeltsType?
+  summary        String
+  content        Json
+  minutes        Int
+  sourceMetadata Json?
+  status         ContentStatus @default(PUBLISHED)
+  createdAt      DateTime      @default(now())
+
+  @@map("ielts_strategy_lessons")
+}
+
+model IeltsReadinessSnapshot {
+  id                      String   @id @default(cuid())
+  userId                  String
+  testType                IeltsType
+  targetBand              Float?
+  readinessScore          Int
+  latestOverallBand       Float?
+  weakQuestionTypes       String[]
+  timingIssues            String[]
+  recommendedNextPractice String[]
+  snapshotJson            Json
+  createdAt               DateTime @default(now())
+
+  @@index([userId, testType, createdAt])
+  @@map("ielts_readiness_snapshots")
+}
+
+model OfficialResource {
+  id               String       @id @default(cuid())
+  sourceId         String       @unique
+  url              String       @unique
+  canonicalUrl     String
+  publisher        String
+  title            String
+  category         String
+  approved         Boolean      @default(true)
+  reason           String
+  rightsStatus     RightsStatus @default(REFERENCE_ONLY)
+  verificationDate DateTime
+  factsUsed        String[]     @default([])
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  versions        SourceVersion[]
+  rightsRecords   RightsRecord[]
+  publicResources IeltsPublicResource[]
+
+  @@index([publisher, category])
+  @@map("official_resources")
+}
+
+model SourceVersion {
+  id              String   @id @default(cuid())
+  resourceId      String
+  versionHash     String?
+  retrievedAt     DateTime @default(now())
+  structuredFacts Json
+  extractionTool  String
+  extractionNotes String?
+
+  resource OfficialResource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+
+  @@index([resourceId, retrievedAt])
+  @@map("source_versions")
+}
+
+model RightsRecord {
+  id              String       @id @default(cuid())
+  resourceId      String?
+  contentKind     String
+  contentId       String?
+  rightsStatus    RightsStatus @default(REFERENCE_ONLY)
+  permittedFields String[]     @default([])
+  blockedFields   String[]     @default([])
+  evidence        Json         @default("{}")
+  reviewedBy      String?
+  reviewedAt      DateTime     @default(now())
+
+  resource OfficialResource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+
+  @@index([contentKind, contentId])
+  @@index([rightsStatus])
+  @@map("rights_records")
+}
+
+model ContentProvenance {
+  id                 String       @id @default(cuid())
+  contentKind        String
+  contentId          String
+  contentVersion     Int          @default(1)
+  sourceFactRefs     String[]     @default([])
+  rightsStatus       RightsStatus @default(REFERENCE_ONLY)
+  generationProvider String
+  generationModel    String
+  promptVersion      String
+  generationBatch    String
+  reviewerStatus     String       @default("pending_review")
+  similarityResult   Json         @default("{}")
+  publicationVersion Int          @default(1)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+
+  @@unique([contentKind, contentId, contentVersion])
+  @@index([generationBatch])
+  @@index([reviewerStatus])
+  @@map("content_provenance")
+}
+
+model IeltsVariant {
+  code             String       @id
+  name             String
+  purpose          String
+  scoringType      String
+  scoreRange       String
+  officialUrl      String
+  preparationUrl   String?
+  sampleResourceUrl String?
+  active           Boolean      @default(true)
+  totalTimingMinutes Int?
+  lastVerifiedDate DateTime
+  rightsStatus     RightsStatus @default(REFERENCE_ONLY)
+  sourceFactRefs   String[]     @default([])
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  deliveryModes IeltsDeliveryMode[]
+  skillFormats  IeltsSkillFormat[]
+  scoringRules  IeltsScoringRule[]
+  publicResources IeltsPublicResource[]
+
+  @@map("ielts_variants")
+}
+
+model IeltsDeliveryMode {
+  id          String   @id @default(cuid())
+  variantCode String
+  code        String
+  label       String
+  officialNotes String?
+  sourceFactRefs String[] @default([])
+  active      Boolean  @default(true)
+
+  variant IeltsVariant @relation(fields: [variantCode], references: [code], onDelete: Cascade)
+
+  @@unique([variantCode, code])
+  @@map("ielts_delivery_modes")
+}
+
+model IeltsSkillFormat {
+  id              String   @id @default(cuid())
+  variantCode     String
+  skill           IeltsSection
+  title           String
+  durationMinutes Int?
+  durationMin     Int?
+  durationMax     Int?
+  partCount       Int?
+  taskCount       Int?
+  questionCount   Int?
+  sharedWith      String[] @default([])
+  formatJson      Json     @default("{}")
+  sourceFactRefs  String[] @default([])
+
+  variant IeltsVariant @relation(fields: [variantCode], references: [code], onDelete: Cascade)
+
+  @@unique([variantCode, skill])
+  @@map("ielts_skill_formats")
+}
+
+model IeltsQuestionType {
+  code            String   @id
+  skill           IeltsSection
+  family          String
+  label           String
+  rendererKind    IeltsQuestionKind
+  allowedVariants String[] @default([])
+  answerRuleKind  String
+  sourceFactRefs  String[] @default([])
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+
+  @@index([skill, family])
+  @@map("ielts_question_types")
+}
+
+model IeltsScoringRule {
+  id             String   @id @default(cuid())
+  variantCode    String
+  skill          IeltsSection?
+  scoringType    String
+  ruleVersion    Int      @default(1)
+  criteriaNames  String[] @default([])
+  conversionNotes String?
+  ruleJson       Json     @default("{}")
+  sourceFactRefs String[] @default([])
+  active         Boolean  @default(true)
+  createdAt      DateTime @default(now())
+
+  variant IeltsVariant @relation(fields: [variantCode], references: [code], onDelete: Cascade)
+
+  @@unique([variantCode, skill, ruleVersion])
+  @@map("ielts_scoring_rules")
+}
+
+model IeltsPublicResource {
+  id               String       @id @default(cuid())
+  variantCode      String?
+  officialResourceId String?
+  title            String
+  url              String
+  resourceType     String
+  rightsStatus     RightsStatus @default(REFERENCE_ONLY)
+  sourceFactRefs   String[]     @default([])
+  lastVerifiedDate DateTime
+  active           Boolean      @default(true)
+
+  variant IeltsVariant? @relation(fields: [variantCode], references: [code], onDelete: SetNull)
+  officialResource OfficialResource? @relation(fields: [officialResourceId], references: [id], onDelete: SetNull)
+
+  @@unique([variantCode, url])
+  @@index([resourceType])
+  @@map("ielts_public_resources")
+}
+
+model IeltsAudioAsset {
+  id              String       @id @default(cuid())
+  taskId          String?
+  title           String
+  storageKey      String       @unique
+  mimeType        String
+  durationMs      Int?
+  checksum        String?
+  accentTags      String[]     @default([])
+  speakerCount    Int          @default(1)
+  rightsStatus    RightsStatus @default(LICENSED)
+  provenanceId    String?
+  sourceMetadata  Json         @default("{}")
+  createdAt       DateTime     @default(now())
+
+  task IeltsTask? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  transcripts IeltsTranscript[]
+
+  @@index([taskId])
+  @@map("ielts_audio_assets")
+}
+
+model IeltsTranscript {
+  id             String       @id @default(cuid())
+  taskId         String?
+  audioAssetId   String?
+  transcriptText String
+  segments       Json         @default("[]")
+  rightsStatus   RightsStatus @default(LICENSED)
+  provenanceId   String?
+  createdAt      DateTime     @default(now())
+
+  task IeltsTask? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  audioAsset IeltsAudioAsset? @relation(fields: [audioAssetId], references: [id], onDelete: SetNull)
+
+  @@index([taskId])
+  @@index([audioAssetId])
+  @@map("ielts_transcripts")
+}
+
+model IeltsVisualAsset {
+  id              String       @id @default(cuid())
+  taskId          String?
+  assetKind       String
+  title           String
+  structuredData  Json
+  altText         String
+  longDescription String
+  storageKey      String?
+  rightsStatus    RightsStatus @default(LICENSED)
+  provenanceId    String?
+  version         Int          @default(1)
+  createdAt       DateTime     @default(now())
+
+  task IeltsTask? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  @@index([taskId])
+  @@map("ielts_visual_assets")
+}
+
+model IeltsSkillEstimate {
+  id                    String   @id @default(cuid())
+  resultId              String
+  skill                 IeltsSection
+  status                String
+  rawScore              Float?
+  maxRawScore           Float?
+  bandEstimate          Float?
+  passFailEstimate      String?
+  confidence            String
+  questionTypeBreakdown Json     @default("[]")
+  evidence              Json     @default("{}")
+  createdAt             DateTime @default(now())
+
+  result IeltsResult @relation(fields: [resultId], references: [id], onDelete: Cascade)
+
+  @@unique([resultId, skill])
+  @@map("ielts_skill_estimates")
+}
+
+model IeltsMockTest {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  difficulty  CefrLevel
+  sections    Json // { section, trackId/passageId/promptId/taskId }[]
+  createdAt   DateTime  @default(now())
+
+  attempts IeltsMockAttempt[]
+
+  @@map("ielts_mock_tests")
+}
+
+model IeltsMockAttempt {
+  id          String    @id @default(cuid())
+  userId      String
+  mockTestId  String
+  answers     Json // all section answers
+  scores      Json? // { listening, reading, writing, speaking, overall }
+  bandScore   Float?
+  completed   Boolean   @default(false)
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+
+  user     UserProfile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  mockTest IeltsMockTest @relation(fields: [mockTestId], references: [id])
+
+  @@map("ielts_mock_attempts")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MISTAKE BANK & PHRASEBOOK
+// ─────────────────────────────────────────────────────────────────────────────
+
+model MistakeBankEntry {
+  id            String   @id @default(cuid())
+  userId        String
+  skill         Skill
+  context       String // the question/prompt
+  userAnswer    String
+  correctAnswer String
+  explanation   String?
+  reviewed      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("mistake_bank_entries")
+}
+
+model PhrasebookEntry {
+  id      String   @id @default(cuid())
+  userId  String
+  phrase  String
+  meaning String?
+  example String?
+  context String?
+  tags    String[]
+  savedAt DateTime @default(now())
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("phrasebook_entries")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ACHIEVEMENTS & GAMIFICATION
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Achievement {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String
+  icon        String // lucide icon name
+  xpReward    Int      @default(50)
+  condition   Json // { type, threshold, ... }
+  rarity      String   @default("common") // common, rare, epic, legendary
+  createdAt   DateTime @default(now())
+
+  userAchievements UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  id            String   @id @default(cuid())
+  userId        String
+  achievementId String
+  earnedAt      DateTime @default(now())
+
+  user        UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+
+  @@unique([userId, achievementId])
+  @@map("user_achievements")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AI TUTOR
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AiTutorSession {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String?
+  messages  Json // { role: 'user'|'assistant', content, timestamp }[]
+  context   Json? // { currentModule, cefrLevel, recentMistakes }
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ai_tutor_sessions")
+}
+
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// PHASE 9 ANALYTICS & STANDALONE TUTOR
+// â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+model LearningEvent {
+  id              String             @id @default(cuid())
+  userId          String
+  eventType       AnalyticsEventType
+  module          AnalyticsModule
+  sourceId        String
+  sourceVersion   Int
+  idempotencyKey  String             @unique
+  occurredAt      DateTime
+  durationSeconds Int?
+  score           Float?
+  skillTags       String[]           @default([])
+  conceptTags     String[]           @default([])
+  metadata        Json
+  correctionOfId  String?
+  createdAt       DateTime           @default(now())
+
+  @@index([userId, eventType, occurredAt])
+  @@index([userId, module, occurredAt])
+  @@map("learning_events")
+}
+
+model AnalyticsDailyRollup {
+  id                    String   @id @default(cuid())
+  userId                String
+  date                  DateTime @db.Date
+  timezone              String
+  activeStudySeconds    Int      @default(0)
+  completedActivities   Int      @default(0)
+  dailyPlanCompletion   Float?
+  xpEarned              Int      @default(0)
+  streakDay             Boolean  @default(false)
+  moduleBreakdown       Json
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@unique([userId, date])
+  @@map("analytics_daily_rollups")
+}
+
+model SkillSnapshot {
+  id              String   @id @default(cuid())
+  userId          String
+  skill           Skill
+  cefrEstimate    CefrLevel?
+  performanceJson Json
+  confidence      String
+  evidenceCount   Int
+  snapshotAt      DateTime @default(now())
+
+  @@index([userId, skill, snapshotAt])
+  @@map("skill_snapshots")
+}
+
+model ConceptMasterySnapshot {
+  id              String        @id @default(cuid())
+  userId          String
+  conceptId       String
+  lessonId        String?
+  masteryState    MasteryState
+  masteryScore    Float
+  confidence      String
+  evidenceCount   Int
+  recentTrend     AnalyticsTrend
+  snapshotAt      DateTime      @default(now())
+
+  @@index([userId, conceptId, snapshotAt])
+  @@map("concept_mastery_snapshots")
+}
+
+model WeakSpot {
+  id                 String           @id @default(cuid())
+  userId             String
+  skill              String
+  conceptId          String?
+  severity           WeakSpotSeverity
+  confidence         String
+  evidenceCount      Int
+  recentTrend        AnalyticsTrend
+  reasons            String[]
+  recommendedActions String[]
+  relatedLessons     Json
+  sourceEventIds     String[]
+  status             String           @default("active")
+  calculatedAt       DateTime         @default(now())
+
+  @@index([userId, skill, status, calculatedAt])
+  @@map("weak_spots")
+}
+
+model InsightSnapshot {
+  id              String   @id @default(cuid())
+  userId          String
+  dateRangeStart  DateTime
+  dateRangeEnd    DateTime
+  insightJson     Json
+  weakSpotIds     String[]
+  createdAt       DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("insight_snapshots")
+}
+
+model TutorThread {
+  id              String   @id @default(cuid())
+  userId          String
+  title           String
+  privacyMode     String   @default("minimal_context")
+  deletedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+  @@map("tutor_threads")
+}
+
+model TutorMessage {
+  id              String   @id @default(cuid())
+  threadId        String
+  userId          String
+  role            String
+  mode            TutorMode?
+  content         String
+  structuredJson  Json?
+  promptVersion   String?
+  tokenEstimate   Int      @default(0)
+  costEstimate    Float    @default(0)
+  createdAt       DateTime @default(now())
+  deletedAt       DateTime?
+
+  @@index([userId, threadId, createdAt])
+  @@map("tutor_messages")
+}
+
+model TutorContextSummary {
+  id              String   @id @default(cuid())
+  threadId        String
+  userId          String
+  summaryJson     Json
+  messageCount    Int
+  createdAt       DateTime @default(now())
+
+  @@index([userId, threadId, createdAt])
+  @@map("tutor_context_summaries")
+}
+
+model TutorAction {
+  id              String   @id @default(cuid())
+  threadId        String
+  userId          String
+  actionType      String
+  targetId        String?
+  label           String
+  status          String   @default("suggested")
+  payload         Json?
+  createdAt       DateTime @default(now())
+
+  @@index([userId, threadId, createdAt])
+  @@map("tutor_actions")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ADMIN
+// ─────────────────────────────────────────────────────────────────────────────
+
+model SystemSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("system_settings")
+}
+
+model AiUsageLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  feature   String // ai_tutor, writing_feedback, speaking_feedback, etc.
+  tokensIn  Int      @default(0)
+  tokensOut Int      @default(0)
+  cost      Float    @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("ai_usage_logs")
+}
+
+// Phase 10: secure administration and content operations
+model AdminRoleAssignment {
+  id        String    @id @default(cuid())
+  userId    String
+  role      AdminRole
+  grantedBy String
+  reason    String?
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, role, revokedAt])
+  @@index([userId, role])
+  @@map("admin_role_assignments")
+}
+
+model AdminUserControl {
+  userId       String   @id
+  status       String   @default("active")
+  usageLimit   Int      @default(50)
+  roleVersion  Int      @default(1)
+  updatedBy    String?
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+
+  @@map("admin_user_controls")
+}
+
+model AdminAuditLog {
+  id          String   @id @default(cuid())
+  actorId     String
+  action      String
+  targetType  String
+  targetId    String?
+  status      String   @default("success")
+  summary     String
+  metadata    Json     @default("{}")
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  @@index([actorId, action, createdAt])
+  @@index([targetType, targetId])
+  @@map("admin_audit_logs")
+}
+
+model AdminContentItem {
+  id                    String             @id @default(cuid())
+  domain                AdminContentDomain
+  sourceModel           String
+  sourceId              String
+  title                 String
+  slug                  String?
+  currentVersion        Int                @default(1)
+  status                EditorialStatus    @default(DRAFT)
+  ownerId               String
+  reviewerId            String?
+  scheduledAt           DateTime?
+  publishedAt           DateTime?
+  archivedAt            DateTime?
+  translationStatus     String             @default("not_started")
+  accessibilityStatus   String             @default("unknown")
+  rightsStatus          RightsStatus       @default(PERMISSION_REQUIRED)
+  duplicateFingerprint  String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  versions AdminContentVersion[]
+  comments AdminReviewerComment[]
+
+  @@unique([domain, sourceId])
+  @@index([domain, status])
+  @@index([duplicateFingerprint])
+  @@map("admin_content_items")
+}
+
+model AdminContentVersion {
+  id           String          @id @default(cuid())
+  itemId       String
+  version      Int
+  status       EditorialStatus @default(DRAFT)
+  snapshot     Json
+  validation   Json            @default("{}")
+  createdBy    String
+  immutable    Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+
+  item AdminContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([itemId, version])
+  @@map("admin_content_versions")
+}
+
+model AdminReviewerComment {
+  id        String   @id @default(cuid())
+  itemId    String
+  version   Int
+  authorId  String
+  body      String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  item AdminContentItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([itemId, version])
+  @@map("admin_reviewer_comments")
+}
+
+model AdminSourceRightsRecord {
+  id           String             @id @default(cuid())
+  itemId       String
+  title        String
+  publisher    String
+  url          String?
+  rightsStatus RightsStatus       @default(PERMISSION_REQUIRED)
+  licence      String?
+  purpose      String
+  evidence     Json               @default("{}")
+  createdAt    DateTime           @default(now())
+
+  @@index([itemId])
+  @@map("admin_source_rights_records")
+}
+
+model AdminMediaAsset {
+  id              String   @id @default(cuid())
+  ownerId          String
+  filename         String
+  mimeType         String
+  storageKey       String
+  accessLevel      String   @default("private")
+  rightsStatus     RightsStatus @default(PERMISSION_REQUIRED)
+  altText          String?
+  transcript       String?
+  durationSeconds  Int?
+  createdAt        DateTime @default(now())
+
+  @@index([ownerId, createdAt])
+  @@map("admin_media_assets")
+}
+
+model AdminTranslationRecord {
+  id             String   @id @default(cuid())
+  itemId          String
+  locale          String
+  status          String   @default("missing")
+  sourceVersion   Int
+  translatedVersion Int?
+  reviewerId      String?
+  updatedAt       DateTime @updatedAt
+
+  @@unique([itemId, locale, sourceVersion])
+  @@map("admin_translation_records")
+}
+
+model AdminBulkImportJob {
+  id          String   @id @default(cuid())
+  actorId     String
+  domain      AdminContentDomain
+  dryRun      Boolean  @default(true)
+  status      String   @default("validated")
+  rowCount    Int      @default(0)
+  errors      Json     @default("[]")
+  duplicates  Json     @default("[]")
+  createdAt   DateTime @default(now())
+
+  @@index([actorId, domain, createdAt])
+  @@map("admin_bulk_import_jobs")
+}
+
+model AiPromptTemplate {
+  id          String       @id @default(cuid())
+  feature     AiOpsFeature
+  name        String
+  description String?
+  status      AiOpsStatus  @default(DRAFT)
+  createdBy   String
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  versions AiPromptVersionRecord[]
+
+  @@unique([feature, name])
+  @@map("ai_prompt_templates")
+}
+
+model AiPromptVersionRecord {
+  id                    String      @id @default(cuid())
+  templateId             String
+  version                Int
+  privatePrompt          String
+  schemaVersion          String
+  structuredOutputSchema Json
+  modelCompatibility     String[]
+  status                 AiOpsStatus @default(DRAFT)
+  rolloutPercentage      Int         @default(0)
+  rollbackVersion        Int?
+  testResults            Json        @default("{}")
+  createdBy              String
+  reviewedBy             String?
+  createdAt              DateTime    @default(now())
+
+  template AiPromptTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+
+  @@unique([templateId, version])
+  @@map("ai_prompt_version_records")
+}
+
+model AiModelAlias {
+  id                String       @id @default(cuid())
+  feature           AiOpsFeature
+  alias             String
+  provider          String
+  modelId           String
+  timeoutMs         Int          @default(15000)
+  maxOutputTokens   Int          @default(1200)
+  temperature       Float        @default(0.2)
+  dailyLimit        Int          @default(1000)
+  userLimit         Int          @default(50)
+  fallbackAlias     String?
+  rolloutPercentage Int          @default(100)
+  enabled           Boolean      @default(true)
+  status            AiOpsStatus  @default(ACTIVE)
+  createdBy         String
+  updatedAt         DateTime     @updatedAt
+
+  @@unique([feature, alias])
+  @@map("ai_model_aliases")
+}
+
+model AiOpsMetric {
+  id                String       @id @default(cuid())
+  feature           AiOpsFeature
+  alias             String
+  promptVersion     String?
+  requestCount      Int          @default(0)
+  failureCount      Int          @default(0)
+  invalidSchemaCount Int         @default(0)
+  averageLatencyMs  Int          @default(0)
+  cost              Float        @default(0)
+  createdAt         DateTime     @default(now())
+
+  @@index([feature, alias, createdAt])
+  @@map("ai_ops_metrics")
+}
+
+model AdminDataWorkflowRequest {
+  id          String              @id @default(cuid())
+  userId      String
+  kind        AdminWorkflowKind
+  status      AdminWorkflowStatus @default(REQUESTED)
+  requestedBy String
+  approvedBy  String?
+  completedAt DateTime?
+  metadata    Json                @default("{}")
+  createdAt   DateTime            @default(now())
+
+  @@index([userId, kind, status])
+  @@map("admin_data_workflow_requests")
+}

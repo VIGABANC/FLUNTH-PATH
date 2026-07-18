@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Onboarding Preferences</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#6cf8bb",
+                        "primary": "#3525cd",
+                        "on-primary-fixed": "#0f0069",
+                        "secondary": "#006c49",
+                        "surface-variant": "#d3e4fe",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-primary-container": "#dad7ff",
+                        "surface": "#f8f9ff",
+                        "background": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-background": "#0b1c30",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-surface-variant": "#464555",
+                        "surface-container-low": "#eff4ff",
+                        "primary-fixed": "#e2dfff",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#885500",
+                        "on-tertiary-container": "#ffd4a4",
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "surface-container-high": "#dce9ff",
+                        "surface-dim": "#cbdbf5",
+                        "tertiary-fixed": "#ffddb8",
+                        "tertiary": "#684000",
+                        "secondary-fixed": "#6ffbbe",
+                        "outline-variant": "#c7c4d8",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#4edea3",
+                        "outline": "#777587",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "inverse-primary": "#c3c0ff",
+                        "primary-container": "#4f46e5",
+                        "on-secondary-fixed": "#002113",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-secondary-container": "#00714d",
+                        "surface-bright": "#f8f9ff",
+                        "error": "#ba1a1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "margin-mobile": "16px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .selectable-card {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .selectable-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(53, 37, 205, 0.05);
+            border-color: #c3c0ff; /* primary-fixed-dim */
+        }
+        .selectable-card.selected {
+            border-color: #3525cd; /* primary */
+            background-color: #e5eeff; /* surface-container */
+        }
+        
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased">
+<!-- Top Navigation (Onboarding - Minimal) -->
+<header class="w-full sticky top-0 z-50 bg-surface shadow-sm h-16 flex items-center justify-between px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-sm cursor-pointer">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">school</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">FluentPath</span>
+</div>
+<div>
+<!-- Skip or Help -->
+<button class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md px-4 py-2 rounded-full">Help</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-center w-full max-w-3xl mx-auto px-margin-mobile md:px-gutter py-xl relative">
+<!-- Progress Indicator -->
+<div class="w-full mb-xl">
+<div class="flex justify-between items-center mb-sm font-label-md text-label-md text-on-surface-variant">
+<span>Step 2 of 3: Personalize</span>
+<span>66%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full progress-bar-fill w-2/3 rounded-full"></div>
+</div>
+</div>
+<div class="w-full glass-card rounded-xl p-md md:p-xl space-y-2xl">
+<div class="text-center space-y-sm">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Tailor your path</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Tell us a bit about your learning style and goals so we can build your personalized curriculum.</p>
+</div>
+<!-- Section 1: Daily Goal -->
+<section class="space-y-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                    Set your daily goal
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="selectable-card rounded-lg p-md bg-surface border border-outline-variant flex flex-col items-center justify-center text-center group" onclick="toggleSelection(this, 'goal')">
+<span class="material-symbols-outlined text-4xl mb-sm text-outline group-[.selected]:text-primary transition-colors">directions_walk</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Casual</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">10 mins / day</p>
+</div>
+<div class="selectable-card rounded-lg p-md bg-surface border border-outline-variant flex flex-col items-center justify-center text-center group selected" onclick="toggleSelection(this, 'goal')">
+<span class="material-symbols-outlined text-4xl mb-sm text-outline group-[.selected]:text-primary transition-colors" style="font-variation-settings: 'FILL' 1;">directions_run</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Regular</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">20 mins / day</p>
+</div>
+<div class="selectable-card rounded-lg p-md bg-surface border border-outline-variant flex flex-col items-center justify-center text-center group" onclick="toggleSelection(this, 'goal')">
+<span class="material-symbols-outlined text-4xl mb-sm text-outline group-[.selected]:text-primary transition-colors">sprint</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-xs">Intense</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">30+ mins / day</p>
+</div>
+</div>
+</section>
+<!-- Section 2: Interests -->
+<section class="space-y-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">interests</span>
+                    What topics interest you?
+                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select all that apply.</p>
+<div class="flex flex-wrap gap-sm">
+<div class="selectable-card rounded-full px-4 py-2 bg-surface border border-outline-variant flex items-center gap-2 group selected" onclick="toggleMultiSelection(this)">
+<span class="material-symbols-outlined text-sm group-[.selected]:text-primary">flight_takeoff</span>
+<span class="font-body-sm text-body-sm font-semibold">Travel</span>
+</div>
+<div class="selectable-card rounded-full px-4 py-2 bg-surface border border-outline-variant flex items-center gap-2 group" onclick="toggleMultiSelection(this)">
+<span class="material-symbols-outlined text-sm group-[.selected]:text-primary">business_center</span>
+<span class="font-body-sm text-body-sm font-semibold">Business</span>
+</div>
+<div class="selectable-card rounded-full px-4 py-2 bg-surface border border-outline-variant flex items-center gap-2 group selected" onclick="toggleMultiSelection(this)">
+<span class="material-symbols-outlined text-sm group-[.selected]:text-primary">restaurant</span>
+<span class="font-body-sm text-body-sm font-semibold">Food</span>
+</div>
+<div class="selectable-card rounded-full px-4 py-2 bg-surface border border-outline-variant flex items-center gap-2 group" onclick="toggleMultiSelection(this)">
+<span class="material-symbols-outlined text-sm group-[.selected]:text-primary">movie</span>
+<span class="font-body-sm text-body-sm font-semibold">Culture</span>
+</div>
+<div class="selectable-card rounded-full px-4 py-2 bg-surface border border-outline-variant flex items-center gap-2 group" onclick="toggleMultiSelection(this)">
+<span class="material-symbols-outlined text-sm group-[.selected]:text-primary">science</span>
+<span class="font-body-sm text-body-sm font-semibold">Science</span>
+</div>
+<div class="selectable-card rounded-full px-4 py-2 bg-surface border border-outline-variant flex items-center gap-2 group" onclick="toggleMultiSelection(this)">
+<span class="material-symbols-outlined text-sm group-[.selected]:text-primary">favorite</span>
+<span class="font-body-sm text-body-sm font-semibold">Romance</span>
+</div>
+</div>
+</section>
+<!-- Section 3: Native Language -->
+<section class="space-y-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">translate</span>
+                    Native language
+                </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We'll use this for translations and explanations.</p>
+<div class="relative w-full max-w-sm">
+<select class="block w-full rounded-lg border-outline-variant bg-surface px-4 py-3 text-on-surface focus:border-primary focus:ring-primary font-body-md text-body-md appearance-none">
+<option value="en">English</option>
+<option value="es">Español (Spanish)</option>
+<option value="fr">Français (French)</option>
+<option value="de">Deutsch (German)</option>
+<option value="zh">中文 (Chinese)</option>
+<option value="ja">日本語 (Japanese)</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-on-surface-variant">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<div class="pt-xl flex justify-between items-center border-t border-outline-variant">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface px-4 py-2 rounded-full transition-colors">
+                    Back
+                </button>
+<button class="bg-primary hover:bg-primary-container text-on-primary hover:text-on-primary-container font-label-md text-label-md px-8 py-3 rounded-full flex items-center gap-2 transition-all shadow-sm hover:shadow-md">
+                    Continue to Dashboard
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer - Hidden on Onboarding to focus on flow, but providing minimal copyright if needed -->
+<footer class="w-full py-md mt-auto text-center font-body-sm text-body-sm text-on-surface-variant">
+        © 2024 FluentPath AI
+    </footer>
+<script>
+        // Simple JS for card selection micro-interactions
+        function toggleSelection(element, groupName) {
+            // Remove 'selected' from all siblings in the same grid/group
+            const siblings = element.parentElement.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('selected');
+                // find icon and turn off fill
+                let icon = sibling.querySelector('.material-symbols-outlined');
+                if(icon) icon.style.fontVariationSettings = "'FILL' 0";
+            }
+            // Add 'selected' to clicked element
+            element.classList.add('selected');
+            let icon = element.querySelector('.material-symbols-outlined');
+            if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+        }
+
+        function toggleMultiSelection(element) {
+            element.classList.toggle('selected');
+        }
+    </script>
+</body></html>

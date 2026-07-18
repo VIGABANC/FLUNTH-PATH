@@ -1,0 +1,19 @@
+# Document-Versus-Code Drift Matrix
+
+| Claim or source | Current repository evidence | Status | Step 2 implication |
+|---|---|---|---|
+| Original/provider notes mention Lovable Cloud, TanStack/Lovable conventions and Clerk. | `package.json`, `README.md`, `src/app`, `src/lib/auth.ts` and ADR-0001 show Next.js App Router, Supabase Auth and Prisma/PostgreSQL. | Contradicted | Treat Supabase/Prisma/Next as current-state baseline unless Step 2 explicitly decides a migration. |
+| Older `FLUENTPATH_IMPLEMENTATION_AUDIT.md` says README is boilerplate and public/legal/profile/settings routes are missing. | Current `README.md` documents the real architecture; route files and build output show `/features`, `/levels`, `/about`, `/privacy`, `/terms`, `/profile`, `/settings`. | Contradicted/stale | Supersede older audit findings with current evidence. |
+| Older audit says writing submit uses `mock-user-123`. | `src/app/api/writing/submit/route.ts` now calls `getCurrentUser()`, rejects unauthenticated users and writes `user.id`. | Contradicted/stale | Do not carry this as a current confirmed issue; verify regression tests in security phases. |
+| Older audit says IELTS attempt ID routes lack auth/ownership and attempts are process-memory only. | Active IELTS API routes call `getCurrentUser()` and persisted functions with `{ id, userId }`; `src/lib/ielts/attempt-store.ts` still contains older in-memory helper functions plus persisted functions. | Partially contradicted | Current route path appears persisted/owned; Step 3 should decide whether older exported in-memory helpers are dead code or residual risk. |
+| Phase reviews claim `npx tsc --noEmit` passes. | Fresh Step 1 run failed in `tests/components/PlacementTestClient.test.tsx` due readonly fixture types passed to mutable array props. | Contradicted | Fix typecheck before final release gate. |
+| Earlier docs say `prisma migrate status` timed out. | Fresh Step 1 run passed: one migration found and database schema up to date. | Contradicted/stale for current environment | Keep migration status as environment-sensitive; current local env passes. |
+| Phase 9 review says demo analytics are explicit opt-in only. | `src/app/api/analytics/dashboard/route.ts` and `weak-spots/route.ts` seed demo data only when `?demo=1`; normal reads do not auto-seed. | Observed aligned | Preserve explicit demo boundary. |
+| Phase 10 review says several stores remain in-process. | `src/lib/admin/phase10-content.ts`, `phase10-ai-ops.ts`, `phase10-audit.ts`, `phase10-users.ts` contain Maps/arrays. | Observed aligned | Step 2/6 should decide production durability requirement and migration path. |
+| Phase docs claim FSRS scheduling. | `ts-fsrs` dependency, `src/lib/flashcards.ts`, `src/lib/flashcard-utils.ts`, UI copy and schema show FSRS. | Observed aligned | FSRS should remain canonical; SM-2 references should be treated as stale unless found later. |
+| Master plan mentions Firecrawl one-time acquisition. | No Firecrawl dependency or route was found; admin import workflow and Playwright tests/scripts exist. | Unknown/partial | Step 2 must decide if source acquisition is a required module, and whether Firecrawl is in or out of scope. |
+| Architecture blueprint says PostgreSQL via Supabase/Replit-compatible connection. | `.env.example` uses Supabase-style pooled/direct URLs; no Replit deployment file was detected. | Partially documented, not fully observed | Decide deployment target in Step 2. |
+
+## Drift Summary
+
+The repository has undergone remediation after older audits. Current code is substantially ahead of `FLUENTPATH_IMPLEMENTATION_AUDIT.md`, but some phase completion claims are stronger than current fresh validation supports because standalone typecheck now fails and production/provider verification remains environment-limited.

@@ -1,0 +1,74 @@
+{
+  "metadata": {
+    "project": "FluentPath",
+    "step": 6,
+    "skill": "secure-project-engineer",
+    "date": "2026-07-03",
+    "gate": "PASS WITH RECORDED RISKS"
+  },
+  "findings": [
+    {
+      "id": "SEC-001",
+      "status": "Verified Fixed",
+      "severity": "High",
+      "evidence": [
+        "src/components/grammar/ai-tutor-panel.tsx renders tutor content through SafeTutorMessageContent instead of dangerouslySetInnerHTML.",
+        "tests/components/AiTutorPanel.test.tsx verifies an <img onerror> payload remains text and no img element is created.",
+        "rg dangerouslySetInnerHTML|<script|onerror src/components/grammar tests/components/AiTutorPanel.test.tsx found only the test payload."
+      ],
+      "residualRisk": "AI output may still be inaccurate or policy-violating; output encoding no longer depends on model behavior."
+    },
+    {
+      "id": "SEC-002",
+      "status": "Partially Fixed",
+      "severity": "Medium",
+      "evidence": [
+        "src/lib/admin/phase10-audit.ts persists audit entries to Prisma adminAuditLog when available.",
+        "src/app/api/admin/phase10/audit/route.ts reads through listAuditDurable.",
+        "Existing Phase 10 route tests still pass."
+      ],
+      "residualRisk": "Admin content, user workflow and AI ops state still use process-local maps and require a broader Prisma migration."
+    },
+    {
+      "id": "SEC-003",
+      "status": "Verified Fixed",
+      "severity": "Medium",
+      "evidence": [
+        "next.config.ts exports securityHeaders and applies them to /:path* through headers().",
+        "tests/security-hardening.test.ts verifies CSP, frame, referrer, content-type and permissions headers."
+      ],
+      "residualRisk": "CSP is compatible/static and includes unsafe-inline; stricter nonce/SRI CSP remains future hardening."
+    },
+    {
+      "id": "SEC-004",
+      "status": "Partially Fixed",
+      "severity": "Medium",
+      "evidence": [
+        "src/lib/security/rate-limit.ts adds shared rate limiting with Prisma aiUsageLog durable ledger and memory fallback.",
+        "src/app/api/academy/tutor/route.ts, src/lib/analytics/tutor.ts and src/app/api/speaking/upload/route.ts call the shared limiter.",
+        "tests/security-hardening.test.ts verifies over-limit blocking and bucket/user separation."
+      ],
+      "residualRisk": "Distributed enforcement depends on Prisma aiUsageLog availability; reading lookup and writing/speaking evaluator routes should receive the same limiter in a later hardening pass."
+    },
+    {
+      "id": "SEC-005",
+      "status": "Accepted Risk",
+      "severity": "Medium",
+      "evidence": [
+        "npm audit --audit-level=high passed with no high or critical advisories.",
+        "npm audit --json reported 5 moderate advisories.",
+        "npm audit fix --force would install breaking/downgrade versions rather than a safe compatible patch."
+      ],
+      "residualRisk": "Moderate Next/PostCSS and Prisma dev-chain advisories remain until upstream compatible fixes are available."
+    },
+    {
+      "id": "SEC-006",
+      "status": "Partially Fixed",
+      "severity": "Low",
+      "evidence": [
+        "tests/security-hardening.test.ts asserts production IELTS attempt routes do not import legacy in-memory helpers."
+      ],
+      "residualRisk": "Legacy helpers remain exported from src/lib/ielts/attempt-store.ts and should be removed or moved to test-only utilities later."
+    }
+  ]
+}

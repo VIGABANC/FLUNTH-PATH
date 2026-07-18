@@ -1,0 +1,86 @@
+{
+  "date": "2026-07-03",
+  "step": 9,
+  "skill": "secure-project-engineer",
+  "findings": [
+    {
+      "id": "SEC-001",
+      "title": "Grammar AI tutor rendered AI-controlled content as HTML",
+      "originalSeverity": "High",
+      "finalSeverity": "None",
+      "status": "Verified Fixed",
+      "confidence": "Confirmed",
+      "evidence": [
+        "Executable source scan found no dangerouslySetInnerHTML sink.",
+        "tests/components/AiTutorPanel.test.tsx passed in the full Vitest suite.",
+        "npx vitest run passed 20 files / 100 tests."
+      ],
+      "residualRisk": "AI content can still be educationally inaccurate; browser XSS sink is removed."
+    },
+    {
+      "id": "SEC-002",
+      "title": "Phase 10 admin state used process-local memory",
+      "originalSeverity": "Medium",
+      "finalSeverity": "Medium",
+      "status": "Partially Fixed",
+      "confidence": "Confirmed",
+      "evidence": [
+        "Admin audit entries persist through Prisma when available.",
+        "Residual process-local content, user and AI ops workflow state is documented."
+      ],
+      "residualRisk": "Restart/drift risk remains for some admin workflow state until a broader Prisma migration is implemented."
+    },
+    {
+      "id": "SEC-003",
+      "title": "Missing security headers and CSP",
+      "originalSeverity": "Medium",
+      "finalSeverity": "None",
+      "status": "Verified Fixed",
+      "confidence": "Confirmed",
+      "evidence": [
+        "next.config.ts applies securityHeaders to all routes.",
+        "tests/security-hardening.test.ts passed in the full Vitest suite."
+      ],
+      "residualRisk": "Current CSP is compatible and includes unsafe-inline; nonce/SRI CSP remains future hardening."
+    },
+    {
+      "id": "SEC-004",
+      "title": "AI and high-cost routes lacked shared durable rate limiting",
+      "originalSeverity": "Medium",
+      "finalSeverity": "Medium",
+      "status": "Partially Fixed",
+      "confidence": "Confirmed",
+      "evidence": [
+        "Shared limiter with Prisma durable ledger exists in src/lib/security/rate-limit.ts.",
+        "tests/security-hardening.test.ts verifies over-limit blocking and user/bucket separation."
+      ],
+      "residualRisk": "Some evaluator routes should receive the same limiter in a future hardening pass."
+    },
+    {
+      "id": "SEC-005",
+      "title": "Moderate dependency advisories",
+      "originalSeverity": "Medium",
+      "finalSeverity": "Medium",
+      "status": "Accepted Risk",
+      "confidence": "Confirmed",
+      "evidence": [
+        "npm audit --audit-level=high passed.",
+        "security/npm-audit-final.json records 0 critical, 0 high and 5 moderate advisories."
+      ],
+      "residualRisk": "Moderate advisories remain until compatible non-breaking updates are available."
+    },
+    {
+      "id": "SEC-006",
+      "title": "Legacy IELTS in-memory helpers remain exported",
+      "originalSeverity": "Low",
+      "finalSeverity": "Low",
+      "status": "Partially Fixed",
+      "confidence": "Confirmed",
+      "evidence": [
+        "tests/security-hardening.test.ts asserts production IELTS attempt routes do not import the legacy helper."
+      ],
+      "residualRisk": "Legacy helper module should be removed or moved to test-only utilities."
+    }
+  ],
+  "unresolvedCriticalOrHighFindings": []
+}

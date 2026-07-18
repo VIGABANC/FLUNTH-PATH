@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+
+<html class="light" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Learner Dashboard</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-primary-fixed-variant": "#3323cc",
+                "on-error-container": "#93000a",
+                "inverse-on-surface": "#eaf1ff",
+                "secondary-container": "#6cf8bb",
+                "primary": "#3525cd",
+                "on-primary-fixed": "#0f0069",
+                "secondary": "#006c49",
+                "surface-variant": "#d3e4fe",
+                "surface-tint": "#4d44e3",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#e5eeff",
+                "on-primary-container": "#dad7ff",
+                "surface": "#f8f9ff",
+                "background": "#f8f9ff",
+                "on-surface": "#0b1c30",
+                "on-secondary-fixed-variant": "#005236",
+                "on-background": "#0b1c30",
+                "primary-fixed-dim": "#c3c0ff",
+                "on-surface-variant": "#464555",
+                "surface-container-low": "#eff4ff",
+                "primary-fixed": "#e2dfff",
+                "on-primary": "#ffffff",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#885500",
+                "on-tertiary-container": "#ffd4a4",
+                "error-container": "#ffdad6",
+                "on-error": "#ffffff",
+                "inverse-surface": "#213145",
+                "surface-container-high": "#dce9ff",
+                "surface-dim": "#cbdbf5",
+                "tertiary-fixed": "#ffddb8",
+                "tertiary": "#684000",
+                "secondary-fixed": "#6ffbbe",
+                "outline-variant": "#c7c4d8",
+                "on-tertiary": "#ffffff",
+                "secondary-fixed-dim": "#4edea3",
+                "outline": "#777587",
+                "tertiary-fixed-dim": "#ffb95f",
+                "surface-container-highest": "#d3e4fe",
+                "on-tertiary-fixed-variant": "#653e00",
+                "inverse-primary": "#c3c0ff",
+                "primary-container": "#4f46e5",
+                "on-secondary-fixed": "#002113",
+                "on-tertiary-fixed": "#2a1700",
+                "on-secondary-container": "#00714d",
+                "surface-bright": "#f8f9ff",
+                "error": "#ba1a1a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "gutter": "24px",
+                "md": "16px",
+                "2xl": "48px",
+                "margin-mobile": "16px",
+                "3xl": "64px",
+                "xs": "4px",
+                "sm": "8px",
+                "base": "4px",
+                "lg": "24px",
+                "xl": "32px",
+                "container-max": "1280px"
+        },
+        "fontFamily": {
+                "body-sm": [
+                        "Inter"
+                ],
+                "display-lg-mobile": [
+                        "Inter"
+                ],
+                "display-lg": [
+                        "Inter"
+                ],
+                "label-md": [
+                        "Inter"
+                ],
+                "headline-sm": [
+                        "Inter"
+                ],
+                "headline-md": [
+                        "Inter"
+                ],
+                "body-md": [
+                        "Inter"
+                ],
+                "body-lg": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg-mobile": [
+                        "36px",
+                        {
+                                "lineHeight": "44px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-sm": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Subtle animated gradient for premium cards */
+        .glass-gradient {
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 100%);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 md:pb-0 dark:bg-inverse-surface dark:text-inverse-on-surface">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm sticky top-0 z-40 w-full transition-colors duration-300">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-lg max-w-container-max mx-auto h-16">
+<!-- Brand -->
+<div class="flex items-center gap-sm text-start">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined icon-fill text-[20px]">school</span>
+</div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary tracking-tight">FluentPath</h1>
+</div>
+<!-- Desktop Navigation (Hidden on Mobile) -->
+<nav aria-label="Desktop Navigation" class="hidden md:flex items-center gap-lg h-full">
+<a aria-label="Dashboard" class="flex flex-col justify-center h-full text-primary font-bold border-b-2 border-primary focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a aria-label="Grammar" class="flex flex-col justify-center h-full text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="font-label-md text-label-md">Grammar</span>
+</a>
+<a aria-label="Vocabulary" class="flex flex-col justify-center h-full text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="font-label-md text-label-md">Vocabulary</span>
+</a>
+<a aria-label="Practice" class="flex flex-col justify-center h-full text-on-surface-variant hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="font-label-md text-label-md">Practice</span>
+</a>
+</nav>
+<!-- Trailing Action -->
+<div class="flex items-center gap-md">
+<button aria-label="Notifications" class="p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors cursor-pointer active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="User Profile" class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
+<img alt="User Profile Photo" class="w-full h-full object-cover" data-alt="A clean, professional headshot of a young adult learner in a bright, modern studio setting. The lighting is soft and flattering, creating a welcoming and approachable mood. The background is a soft, blurred light grey to match the modern UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbk4d5aw1zwBPkI1xltFLu1kSkjYJfDVQGLXWzNzR6dtlxHpgrr0M41pG1vrCsdQMGLf_FlGM-zdRYEAbN0EVqa7u-Um0B50ImQF78q6l2A5f8xCm51CyjRZbXxQnPyrqvyNnDd24SFJQKKn-NqdgkwgBdqh3bA5FeS6KSQPggQ5xwEo1UnU56IYk1LOhgHkIe60y0Qug7Au_z_mKr3WU7FNpbYiEGCZif-ztTSLNQGvR0HmVjKb0bZR0rDyQ-B5RvwZpSNIytkvI"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-lg py-lg md:py-xl w-full">
+<!-- Welcome Header -->
+<div class="mb-lg md:mb-xl flex flex-col md:flex-row md:items-end justify-between gap-md text-start">
+<div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xs">Welcome back, Alex</p>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-inverse-on-surface">Your Learning Journey</h2>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md md:gap-lg">
+<!-- Continue Learning (Hero Card) -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm relative overflow-hidden flex flex-col justify-between group text-start">
+<!-- Decorative Background -->
+<div aria-label="Abstract geometric 3D rendering of soft, floating spheres and planes in shades of Indigo and deep blue." class="absolute inset-0 z-0 opacity-20 pointer-events-none bg-cover bg-center" data-alt="Abstract geometric 3D rendering of soft, floating spheres and planes in shades of Indigo and deep blue. The lighting is high-key and modern, creating a sense of calm focus and academic progression. The composition is asymmetrical, leaving negative space for text overlays." role="img" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqqCyTXboPCj6oi5ORP9iohBW-Qn7wxURHyD0B5ZHtfTD-WnPo5Jp62M9M_iA5iOXlN84vlOc39aXYie6vJJsuc4EjXTsm5lUr9-2LHclMARWpth_DfKRMLq55EWBPOjDz6pJ90MGXmO5Ww1UVDpenVJ409lvL_7klMkWL_Xbgqm9QwCN6gJTMPzBtdkfMKLUoCSxKJQRXjB9WjrVr2Bs5tIsJNsZ_GUxK50S-1dCK1vun50rCuN9oD3sRR8OCWxH1vG8iY8zMd2E')"></div>
+<div class="relative z-10 p-lg md:p-xl flex-1 flex flex-col justify-between text-start">
+<div>
+<span class="inline-block px-3 py-1 bg-surface-container text-on-surface dark:text-inverse-on-surface font-label-md text-label-md rounded-full mb-md border border-outline-variant">B2 Upper Intermediate</span>
+<h3 class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface mb-sm">Unit 4: Advanced Conditionals</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Master the nuances of mixed conditionals to express hypothetical situations with greater precision.</p>
+</div>
+<div class="mt-xl text-start">
+<button aria-label="Resume Activity: Unit 4: Advanced Conditionals" class="inline-flex items-center justify-center bg-primary text-on-primary font-label-md text-label-md px-6 py-3 rounded-full hover:bg-primary-container transition-colors shadow-sm active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="material-symbols-outlined me-2 text-[18px]">play_arrow</span>
+                            Resume Activity
+                        </button>
+</div>
+</div>
+</div>
+<!-- Progress Card -->
+<div class="col-span-1 md:col-span-4 bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm p-lg flex flex-col justify-between text-start">
+<div class="flex justify-between items-start mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Daily Goal</h3>
+<span aria-hidden="true" class="material-symbols-outlined text-secondary">local_fire_department</span>
+</div>
+<!-- Minutes Ring & Info -->
+<div class="flex items-center gap-md mb-lg">
+<div class="relative w-16 h-16 flex-shrink-0">
+<svg aria-hidden="true" class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="40, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-label-md text-label-md text-on-surface dark:text-inverse-on-surface">40%</span>
+</div>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface dark:text-inverse-on-surface">12 <span class="font-body-md text-body-md text-on-surface-variant">/ 30 min</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">On track for today</p>
+</div>
+</div>
+<!-- Mastery Heatmap (Simplified) -->
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-sm">This Week</p>
+<div aria-label="Activity heatmap for this week" class="flex justify-between gap-1">
+<div aria-label="Monday: Low activity" class="w-full aspect-square rounded-sm bg-secondary opacity-20"></div>
+<div aria-label="Tuesday: Moderate activity" class="w-full aspect-square rounded-sm bg-secondary opacity-60"></div>
+<div aria-label="Wednesday: High activity" class="w-full aspect-square rounded-sm bg-secondary"></div>
+<div aria-label="Thursday: Low activity" class="w-full aspect-square rounded-sm bg-secondary opacity-40"></div>
+<div aria-label="Friday: High activity" class="w-full aspect-square rounded-sm bg-secondary opacity-80"></div>
+<div aria-label="Saturday: No activity" class="w-full aspect-square rounded-sm bg-surface-variant"></div>
+<div aria-label="Sunday: No activity" class="w-full aspect-square rounded-sm bg-surface-variant"></div>
+</div>
+</div>
+</div>
+<!-- Today's Plan -->
+<div class="col-span-1 md:col-span-8 bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm p-lg text-start">
+<div class="flex justify-between items-center mb-lg">
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">Recommended Next</h3>
+<button aria-label="View All Recommended" class="text-primary font-label-md text-label-md hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded-sm">View All</button>
+</div>
+<div class="flex flex-col gap-sm">
+<!-- Item 1 -->
+<button aria-label="Start B1 Grammar: Conditionals" class="w-full text-start group flex items-center justify-between p-md rounded-xl hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined icon-fill">menu_book</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface font-semibold">B1 Grammar: Conditionals</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Est. 10 mins</p>
+</div>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Item 2 -->
+<button aria-label="Start Daily Vocab: Technology" class="w-full text-start group flex items-center justify-between p-md rounded-xl hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined icon-fill">translate</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface font-semibold">Daily Vocab: Technology</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Est. 5 mins</p>
+</div>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+<!-- Item 3 -->
+<button aria-label="Start Reading Lab: Space Exploration" class="w-full text-start group flex items-center justify-between p-md rounded-xl hover:bg-surface-container transition-colors border border-transparent hover:border-outline-variant cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined icon-fill">auto_stories</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md text-on-surface dark:text-inverse-on-surface font-semibold">Reading Lab: Space Exploration</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Est. 15 mins</p>
+</div>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Mini Metrics (Reviews & Target) -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-md text-start">
+<!-- Reviews Due -->
+<button aria-label="View 12 Reviews Due for Spaced Repetition" class="w-full text-start flex-1 bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm p-lg flex items-center justify-between cursor-pointer hover:bg-surface-container transition-colors group focus:outline-none focus:ring-2 focus:ring-primary">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Spaced Repetition</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">12 Reviews Due</h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed group-hover:scale-105 transition-transform">
+<span aria-hidden="true" class="material-symbols-outlined icon-fill">psychology</span>
+</div>
+</button>
+<!-- IELTS Target -->
+<div class="flex-1 bg-surface-container-lowest rounded-2xl border border-outline-variant shadow-sm p-lg flex items-center justify-between">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">Current Goal</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface">IELTS Band 7.5</h3>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface dark:text-inverse-on-surface">
+<span aria-hidden="true" class="material-symbols-outlined icon-fill">school</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav aria-label="Mobile Navigation" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-2 pt-1 md:hidden bg-surface-container-low shadow-[0_-4px_15px_rgba(0,0,0,0.05)] rounded-t-xl">
+<!-- Dashboard (Active) -->
+<a aria-current="page" aria-label="Dashboard" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary" href="#">
+<span class="material-symbols-outlined icon-fill">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<!-- Grammar -->
+<a aria-label="Grammar" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-md text-label-md mt-1">Grammar</span>
+</a>
+<!-- Vocabulary -->
+<a aria-label="Vocabulary" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="material-symbols-outlined">translate</span>
+<span class="font-label-md text-label-md mt-1">Vocabulary</span>
+</a>
+<!-- Practice -->
+<a aria-label="Practice" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md mt-1">Practice</span>
+</a>
+<!-- More -->
+<a aria-label="More Options" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-all duration-200 px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary rounded-sm" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-md text-label-md mt-1">More</span>
+</a>
+</nav>
+</body></html>

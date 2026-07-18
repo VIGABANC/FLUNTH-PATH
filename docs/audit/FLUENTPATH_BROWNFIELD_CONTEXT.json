@@ -1,0 +1,407 @@
+{
+  "discovery": {
+    "mode": "brownfield_discovery",
+    "repository": "C:/Users/LENOVO/Desktop/FluentPath",
+    "generatedAt": "2026-07-02",
+    "scope": [
+      "classify project depth",
+      "capture existing stack",
+      "capture Phase 1 surfaces",
+      "classify learner and IELTS data sensitivity",
+      "compare implementation against README Phase 2 Known Follow-up Work"
+    ],
+    "evidenceLabelsUsed": [
+      "confirmed_by_source",
+      "confirmed_by_configuration",
+      "confirmed_by_tests",
+      "inferred_high_confidence",
+      "unknown"
+    ],
+    "readOnlyDiscoveryNotes": [
+      "No application functionality, migrations, dependencies, or production data were changed.",
+      "The adaptive-project-blueprint detector was run read-only and produced .audit-temp/project-context-detected.json.",
+      "The depth classifier was run with explicit factor scores and produced .audit-temp/blueprint-classification.json."
+    ]
+  },
+  "projectDepthClassification": {
+    "computedDepth": "Advanced",
+    "finalDepth": "Advanced",
+    "scoreTotal": 11,
+    "scoreMax": 21,
+    "confidence": "High",
+    "factorScores": {
+      "business_criticality": 2,
+      "technical_complexity": 3,
+      "data_sensitivity": 2,
+      "regulatory_exposure": 0,
+      "scale_availability": 1,
+      "team_structure": 1,
+      "integration_migration_complexity": 2,
+      "documentation_quality": 2
+    },
+    "rationale": [
+      "The repository is more than a basic CRUD app: it contains multi-phase learning workflows, persisted placement, grammar, vocabulary, reading, writing, listening, speaking, IELTS, analytics, tutor, and admin schemas.",
+      "It handles authenticated learner records, educational estimates, IELTS practice answers/results, writing submissions, speaking recordings/transcripts, and AI prompts.",
+      "No confirmed named regulatory obligation was found, so Enterprise/Critical was not assigned."
+    ],
+    "evidence": [
+      "package.json:22-86",
+      "prisma/schema.prisma:405-2638",
+      "README.md:3-74",
+      ".audit-temp/blueprint-classification.json"
+    ]
+  },
+  "existingStack": {
+    "frontend": {
+      "framework": "Next.js 16 App Router",
+      "runtime": "React 19 + TypeScript",
+      "ui": "Tailwind/Radix-style local component primitives",
+      "evidence": [
+        "README.md:9-16",
+        "package.json:55-86",
+        "src/app/**/page.tsx"
+      ],
+      "label": "confirmed_by_configuration_and_source"
+    },
+    "auth": {
+      "provider": "Supabase Auth",
+      "flows": [
+        "email/password",
+        "Google OAuth",
+        "password reset",
+        "callback profile provisioning",
+        "sign-out"
+      ],
+      "evidence": [
+        "README.md:11",
+        "src/lib/supabase/server.ts",
+        "src/lib/supabase/middleware.ts",
+        "src/app/(auth)/login/page.tsx",
+        "src/app/(auth)/register/page.tsx",
+        "src/app/(auth)/forgot-password/page.tsx",
+        "src/app/(auth)/reset-password/page.tsx"
+      ],
+      "label": "confirmed_by_source"
+    },
+    "database": {
+      "orm": "Prisma 7",
+      "database": "PostgreSQL",
+      "adapter": "@prisma/adapter-pg",
+      "evidence": [
+        "README.md:12",
+        "package.json:24-25",
+        "package.json:58",
+        "prisma/schema.prisma"
+      ],
+      "label": "confirmed_by_configuration"
+    },
+    "ai": {
+      "provider": "Gemini via @google/generative-ai",
+      "uses": [
+        "grammar AI feedback",
+        "reading lookup/action fallback",
+        "writing assessment",
+        "speaking assessment",
+        "analytics tutor"
+      ],
+      "evidence": [
+        "package.json:22",
+        "README.md:13",
+        "src/lib/grammar/ai.ts",
+        "src/app/api/reading/lookup/route.ts",
+        "src/lib/writing/writing-evaluator.ts",
+        "src/lib/speaking/speaking-evaluator.ts",
+        "src/lib/analytics/tutor.ts"
+      ],
+      "label": "confirmed_by_source"
+    },
+    "testing": {
+      "frameworks": [
+        "Vitest",
+        "Playwright"
+      ],
+      "evidence": [
+        "package.json:18",
+        "package.json:69",
+        "package.json:82",
+        "package.json:86",
+        "tests/phase2.test.ts"
+      ],
+      "label": "confirmed_by_configuration_and_tests"
+    }
+  },
+  "architectureSummary": {
+    "shape": "Next.js modular monolith with App Router pages, server actions, route handlers, Prisma-backed domain modules, Supabase session checks, and Gemini-backed AI service functions.",
+    "entryPoints": [
+      "src/app public pages",
+      "src/app/(auth) auth pages and onboarding",
+      "src/app/(dashboard) learner shell and learning modules",
+      "src/app/(admin) admin shell",
+      "src/app/api route handlers",
+      "src/proxy.ts session-aware route protection"
+    ],
+    "dataAccessPattern": "Prisma client used by server pages, server actions, and API routes; most user-owned reads/writes are filtered by authenticated user.id.",
+    "authorizationPattern": "Supabase auth.getUser is checked server-side in protected pages/actions/routes; admin APIs use requireAdminPermission and role policy helpers.",
+    "knownUnknowns": [
+      "Deployment topology and CI/CD are not detected.",
+      "Live database migration state was not checked in this discovery pass.",
+      "Formal compliance obligations are unknown."
+    ],
+    "evidence": [
+      "src/proxy.ts",
+      "src/lib/supabase/middleware.ts",
+      "src/lib/auth.ts",
+      "src/lib/admin/phase10-server.ts",
+      "src/lib/admin/phase10-policy.ts",
+      "src/app/api/**/route.ts"
+    ]
+  },
+  "phase1Surfaces": {
+    "publicPages": {
+      "routes": [
+        "/",
+        "/features",
+        "/levels",
+        "/ielts",
+        "/about",
+        "/privacy",
+        "/terms"
+      ],
+      "evidence": [
+        "src/app/page.tsx",
+        "src/app/features/page.tsx",
+        "src/app/levels/page.tsx",
+        "src/app/ielts/page.tsx",
+        "src/app/about/page.tsx",
+        "src/app/privacy/page.tsx",
+        "src/app/terms/page.tsx",
+        "README.md:50-60"
+      ],
+      "label": "confirmed_by_source"
+    },
+    "authSurfaces": {
+      "routes": [
+        "/login",
+        "/register",
+        "/forgot-password",
+        "/reset-password",
+        "/auth/callback",
+        "/auth/signout",
+        "/onboarding"
+      ],
+      "evidence": [
+        "src/app/(auth)/login/page.tsx",
+        "src/app/(auth)/register/page.tsx",
+        "src/app/(auth)/forgot-password/page.tsx",
+        "src/app/(auth)/reset-password/page.tsx",
+        "src/app/(auth)/onboarding/page.tsx",
+        "src/app/(auth)/onboarding/actions.ts"
+      ],
+      "label": "confirmed_by_source"
+    },
+    "learnerShell": {
+      "routes": [
+        "/dashboard",
+        "/profile",
+        "/settings",
+        "/placement",
+        "/placement/result",
+        "/academy",
+        "/vocabulary",
+        "/reading",
+        "/writing",
+        "/listening",
+        "/speaking",
+        "/ielts",
+        "/analytics",
+        "/ai-tutor",
+        "/mistakes"
+      ],
+      "evidence": [
+        "src/app/(dashboard)/dashboard/page.tsx",
+        "src/app/(dashboard)/profile/page.tsx",
+        "src/app/(dashboard)/settings/page.tsx",
+        "src/app/(dashboard)/**/page.tsx"
+      ],
+      "label": "confirmed_by_source"
+    },
+    "adminShell": {
+      "routes": [
+        "/admin/dashboard",
+        "/admin/vocabulary",
+        "/admin/verbs"
+      ],
+      "serverSideRoleChecks": true,
+      "evidence": [
+        "src/app/(admin)/layout.tsx",
+        "src/app/(admin)/admin/dashboard/page.tsx",
+        "src/app/api/admin/phase10/**/route.ts",
+        "src/lib/admin/phase10-server.ts",
+        "src/lib/admin/phase10-policy.ts"
+      ],
+      "label": "confirmed_by_source"
+    }
+  },
+  "dataSensitivity": {
+    "overallClassification": "high: authenticated learner data and educational practice records",
+    "regulatorySignals": "No named legal/regulatory obligation confirmed from repository evidence.",
+    "categories": [
+      {
+        "data": "Supabase auth identity and session cookies",
+        "sensitivity": "high",
+        "reason": "Authentication and account access boundary.",
+        "evidence": [
+          "src/lib/supabase/server.ts",
+          "src/lib/supabase/middleware.ts"
+        ]
+      },
+      {
+        "data": "UserProfile preferences, goals, native language, IELTS target, self-assessment",
+        "sensitivity": "moderate_to_high",
+        "reason": "Personal learning profile and preference data.",
+        "evidence": [
+          "prisma/schema.prisma:405",
+          "src/app/(auth)/onboarding/actions.ts"
+        ]
+      },
+      {
+        "data": "Placement attempts, responses, CEFR estimates, daily plans",
+        "sensitivity": "high",
+        "reason": "Educational performance data tied to an authenticated user.",
+        "evidence": [
+          "prisma/schema.prisma:488-599",
+          "src/lib/placement/server.ts",
+          "src/app/(dashboard)/placement/actions.ts"
+        ]
+      },
+      {
+        "data": "IELTS attempts, answers, conversion results, readiness snapshots",
+        "sensitivity": "high",
+        "reason": "Unofficial exam practice data, timing behavior, and score estimates.",
+        "evidence": [
+          "prisma/schema.prisma:1842-2114",
+          "src/app/api/ielts/attempts/[id]/route.ts",
+          "src/app/api/ielts/attempts/[id]/submit/route.ts"
+        ]
+      },
+      {
+        "data": "Writing submissions, drafts, assessments, inline errors",
+        "sensitivity": "high",
+        "reason": "Private learner-generated text and AI feedback.",
+        "evidence": [
+          "prisma/schema.prisma:1411-1523",
+          "src/app/api/writing/draft/route.ts",
+          "src/app/api/writing/submit/route.ts"
+        ]
+      },
+      {
+        "data": "Speaking recordings, transcripts, signed playback URLs, assessments",
+        "sensitivity": "very_high",
+        "reason": "Private audio/voice recordings and derived transcripts.",
+        "evidence": [
+          "prisma/schema.prisma:1537-1826",
+          "src/lib/speaking/storage.ts",
+          "src/app/api/speaking/upload/route.ts",
+          "src/app/api/speaking/submissions/[id]/playback/route.ts"
+        ]
+      },
+      {
+        "data": "AI tutor conversations, prompts, weak spots, learning events",
+        "sensitivity": "high",
+        "reason": "Could reveal learner weaknesses and controlled context used in AI calls.",
+        "evidence": [
+          "prisma/schema.prisma:2221-2291",
+          "src/app/api/tutor/chat/route.ts",
+          "src/app/api/analytics/events/route.ts",
+          "src/lib/analytics/tutor.ts"
+        ]
+      }
+    ]
+  },
+  "phase2KnownFollowUpAssessment": {
+    "readmeStatement": "Phase 2 should start after this foundation with placement/onboarding hardening: remove mock placement fallback, version placement content, persist save/resume state and add deterministic score evidence.",
+    "readmeEvidence": "README.md:72-74",
+    "assessment": "The README Known Follow-up Work appears stale. Current source evidence shows the named Phase 2 follow-up items are largely implemented.",
+    "items": [
+      {
+        "followUpItem": "remove mock placement fallback",
+        "currentStatus": "implemented_in_source",
+        "evidence": [
+          "src/lib/placement/content.ts: original version constants and authored placementItems",
+          "src/lib/placement/server.ts: ensurePlacementVersion upserts published placement test/version/questions",
+          "tests/phase2.test.ts: asserts original versioned questions across grammar, vocabulary, and reading"
+        ],
+        "remainingGap": "README still describes this as future work."
+      },
+      {
+        "followUpItem": "version placement content",
+        "currentStatus": "implemented_in_source",
+        "evidence": [
+          "src/lib/placement/content.ts: PLACEMENT_VERSION and PLACEMENT_ASSESSMENT_VERSION",
+          "src/lib/placement/server.ts: PlacementTestVersion upsert with contentSnapshot and assessmentVersion",
+          "prisma/schema.prisma:577"
+        ],
+        "remainingGap": "Need live migration status check to confirm deployed database matches schema."
+      },
+      {
+        "followUpItem": "persist save/resume state",
+        "currentStatus": "implemented_in_source",
+        "evidence": [
+          "src/lib/placement/server.ts:getOrCreatePlacementAttempt",
+          "src/lib/placement/server.ts:getPlacementView",
+          "src/app/(dashboard)/placement/actions.ts:submitAnswer",
+          "src/app/(dashboard)/placement/test-client.tsx: uses answeredQuestionIds and savedQuestionIds"
+        ],
+        "remainingGap": "Runtime interruption/resume behavior was not executed in this discovery pass."
+      },
+      {
+        "followUpItem": "add deterministic score evidence",
+        "currentStatus": "implemented_and_unit_tested",
+        "evidence": [
+          "src/lib/placement/scoring.ts: deterministic normalization, scorePlacement, evidenceCount, not_assessed handling",
+          "src/app/(dashboard)/placement/actions.ts: persists PlacementTestResult, CefrSkillProfile, resultJson, evidenceCount, weakConcepts, recommendedStart",
+          "tests/phase2.test.ts: deterministic scoring, evidence count, unassessed skill status"
+        ],
+        "remainingGap": "No command was run in this discovery pass to re-execute the tests."
+      },
+      {
+        "followUpItem": "onboarding hardening",
+        "currentStatus": "implemented_in_source",
+        "evidence": [
+          "src/app/(auth)/onboarding/actions.ts: Zod schema for goals, preferences, IELTS type/target/date, self-assessment, study plan settings",
+          "src/app/(auth)/onboarding/actions.ts: server-side Supabase user check and profile update"
+        ],
+        "remainingGap": "README should be updated to distinguish completed Phase 2 work from remaining validation/runtime checks."
+      }
+    ],
+    "architectureGaps": [
+      {
+        "gap": "Documentation drift",
+        "impact": "The README says Phase 2 should start, but the codebase contains Phase 2 implementation and tests. This can cause duplicated work or incorrect planning.",
+        "recommendedAction": "Update README Known Follow-up Work to a current Phase 2 status section and move unresolved items into a smaller validation checklist."
+      },
+      {
+        "gap": "Live database/migration status unknown",
+        "impact": "Prisma schema contains the needed Phase 2 models, but this discovery did not verify a live PostgreSQL schema.",
+        "recommendedAction": "Run non-destructive Prisma validation/status checks with the intended environment before declaring deployed Phase 2 complete."
+      },
+      {
+        "gap": "Runtime resume/autosave not exercised in this discovery",
+        "impact": "Code indicates persistence and resume, but browser/network interruption behavior was not verified here.",
+        "recommendedAction": "Add or run Playwright coverage for leave-and-return placement resume plus interrupted answer save."
+      },
+      {
+        "gap": "Route surface exceeds README Phase 1 description",
+        "impact": "The app now has later-phase learning modules, IELTS, analytics, tutor, and admin APIs; architecture documentation should reflect current module boundaries.",
+        "recommendedAction": "Generate/update an architecture map from actual route handlers, Prisma models, and server actions."
+      }
+    ]
+  },
+  "recommendedNextActions": [
+    "Update README Phase 2 Known Follow-up Work to reflect current implementation evidence.",
+    "Run `npx prisma validate` and non-destructive migration/status checks against the intended database environment.",
+    "Run `npx vitest run tests/phase2.test.ts` to refresh Phase 2 verification status.",
+    "Add runtime/browser coverage for placement save/resume and network interruption recovery.",
+    "Create a living architecture map for current modules because the repository now extends well beyond Phase 1."
+  ]
+}

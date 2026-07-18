@@ -1,0 +1,43 @@
+{
+  "computed_depth": "Standard",
+  "final_depth": "Standard",
+  "score_total": 8,
+  "score_max": 21,
+  "factor_scores_used": {
+    "business_criticality": 1,
+    "technical_complexity": 2,
+    "data_sensitivity": 2,
+    "regulatory_exposure": 0,
+    "scale_availability": 1,
+    "team_structure": 1,
+    "integration_migration_complexity": 1
+  },
+  "missing_factor_scores": [],
+  "documentation_quality_modifier": 2,
+  "asymmetric_risk_override": null,
+  "user_override_note": null,
+  "required_artifacts": [
+    "cahier_des_charges_or_prd",
+    "user_journeys",
+    "business_rules",
+    "domain_model",
+    "container_view",
+    "selective_component_views",
+    "api_contracts",
+    "logical_data_model",
+    "security_architecture",
+    "infrastructure_design",
+    "observability_basics",
+    "testing_strategy",
+    "adr_set",
+    "roadmap_epics_stories",
+    "traceability_matrix"
+  ],
+  "optional_artifacts": [],
+  "excluded_artifacts": [
+    "compliance_mapping",
+    "formal_approval_gates"
+  ],
+  "guardrail": null,
+  "confidence": "High"
+}

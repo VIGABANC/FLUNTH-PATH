@@ -1,0 +1,63 @@
+{
+  "project_name": "FluentPath",
+  "summary": "Next.js English-learning platform for CEFR A1-B2 practice and IELTS preparation.",
+  "problem": "Provide a platform for English-learning and IELTS practice, ensuring secure learner records and progression tracking while preparing for Phase 2 hardening.",
+  "target_users": [
+    "English Learners",
+    "IELTS Candidates",
+    "Administrators"
+  ],
+  "business_motivation": "Provide an accessible learning platform with secure authentication, progress tracking, and AI-backed assessments.",
+  "scope": [
+    "Public pages (/ielts, /features, /levels)",
+    "Authentication (email/password, Google OAuth, password reset)",
+    "Protected learner shell (dashboard, profile, settings)",
+    "Admin shell with server-side role checks",
+    "Persisted user profiles and learning preferences",
+    "Theme toggle, responsive shell",
+    "Phase 2 hardening (placement, deterministic scores)"
+  ],
+  "non_scope": [
+    "Official certifications or exam scores",
+    "AI tutor, translation, dictionary in locked IELTS exam mode"
+  ],
+  "constraints": [
+    "Client auth state is UI convenience only",
+    "Protected routes must call server-side Supabase user checks",
+    "Never expose service-role, database or AI secrets to the browser"
+  ],
+  "assumptions": [
+    "Phase 2 placement/onboarding hardening will replace mock placement fallback",
+    "Existing Phase 1 foundation is stable"
+  ],
+  "dependencies": [],
+  "risks": [
+    "Data privacy for learner records and IELTS practice data",
+    "Unfinished AI paths requiring explicit fallback notices"
+  ],
+  "existing_stack": [
+    "Next.js 16 App Router",
+    "Supabase Auth",
+    "Prisma 7 + PostgreSQL",
+    "Gemini AI",
+    "Vitest",
+    "Playwright",
+    "Tailwind/Radix primitives"
+  ],
+  "data_sensitivity": "pii_financial_auth",
+  "regulatory_signals": [],
+  "known_quality_goals": [],
+  "unknowns": [
+    "Architecture gaps between current implementation and Phase 2 Known Follow-up Work (e.g. versioning placement content, persistent save/resume state, deterministic score evidence)"
+  ],
+  "factor_scores": {
+    "business_criticality": 1,
+    "technical_complexity": 2,
+    "data_sensitivity": 2,
+    "regulatory_exposure": 0,
+    "scale_availability": 1,
+    "team_structure": 1,
+    "integration_migration_complexity": 1,
+    "documentation_quality": 2
+  }
+}

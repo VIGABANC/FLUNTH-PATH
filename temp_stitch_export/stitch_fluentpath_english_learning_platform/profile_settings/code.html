@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FluentPath - Profile &amp; Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#c3c0ff",
+                      "secondary": "#006c49",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "surface-dim": "#cbdbf5",
+                      "on-background": "#0b1c30",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "surface-container": "#e5eeff",
+                      "surface-variant": "#d3e4fe",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "tertiary-fixed": "#ffddb8",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#eff4ff",
+                      "surface": "#f8f9ff",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-surface-variant": "#464555",
+                      "on-secondary-container": "#00714d",
+                      "on-primary-fixed": "#0f0069",
+                      "primary-fixed": "#e2dfff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "outline": "#777587",
+                      "inverse-on-surface": "#eaf1ff",
+                      "background": "#f8f9ff",
+                      "on-primary-container": "#dad7ff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed": "#6ffbbe",
+                      "error": "#ba1a1a",
+                      "on-surface": "#0b1c30",
+                      "on-secondary-fixed-variant": "#005236",
+                      "secondary-container": "#6cf8bb",
+                      "on-secondary": "#ffffff",
+                      "primary": "#3525cd",
+                      "tertiary": "#684000",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-fixed": "#2a1700",
+                      "secondary-fixed-dim": "#4edea3",
+                      "primary-container": "#4f46e5",
+                      "outline-variant": "#c7c4d8",
+                      "on-error": "#ffffff",
+                      "surface-tint": "#4d44e3",
+                      "on-tertiary-container": "#ffd4a4",
+                      "on-secondary-fixed": "#002113",
+                      "inverse-surface": "#213145",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "tertiary-container": "#885500"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "sm": "8px",
+                      "gutter": "24px",
+                      "2xl": "48px",
+                      "container-max": "1280px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "3xl": "64px",
+                      "margin-mobile": "16px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "display-lg-mobile": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "56px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen pb-24 md:pb-0 md:pl-80 pt-16 md:pt-0">
+<!-- TopAppBar (Mobile Only - Destination Navigation Hidden for Settings context) -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant shadow-sm flex justify-between items-center px-margin-mobile h-16 md:hidden">
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors rounded-full p-2 active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+</button>
+<span class="font-headline-md text-headline-md text-primary font-bold tracking-tight">Profile &amp; Settings</span>
+</div>
+</header>
+<!-- NavigationDrawer (Desktop Only - Shell Layout applied with active state mapped to Settings) -->
+<nav class="hidden md:flex flex-col h-full p-md gap-sm bg-surface shadow-2xl w-80 rounded-r-xl fixed left-0 top-0 z-40">
+<div class="flex items-center gap-md p-md border-b border-outline-variant mb-4">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-outline-variant">
+<img alt="User Profile Image" class="w-full h-full object-cover" data-alt="A professional studio portrait of a young adult learner, smiling confidently. Soft, even lighting highlights their features against a clean, neutral background, consistent with a modern corporate language learning platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGVnqi5MegKcqCFvY9-xS_snigedtwZVdadTNBip3NoPStYB6UR9QUxrBbU7yPOYi6walUSPSjq7uIl2ozflKp79YLLxvJmT8r_DRShGmKJGpgbPko8R8f6ZU7c-nExHADHun2vazGxEzm7QQz6aJodCZv2ZivaX07nQ6RyhFeh0lxa_JQ3kQxrpOxELwPm5PB9pAda8aG0-Y8hh_uFMMvkzOn8mCWBifBMIBcgXmytpVWwaaMA3Vpn3o9rJToTPPdivvKtMtDo5Y"/>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Language Learner</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">B2 Upper Intermediate</p>
+<div class="flex items-center gap-1 mt-1 text-tertiary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-md text-label-md">720 Day Streak</span>
+</div>
+</div>
+</div>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">person_add</span>
+<span class="font-body-md text-body-md font-medium">Onboarding</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">quiz</span>
+<span class="font-body-md text-body-md font-medium">Placement Test</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">school</span>
+<span class="font-body-md text-body-md font-medium">IELTS Center</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu_book</span>
+<span class="font-body-md text-body-md font-medium">Reading Lab</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">edit_note</span>
+<span class="font-body-md text-body-md font-medium">Writing Coach</span>
+</a>
+<a class="flex items-center gap-md px-4 py-3 bg-primary-container text-on-primary-container font-bold rounded-lg hover:bg-surface-container transition-all duration-200 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<!-- Main Content Area -->
+<main class="max-w-container-max mx-auto p-margin-mobile md:p-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Page Header (Desktop) -->
+<div class="hidden md:block lg:col-span-12 mb-sm">
+<h1 class="font-display-lg text-display-lg text-on-surface">Profile &amp; Settings</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Manage your account details and learning preferences.</p>
+</div>
+<!-- Profile Overview Card (Bento Style) -->
+<section class="lg:col-span-4 flex flex-col gap-sm">
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-sm flex flex-col items-center text-center">
+<div class="relative w-24 h-24 mb-4">
+<img alt="Alex Johnson Profile" class="w-full h-full rounded-full object-cover border-4 border-surface" data-alt="A professional studio portrait of Alex Johnson, a young adult learner, smiling confidently. Soft, even lighting highlights their features against a clean, neutral background, consistent with a modern corporate language learning platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEqfgqXKBxWgl-PaK_Rarxp2tdR9VRzzTyfBgk9cOwM4eGTySxczqNemqS9pxPdXFMM0UcSm9Ueyhn73noiBWM72bOtNFlK254vXIZOnvlO9x3ZX_HjSqW0H57iC5qbc4OsW3qGkaPsxbD-w49nLqY5d-DDgEV8ZTkkcl-Y9D1_rwSpL2BSdbLlqiLrwWw4js0v1MccJ-Njv2SH3tTDhE58snzV00roOuvAdHZYbHvvGgmYd_AAZpxzwkCWi6zAC3UTB1MQnq9OVI"/>
+<button class="absolute bottom-0 right-0 bg-primary text-on-primary rounded-full p-2 shadow-md hover:bg-surface-tint transition-colors">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 0;">edit</span>
+</button>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Alex Johnson</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">alex.johnson@example.com</p>
+<div class="w-full bg-surface-container rounded-lg p-sm mb-4">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Current Level</span>
+<span class="font-body-sm text-body-sm text-primary font-bold">B2</span>
+</div>
+<div class="w-full bg-outline-variant rounded-full h-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-left">Upper Intermediate</p>
+</div>
+</div>
+<!-- Stats Mini-cards -->
+<div class="grid grid-cols-2 gap-sm">
+<div class="bg-surface-container-lowest rounded-xl p-sm border border-outline-variant shadow-sm flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-2" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">42</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Certificates</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-sm border border-outline-variant shadow-sm flex flex-col items-center justify-center text-center">
+<span class="material-symbols-outlined text-tertiary text-[32px] mb-2" style="font-variation-settings: 'FILL' 1;">translate</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">2,450</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Words Learned</span>
+</div>
+</div>
+</section>
+<!-- Settings Sections -->
+<section class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Account Details -->
+<div class="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2 border-b border-surface-variant pb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">person</span>
+                    Account Details
+                </h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">First Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" type="text" value="Alex"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Last Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" type="text" value="Johnson"/>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Email Address</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" type="email" value="alex.johnson@example.com"/>
+</div>
+<div class="flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md py-2 px-6 rounded-lg hover:bg-surface-tint transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-primary" type="button">
+                            Save Changes
+                        </button>
+</div>
+</form>
+</div>
+<!-- Preferences -->
+<div class="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-6 flex items-center gap-2 border-b border-surface-variant pb-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 0;">tune</span>
+                    Learning Preferences
+                </h3>
+<div class="space-y-6">
+<!-- Notification Toggles -->
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium">Daily Reminders</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Receive a push notification to practice daily.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium">Streak Alerts</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Get notified when you're about to lose your streak.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<hr class="border-surface-variant"/>
+<!-- Language Dropdowns -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">App Language</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+<option>English</option>
+<option>Spanish</option>
+<option>French</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Translation Preference</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 font-body-md text-body-md text-on-surface appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+<option>Arabic</option>
+<option>English</option>
+<option>None (Immersion)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none" style="font-variation-settings: 'FILL' 0;">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Management -->
+<div class="bg-surface-container-lowest rounded-xl p-md md:p-lg border border-outline-variant shadow-sm border-l-4 border-l-error">
+<h3 class="font-headline-sm text-headline-sm text-error mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">security</span>
+                    Data Management
+                </h3>
+<div class="flex flex-col sm:flex-row gap-md sm:items-center justify-between">
+<div>
+<h4 class="font-body-md text-body-md text-on-surface font-medium">Export My Data</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Download a copy of your learning history.</p>
+</div>
+<button class="border border-outline-variant text-on-surface-variant font-label-md text-label-md py-2 px-4 rounded-lg hover:bg-surface-container transition-colors whitespace-nowrap flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 0;">download</span>
+                        Export Data
+                    </button>
+</div>
+<div class="flex flex-col sm:flex-row gap-md sm:items-center justify-between mt-6">
+<div>
+<h4 class="font-body-md text-body-md text-error font-medium">Delete Account</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Permanently remove your account and all data.</p>
+</div>
+<button class="bg-error-container text-on-error-container font-label-md text-label-md py-2 px-4 rounded-lg hover:bg-[#ffc6c2] transition-colors whitespace-nowrap" type="button">
+                        Delete Account
+                    </button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

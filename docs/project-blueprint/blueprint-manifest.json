@@ -1,0 +1,1696 @@
+{
+  "project_metadata": {
+    "project_name": "FluentPath",
+    "repository": "C:/Users/LENOVO/Desktop/FluentPath",
+    "source": "Step 2 authoritative target blueprint",
+    "blueprint_depth": "Advanced-leaning Standard, explicitly recorded in 09-authoritative-target-blueprint.md"
+  },
+  "version": "2026-07-02-step-2",
+  "generation_date": "2026-07-02",
+  "review_status": "Draft",
+  "objectives": [
+    {
+      "id": "OBJ-001",
+      "title": "Unofficial English and IELTS learning platform"
+    },
+    {
+      "id": "OBJ-002",
+      "title": "Server-side authorization and learner privacy"
+    },
+    {
+      "id": "OBJ-003",
+      "title": "Evidence-backed AI, analytics and assessments"
+    },
+    {
+      "id": "OBJ-004",
+      "title": "Reviewable content and operations"
+    }
+  ],
+  "stakeholders": [
+    {
+      "id": "STK-001",
+      "role": "Learner"
+    },
+    {
+      "id": "STK-002",
+      "role": "IELTS candidate"
+    },
+    {
+      "id": "STK-003",
+      "role": "Content editor/reviewer"
+    },
+    {
+      "id": "STK-004",
+      "role": "Administrator"
+    },
+    {
+      "id": "STK-005",
+      "role": "Engineering/security owner"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "BR-001",
+      "title": "Independent English learning platform",
+      "statement": "FluentPath shall provide independent English-learning and IELTS-practice capabilities while labelling CEFR and IELTS outputs as unofficial practice estimates.",
+      "type": "Business",
+      "source": "README.md; Step 1 evidence package",
+      "rationale": "The product value is learning support, not official certification.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Product owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Public and learner-facing IELTS/CEFR result surfaces include unofficial-practice wording.",
+        "No route or report claims official certification."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-WEB",
+        "ARCH-IELTS"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001"
+      ],
+      "related_tests": [
+        "TEST-BUILD",
+        "TEST-UI-FINAL"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "UR-001",
+      "title": "Learner account access",
+      "statement": "A learner shall be able to register, sign in, recover access, sign out and manage profile preferences through Supabase-backed routes.",
+      "type": "User",
+      "source": "src/app/(auth); src/app/(dashboard)/profile; src/app/(dashboard)/settings",
+      "rationale": "Private learner records require authenticated account access.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Product owner",
+      "dependencies": [
+        "INT-001"
+      ],
+      "acceptance_criteria": [
+        "Unauthenticated private routes redirect to /login.",
+        "Profile and settings mutations derive the user ID server-side."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-AUTH",
+        "ARCH-WEB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0002"
+      ],
+      "related_tests": [
+        "TEST-PLAYWRIGHT",
+        "TEST-SEC-AUTH"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "UR-002",
+      "title": "Evidence-backed placement",
+      "statement": "A learner shall be able to complete onboarding and placement to receive an unofficial CEFR starting point with recorded scoring evidence.",
+      "type": "User",
+      "source": "src/lib/placement; tests/phase2.test.ts",
+      "rationale": "Placement is the entry point for personalized learning.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Product owner",
+      "dependencies": [
+        "FR-002",
+        "DR-003"
+      ],
+      "acceptance_criteria": [
+        "Placement answers are saved against an authenticated attempt.",
+        "The result stores evidence count, confidence and not_assessed states."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-PLACEMENT",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-0003",
+        "ADR-0004"
+      ],
+      "related_tests": [
+        "TEST-PHASE2",
+        "TEST-TSC"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "UR-003",
+      "title": "Recommended next action",
+      "statement": "A learner shall see a recommended next learning action based on available profile, placement and progress evidence.",
+      "type": "User",
+      "source": "src/lib/daily-plan-generator.ts; src/app/(dashboard)/dashboard/page.tsx",
+      "rationale": "The learner dashboard must guide action rather than only display metrics.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Product owner",
+      "dependencies": [
+        "FR-002",
+        "FR-009"
+      ],
+      "acceptance_criteria": [
+        "A new learner gets an empty or placement-oriented recommendation.",
+        "A placed learner gets a plan grounded in persisted learner evidence."
+      ],
+      "verification_method": "Demonstration",
+      "related_architecture_elements": [
+        "ARCH-ANALYTICS",
+        "ARCH-PLACEMENT"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001"
+      ],
+      "related_tests": [
+        "TEST-UI-FINAL"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "UR-004",
+      "title": "Learning module practice",
+      "statement": "A learner shall practice grammar, vocabulary, reading, writing, listening, speaking and IELTS activities with durable progress records.",
+      "type": "User",
+      "source": "src/app/(dashboard); prisma/schema.prisma",
+      "rationale": "The product is multi-skill and requires continuity across modules.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Product owner",
+      "dependencies": [
+        "DR-001",
+        "DR-003"
+      ],
+      "acceptance_criteria": [
+        "Each private module writes or reads progress using the authenticated user ID.",
+        "Attempt records keep content version or snapshot references where scoring depends on content."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-MODULES",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001",
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-VITEST",
+        "TEST-SEC-ISOLATION"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "UR-005",
+      "title": "Editorial administration",
+      "statement": "An authorized editor, reviewer or administrator shall manage content, source rights, roles, imports, AI operations and audit views through role-checked workflows.",
+      "type": "User",
+      "source": "src/app/(admin); src/lib/admin; tests/phase10-routes.test.ts",
+      "rationale": "Production learning content and AI operations require controlled administration.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Operations owner",
+      "dependencies": [
+        "FR-010",
+        "SEC-003"
+      ],
+      "acceptance_criteria": [
+        "Unauthorized direct admin API requests are rejected.",
+        "Reviewer separation and publish confirmations are enforced server-side."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003",
+        "ADR-S2-0005"
+      ],
+      "related_tests": [
+        "TEST-PHASE10",
+        "TEST-SEC-ADMIN"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-001",
+      "title": "Authentication and profiles",
+      "statement": "The system shall implement registration, login, OAuth callback, password recovery, sign-out, profile updates and learning-preference updates with server-side user attribution.",
+      "type": "Functional",
+      "source": "src/app/(auth); src/lib/auth.ts; src/lib/supabase",
+      "rationale": "Authenticated identity is the foundation for all private learning records.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "INT-001"
+      ],
+      "acceptance_criteria": [
+        "Profile and settings actions reject unauthenticated requests.",
+        "Created or updated profile records use the Supabase user ID."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-AUTH",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0002"
+      ],
+      "related_tests": [
+        "TEST-SEC-AUTH",
+        "TEST-PLAYWRIGHT"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-002",
+      "title": "Placement engine",
+      "statement": "The system shall render versioned placement questions without answer keys and persist answer, resume and result state for the authenticated learner.",
+      "type": "Functional",
+      "source": "src/lib/placement; src/app/(dashboard)/placement",
+      "rationale": "Placement must be repeatable, resumable and fair.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-002"
+      ],
+      "acceptance_criteria": [
+        "Browser payloads do not include correct answers.",
+        "A resumed attempt opens at the first unanswered question."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-PLACEMENT",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-0003",
+        "ADR-0004"
+      ],
+      "related_tests": [
+        "TEST-PHASE2",
+        "TEST-TSC"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-003",
+      "title": "Grammar Academy",
+      "statement": "The system shall provide versioned grammar lessons, deterministic fixed-answer scoring, mastery updates and controlled AI feedback for open production questions.",
+      "type": "Functional",
+      "source": "src/lib/grammar; src/app/api/academy",
+      "rationale": "Grammar practice combines deterministic and AI-assisted feedback.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-004",
+        "INT-002"
+      ],
+      "acceptance_criteria": [
+        "Fixed-answer checking is server-owned.",
+        "Open-production AI feedback returns provider status and a validated structure."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-MODULES",
+        "ARCH-AI"
+      ],
+      "related_adrs": [
+        "ADR-0006"
+      ],
+      "related_tests": [
+        "TEST-PHASE3",
+        "TEST-SEC-AI"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-004",
+      "title": "Vocabulary and FSRS",
+      "statement": "The system shall manage vocabulary, verbs, learner decks, flashcards, FSRS state and immutable review logs with server-owned scheduling.",
+      "type": "Functional",
+      "source": "src/lib/flashcards.ts; prisma/schema.prisma; tests/phase4.test.ts",
+      "rationale": "Review scheduling must not be controlled by the browser.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "DR-001"
+      ],
+      "acceptance_criteria": [
+        "Review submissions accept learner rating and idempotency key only.",
+        "The server calculates due dates and writes review logs."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-MODULES",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0004"
+      ],
+      "related_tests": [
+        "TEST-PHASE4"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-005",
+      "title": "Reading Lab",
+      "statement": "The system shall provide versioned reading passages, objective attempt scoring, contextual lookup, selection actions, notes and flashcard creation with locked-test assistance blocking.",
+      "type": "Functional",
+      "source": "src/app/api/reading; src/lib/reading; tests/phase5.test.ts",
+      "rationale": "Reading practice is both comprehension and vocabulary acquisition.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-004"
+      ],
+      "acceptance_criteria": [
+        "Reading attempts are scoped to the authenticated user.",
+        "Locked IELTS-style passages return assistance-blocked responses."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-MODULES",
+        "ARCH-AI"
+      ],
+      "related_adrs": [
+        "ADR-0006",
+        "ADR-0007"
+      ],
+      "related_tests": [
+        "TEST-PHASE5",
+        "TEST-SEC-ISOLATION"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-006",
+      "title": "Writing Coach",
+      "statement": "The system shall provide writing tasks, durable drafts, immutable submissions, structured assessments, revision evidence and unofficial writing estimates.",
+      "type": "Functional",
+      "source": "src/app/api/writing; src/lib/writing; tests/phase6.test.ts",
+      "rationale": "Writing artifacts are private learner content and assessment evidence.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-002",
+        "SEC-004"
+      ],
+      "acceptance_criteria": [
+        "Unauthenticated draft and submit requests are rejected.",
+        "Submission snapshots are not overwritten by later edits."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-MODULES",
+        "ARCH-AI",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-0006"
+      ],
+      "related_tests": [
+        "TEST-PHASE6",
+        "TEST-SEC-ISOLATION"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-007",
+      "title": "Listening and speaking",
+      "statement": "The system shall provide listening attempts, speaking submissions, private audio handling, transcript review and structured speaking feedback.",
+      "type": "Functional",
+      "source": "src/app/api/listening; src/app/api/speaking; src/lib/speaking",
+      "rationale": "Audio and speech data require private storage and careful assessment boundaries.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-006",
+        "INT-003"
+      ],
+      "acceptance_criteria": [
+        "Speaking playback uses owner-scoped access and signed URLs.",
+        "Pronunciation is marked not assessed when audio analysis is unavailable."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-MODULES",
+        "ARCH-STORAGE",
+        "ARCH-AI"
+      ],
+      "related_adrs": [
+        "ADR-0006"
+      ],
+      "related_tests": [
+        "TEST-PHASE7",
+        "TEST-SEC-STORAGE"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-008",
+      "title": "IELTS locked mode",
+      "statement": "The system shall provide IELTS practice content, persisted locked-mode attempts, autosave, server-owned objective scoring and blocked FluentPath assistance during locked attempts.",
+      "type": "Functional",
+      "source": "src/app/api/ielts; src/lib/ielts; tests/phase8-routes.test.ts",
+      "rationale": "IELTS practice integrity depends on server-side attempt ownership and assistance policy.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-004",
+        "DR-003"
+      ],
+      "acceptance_criteria": [
+        "Attempt GET/PATCH/submit routes require the authenticated owner.",
+        "Locked mode rejects browser-supplied Writing or Speaking scores."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-IELTS",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-0007"
+      ],
+      "related_tests": [
+        "TEST-PHASE8",
+        "TEST-SEC-IELTS"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-009",
+      "title": "Analytics and Tutor",
+      "statement": "The system shall ingest server-attributed learning events, compute evidence-based analytics and generate Tutor replies from controlled learning context only.",
+      "type": "Functional",
+      "source": "src/app/api/analytics; src/app/api/tutor; src/lib/analytics",
+      "rationale": "Analytics and Tutor outputs must not invent learner evidence or expose unrelated private data.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "DR-004",
+        "SEC-004"
+      ],
+      "acceptance_criteria": [
+        "Client-supplied user IDs are ignored for learning events.",
+        "Tutor responses disclose controlled-context boundaries."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ANALYTICS",
+        "ARCH-AI"
+      ],
+      "related_adrs": [
+        "ADR-0006",
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-PHASE9",
+        "TEST-SEC-AI"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-010",
+      "title": "Admin workflow",
+      "statement": "The system shall enforce content editor, reviewer and administrator workflows for content, roles, users, audit access and AI operations.",
+      "type": "Functional",
+      "source": "src/lib/admin; src/app/api/admin/phase10",
+      "rationale": "Privileged operations require server-side policy controls.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Operations owner",
+      "dependencies": [
+        "SEC-003",
+        "DR-004"
+      ],
+      "acceptance_criteria": [
+        "Direct unauthenticated admin requests return 401 or 403.",
+        "Role escalation attempts are rejected unless the actor has the required permission."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-PHASE10",
+        "TEST-SEC-ADMIN"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "FR-011",
+      "title": "One-time content import",
+      "statement": "The system shall support admin-mediated content import into reviewable drafts with duplicate, unsafe-content and unresolved-rights checks before publication.",
+      "type": "Functional",
+      "source": "src/app/api/admin/phase10/import/route.ts; src/lib/admin/phase10-content.ts",
+      "rationale": "Imported content requires editorial control and rights review.",
+      "priority": "Should",
+      "status": "Draft",
+      "owner_or_decision_role": "Content owner",
+      "dependencies": [
+        "SEC-005"
+      ],
+      "acceptance_criteria": [
+        "Dry-run import reports row-level issues without creating records.",
+        "Content with unresolved rights cannot be published."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0005"
+      ],
+      "related_tests": [
+        "TEST-PHASE10"
+      ],
+      "assumptions": [
+        "ASM-001"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "DR-001",
+      "title": "User ownership",
+      "statement": "Private learner records shall store and query the authenticated application user ID for ownership isolation.",
+      "type": "Data",
+      "source": "prisma/schema.prisma; Step 1 route inspection",
+      "rationale": "Cross-user isolation depends on consistent owner predicates.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Security owner",
+      "dependencies": [
+        "SEC-002"
+      ],
+      "acceptance_criteria": [
+        "Private read and write routes filter by authenticated user ID.",
+        "Cross-user direct object access tests return 404 or 403."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-DB",
+        "ARCH-AUTH"
+      ],
+      "related_adrs": [
+        "ADR-S2-0002",
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-SEC-ISOLATION"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "DR-002",
+      "title": "Content provenance",
+      "statement": "Published learning content shall retain version, source, rights and editorial review metadata.",
+      "type": "Data",
+      "source": "prisma/schema.prisma; src/lib/admin/phase10-content.ts",
+      "rationale": "Learner attempts and content rights require stable provenance.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Content owner",
+      "dependencies": [
+        "FR-010"
+      ],
+      "acceptance_criteria": [
+        "Published records reference a version or immutable snapshot.",
+        "Rights status is present before publication."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-DB",
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0005"
+      ],
+      "related_tests": [
+        "TEST-PHASE10"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "DR-003",
+      "title": "Immutable attempt evidence",
+      "statement": "Assessment attempts and submissions shall keep immutable content version references or snapshots used for scoring.",
+      "type": "Data",
+      "source": "prisma/schema.prisma; Step 1 evidence package",
+      "rationale": "Scores must remain explainable after content changes.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Writing submissions store snapshots.",
+        "Placement and IELTS attempts store content version or state evidence."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-DB",
+        "ARCH-MODULES",
+        "ARCH-IELTS"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-VITEST"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "DR-004",
+      "title": "Durable audit and learning events",
+      "statement": "Audit events, learning events and Tutor history that affect release evidence or learner history shall persist outside process memory.",
+      "type": "Data",
+      "source": "Step 1 GAP-002 through GAP-004",
+      "rationale": "Authoritative history must survive process restarts.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "FR-009",
+        "FR-010"
+      ],
+      "acceptance_criteria": [
+        "Production admin audit actions write durable records.",
+        "Tutor and analytics history reload after a process restart or are explicitly documented as non-authoritative cache."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ANALYTICS",
+        "ARCH-ADMIN",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-SEC-AUDIT",
+        "TEST-PHASE9",
+        "TEST-PHASE10"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "SEC-001",
+      "title": "Server-side authentication",
+      "statement": "Every private page action and API route shall validate the Supabase user on the server before reading or writing private data.",
+      "type": "Security",
+      "source": "src/lib/auth.ts; src/lib/supabase; Step 1 evidence",
+      "rationale": "Client auth state is not an authorization control.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Security owner",
+      "dependencies": [
+        "INT-001"
+      ],
+      "acceptance_criteria": [
+        "Anonymous requests to private endpoints return 401, 403 or redirect to /login.",
+        "Security route tests cover critical private APIs."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-AUTH",
+        "ARCH-WEB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0002"
+      ],
+      "related_tests": [
+        "TEST-SEC-AUTH"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "SEC-002",
+      "title": "Cross-user isolation",
+      "statement": "Private learner data routes shall prevent one authenticated user from reading, modifying or submitting another learner's records.",
+      "type": "Security",
+      "source": "Step 1 RSK-001",
+      "rationale": "Learner records include private educational and generated content.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Security owner",
+      "dependencies": [
+        "DR-001"
+      ],
+      "acceptance_criteria": [
+        "Direct object access tests for writing, IELTS, reading, listening, speaking, flashcards and tutor history fail closed.",
+        "Queries use owner predicates or policy-backed access controls."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-AUTH",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0002",
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-SEC-ISOLATION"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "SEC-003",
+      "title": "Admin privilege boundary",
+      "statement": "Admin, editor and reviewer actions shall be authorized by server-side role policy before executing privileged operations.",
+      "type": "Security",
+      "source": "src/lib/admin/phase10-policy.ts; tests/phase10-routes.test.ts",
+      "rationale": "Admin operations can publish content, change roles and expose audit data.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Security owner",
+      "dependencies": [
+        "FR-010"
+      ],
+      "acceptance_criteria": [
+        "Unauthorized direct admin endpoint access is rejected.",
+        "Reviewer separation is enforced for approvals."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-SEC-ADMIN",
+        "TEST-PHASE10"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "SEC-004",
+      "title": "AI output validation and prompt controls",
+      "statement": "AI-assisted features shall constrain prompt context, validate structured outputs and record fallback/provider status before learner-facing use.",
+      "type": "Security",
+      "source": "ADR-0006; src/lib/grammar/ai.ts; src/lib/writing; src/lib/speaking; src/lib/analytics/tutor.ts",
+      "rationale": "Model output and retrieved context are untrusted.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "AI/security owner",
+      "dependencies": [
+        "INT-002"
+      ],
+      "acceptance_criteria": [
+        "Invalid AI output is rejected or converted to explicit provider-unavailable feedback.",
+        "Locked-test requests cannot receive answer-revealing assistance."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-AI",
+        "ARCH-IELTS"
+      ],
+      "related_adrs": [
+        "ADR-0006",
+        "ADR-0007"
+      ],
+      "related_tests": [
+        "TEST-SEC-AI",
+        "TEST-SEC-IELTS"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "SEC-005",
+      "title": "Source import safety",
+      "statement": "Source import and publication workflows shall reject unsafe content, unresolved rights and unauthorized publication attempts.",
+      "type": "Security",
+      "source": "src/lib/admin/phase10-content.ts; Step 1 contradiction register",
+      "rationale": "Imported content can introduce XSS, rights and editorial integrity risks.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Content/security owner",
+      "dependencies": [
+        "FR-011"
+      ],
+      "acceptance_criteria": [
+        "Unsafe HTML or script markers are validation errors.",
+        "Unresolved rights status blocks publish."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0005"
+      ],
+      "related_tests": [
+        "TEST-PHASE10",
+        "TEST-SEC-ADMIN"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "SEC-006",
+      "title": "Private media storage",
+      "statement": "Private recordings and audio assets shall be stored and served through server-side storage controls with owner-scoped signed access.",
+      "type": "Security",
+      "source": "src/lib/speaking/storage.ts; prisma/phase7-rls.sql",
+      "rationale": "Speech recordings and transcripts are private learner data.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Security owner",
+      "dependencies": [
+        "INT-003"
+      ],
+      "acceptance_criteria": [
+        "Service role keys are never returned to browser code.",
+        "Playback routes verify owner before issuing signed URLs."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-STORAGE",
+        "ARCH-AUTH"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-SEC-STORAGE"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "NFR-001",
+      "title": "Accessibility",
+      "statement": "Learner and admin interfaces shall meet WCAG 2.2 AA checks required by the final UI release gate.",
+      "type": "NonFunctional",
+      "source": "Master execution plan",
+      "rationale": "The product must be usable by learners with accessibility needs.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Design owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Keyboard-only critical journeys pass in Step 8.",
+        "Automated and manual accessibility findings are recorded in the accessibility matrix."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-WEB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001"
+      ],
+      "related_tests": [
+        "TEST-UI-FINAL"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "NFR-002",
+      "title": "Responsive and multilingual UI",
+      "statement": "Interfaces shall support mobile, tablet, desktop, dark mode, reduced motion and Arabic RTL verification in the final UI gate.",
+      "type": "NonFunctional",
+      "source": "Master execution plan",
+      "rationale": "FluentPath targets multilingual learners across device sizes.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Design owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Step 8 records small phone, large phone, tablet and desktop results.",
+        "Arabic RTL and mixed-direction content are tested."
+      ],
+      "verification_method": "Demonstration",
+      "related_architecture_elements": [
+        "ARCH-WEB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001"
+      ],
+      "related_tests": [
+        "TEST-UI-FINAL"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "NFR-003",
+      "title": "Frontend performance gate",
+      "statement": "The final UI verification shall target Core Web Vitals thresholds from the master plan and document any environment limitation.",
+      "type": "NonFunctional",
+      "source": "Master execution plan",
+      "rationale": "Performance is a release gate but current baseline metrics have not been measured.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Design/engineering owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Step 8 reports LCP, INP and CLS evidence or explains why local measurement cannot represent the 75th percentile.",
+        "Critical performance regressions found in Step 8 are fixed or recorded as blockers."
+      ],
+      "verification_method": "Analysis",
+      "related_architecture_elements": [
+        "ARCH-WEB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001"
+      ],
+      "related_tests": [
+        "TEST-PERFORMANCE"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "OPS-001",
+      "title": "Secret handling",
+      "statement": "Server secrets shall be loaded from environment variables and never exposed in browser responses, logs or committed artifacts.",
+      "type": "Operational",
+      "source": ".env.example; README.md",
+      "rationale": "Supabase service role, database and AI keys are high-impact credentials.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Operations/security owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Only public configuration uses NEXT_PUBLIC prefixes.",
+        "Security verification scans for client-exposed secret patterns."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-WEB",
+        "ARCH-STORAGE",
+        "ARCH-AI"
+      ],
+      "related_adrs": [
+        "ADR-0006"
+      ],
+      "related_tests": [
+        "TEST-SEC-SECRETS"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "OPS-002",
+      "title": "Migration and rollback",
+      "statement": "Database migration verification shall include generated SQL, non-destructive status checks and documented rollback handling before production release.",
+      "type": "Operational",
+      "source": "prisma/migrations/0001_initial/migration.sql; Step 1 validation",
+      "rationale": "Persistence changes affect private learner and content data.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Operations owner",
+      "dependencies": [
+        "DR-001",
+        "DR-004"
+      ],
+      "acceptance_criteria": [
+        "Prisma validate and migrate status pass against the target database.",
+        "Destructive migrations require explicit authorization and rollback evidence."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-PRISMA"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "OPS-003",
+      "title": "Observability and audit evidence",
+      "statement": "Security-relevant and admin-relevant actions shall record enough evidence for troubleshooting, audit review and incident response without logging secrets.",
+      "type": "Operational",
+      "source": "src/lib/audit.ts; src/lib/admin/phase10-audit.ts; Step 1 gaps",
+      "rationale": "Release gates depend on credible evidence and private-data protection.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Operations/security owner",
+      "dependencies": [
+        "DR-004",
+        "OPS-001"
+      ],
+      "acceptance_criteria": [
+        "Privileged action attempts have success or failure audit records.",
+        "Audit records redact secret/private-content fields."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-ADMIN",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-SEC-AUDIT"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "INT-001",
+      "title": "Supabase integration",
+      "statement": "The target architecture shall use Supabase Auth and Supabase Storage as the observed identity and private media integration boundary.",
+      "type": "Integration",
+      "source": "package.json; src/lib/supabase; src/lib/speaking/storage.ts",
+      "rationale": "Supabase is the implemented provider and preserves existing user IDs.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Auth helpers use Supabase server clients.",
+        "Storage helpers require server-side service-role configuration."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-AUTH",
+        "ARCH-STORAGE"
+      ],
+      "related_adrs": [
+        "ADR-S2-0002"
+      ],
+      "related_tests": [
+        "TEST-SEC-AUTH",
+        "TEST-SEC-STORAGE"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "INT-002",
+      "title": "AI provider abstraction",
+      "statement": "AI features shall call provider modules from the server and preserve provider, model, prompt version and fallback status in relevant outputs.",
+      "type": "Integration",
+      "source": "ADR-0006; src/lib/grammar/ai.ts; src/lib/writing; src/lib/speaking; src/lib/analytics/tutor.ts",
+      "rationale": "AI behavior must be auditable and replaceable.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "AI owner",
+      "dependencies": [
+        "SEC-004"
+      ],
+      "acceptance_criteria": [
+        "Browser cannot choose arbitrary paid model IDs.",
+        "Fallback responses are distinguishable from provider-backed assessments."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-AI"
+      ],
+      "related_adrs": [
+        "ADR-0006"
+      ],
+      "related_tests": [
+        "TEST-SEC-AI"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "INT-003",
+      "title": "Audio generation and storage",
+      "statement": "Listening audio generation shall remain an optional script/provider path while runtime private audio storage uses server-side storage controls.",
+      "type": "Integration",
+      "source": "scripts/generate-phase7-listening-audio.ts; src/lib/speaking/storage.ts",
+      "rationale": "Audio generation should not block request-path correctness.",
+      "priority": "Should",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [
+        "SEC-006"
+      ],
+      "acceptance_criteria": [
+        "Listening seed audio can be validated without exposing provider keys.",
+        "Speaking runtime media uses private storage controls."
+      ],
+      "verification_method": "Demonstration",
+      "related_architecture_elements": [
+        "ARCH-STORAGE",
+        "ARCH-MODULES"
+      ],
+      "related_adrs": [
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-PHASE7",
+        "TEST-SEC-STORAGE"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "CON-001",
+      "title": "Canonical current stack",
+      "statement": "The target blueprint is constrained to Next.js 16 App Router, Supabase Auth, Prisma/PostgreSQL, Supabase Storage and server-side AI provider modules unless superseded by a future ADR.",
+      "type": "Constraint",
+      "source": "Step 1 evidence package; ADR-S2-0001 through ADR-S2-0005",
+      "rationale": "The selected stack preserves current implementation and minimizes migration risk.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Architecture owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "Step 7 reconciliation flags any implementation drift from this stack.",
+        "Any provider migration has an ADR before implementation."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-WEB",
+        "ARCH-AUTH",
+        "ARCH-DB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001",
+        "ADR-S2-0002",
+        "ADR-S2-0003"
+      ],
+      "related_tests": [
+        "TEST-BUILD"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "ASM-001",
+      "title": "No permanent crawling",
+      "statement": "Source acquisition is assumed to be admin-mediated one-time import rather than permanent autonomous crawling until a product owner approves a broader acquisition scope.",
+      "type": "Assumption",
+      "source": "Step 1 contradiction register",
+      "rationale": "No Firecrawl dependency or permanent source-intelligence service was observed.",
+      "priority": "Should",
+      "status": "Draft",
+      "owner_or_decision_role": "Product/content owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "No crawling code is added without an ADR and security controls.",
+        "Admin import remains staged and reviewable."
+      ],
+      "verification_method": "Inspection",
+      "related_architecture_elements": [
+        "ARCH-ADMIN"
+      ],
+      "related_adrs": [
+        "ADR-S2-0005"
+      ],
+      "related_tests": [
+        "TEST-PHASE10"
+      ],
+      "assumptions": [],
+      "notes": ""
+    },
+    {
+      "id": "RSK-001",
+      "title": "Current typecheck failure",
+      "statement": "The project has a current release risk because standalone TypeScript validation fails on PlacementTestClient test fixture mutability.",
+      "type": "Risk",
+      "source": "Step 1 command `npx tsc --noEmit`",
+      "rationale": "Final release cannot claim all validation passed while this command fails.",
+      "priority": "Must",
+      "status": "Draft",
+      "owner_or_decision_role": "Engineering owner",
+      "dependencies": [],
+      "acceptance_criteria": [
+        "`npx tsc --noEmit` exits 0 before final release.",
+        "The fix preserves PlacementTestClient behavior."
+      ],
+      "verification_method": "Test",
+      "related_architecture_elements": [
+        "ARCH-WEB"
+      ],
+      "related_adrs": [
+        "ADR-S2-0001"
+      ],
+      "related_tests": [
+        "TEST-TSC"
+      ],
+      "assumptions": [],
+      "notes": ""
+    }
+  ],
+  "architecture_elements": [
+    {
+      "id": "ARCH-WEB",
+      "name": "Next.js App Router web app",
+      "type": "container"
+    },
+    {
+      "id": "ARCH-AUTH",
+      "name": "Supabase auth boundary",
+      "type": "external-system"
+    },
+    {
+      "id": "ARCH-DB",
+      "name": "Prisma/PostgreSQL persistence",
+      "type": "data-store"
+    },
+    {
+      "id": "ARCH-STORAGE",
+      "name": "Supabase private storage",
+      "type": "external-system"
+    },
+    {
+      "id": "ARCH-AI",
+      "name": "Server-side AI provider boundary",
+      "type": "component"
+    },
+    {
+      "id": "ARCH-PLACEMENT",
+      "name": "Placement engine",
+      "type": "component"
+    },
+    {
+      "id": "ARCH-MODULES",
+      "name": "Learning domain modules",
+      "type": "component"
+    },
+    {
+      "id": "ARCH-IELTS",
+      "name": "IELTS locked exam engine",
+      "type": "component"
+    },
+    {
+      "id": "ARCH-ANALYTICS",
+      "name": "Analytics and Tutor subsystem",
+      "type": "component"
+    },
+    {
+      "id": "ARCH-ADMIN",
+      "name": "Admin/editorial/AI-ops subsystem",
+      "type": "component"
+    }
+  ],
+  "apis": [
+    {
+      "id": "API-AUTH",
+      "path": "/auth/* and /(auth) pages"
+    },
+    {
+      "id": "API-ACADEMY",
+      "path": "/api/academy/*"
+    },
+    {
+      "id": "API-ADMIN",
+      "path": "/api/admin/*"
+    },
+    {
+      "id": "API-ANALYTICS",
+      "path": "/api/analytics/*"
+    },
+    {
+      "id": "API-IELTS",
+      "path": "/api/ielts/*"
+    },
+    {
+      "id": "API-MEDIA",
+      "path": "/api/listening/* and /api/speaking/*"
+    },
+    {
+      "id": "API-READING",
+      "path": "/api/reading/*"
+    },
+    {
+      "id": "API-TUTOR",
+      "path": "/api/tutor/*"
+    },
+    {
+      "id": "API-WRITING",
+      "path": "/api/writing/*"
+    }
+  ],
+  "data_entities": [
+    {
+      "id": "DATA-USER",
+      "name": "UserProfile and preferences"
+    },
+    {
+      "id": "DATA-ATTEMPT",
+      "name": "Attempts, responses and results"
+    },
+    {
+      "id": "DATA-CONTENT",
+      "name": "Versioned learning content and source rights"
+    },
+    {
+      "id": "DATA-MEDIA",
+      "name": "Audio assets, recordings and transcripts"
+    },
+    {
+      "id": "DATA-AI",
+      "name": "AI prompts, outputs, usage and Tutor history"
+    },
+    {
+      "id": "DATA-AUDIT",
+      "name": "Admin audit and workflow evidence"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-S2-0001",
+      "decision": "Continue Next.js modular monolith",
+      "rationale": "Matches current repository and minimizes migration risk."
+    },
+    {
+      "id": "ADR-S2-0002",
+      "decision": "Supabase Auth is canonical",
+      "rationale": "Current implementation and ADR-0001 use Supabase Auth."
+    },
+    {
+      "id": "ADR-S2-0003",
+      "decision": "Prisma/PostgreSQL is canonical persistence",
+      "rationale": "Schema, migration and validation evidence exist."
+    },
+    {
+      "id": "ADR-S2-0004",
+      "decision": "FSRS is canonical flashcard scheduling",
+      "rationale": "FSRS is implemented and SM-2 is not observed."
+    },
+    {
+      "id": "ADR-S2-0005",
+      "decision": "Source acquisition is admin-mediated import",
+      "rationale": "Firecrawl is not observed and admin import/review exists."
+    }
+  ],
+  "risks": [
+    {
+      "id": "RSK-001",
+      "title": "Typecheck failure blocks release"
+    },
+    {
+      "id": "RSK-002",
+      "title": "In-process stores need classification"
+    },
+    {
+      "id": "RSK-003",
+      "title": "Live provider checks are environment-limited"
+    }
+  ],
+  "epics": [
+    {
+      "id": "EPIC-001",
+      "title": "Foundation and auth hardening"
+    },
+    {
+      "id": "EPIC-002",
+      "title": "Placement and learning plan correctness"
+    },
+    {
+      "id": "EPIC-003",
+      "title": "Learning module completion"
+    },
+    {
+      "id": "EPIC-004",
+      "title": "IELTS integrity"
+    },
+    {
+      "id": "EPIC-005",
+      "title": "Analytics and Tutor evidence pipeline"
+    },
+    {
+      "id": "EPIC-006",
+      "title": "Admin, editorial and source rights"
+    },
+    {
+      "id": "EPIC-007",
+      "title": "Release readiness"
+    }
+  ],
+  "stories": [
+    {
+      "id": "STORY-001",
+      "title": "Learner account privacy",
+      "requirement_ids": [
+        "UR-001",
+        "FR-001",
+        "SEC-001",
+        "SEC-002"
+      ]
+    },
+    {
+      "id": "STORY-002",
+      "title": "Placement and daily plan",
+      "requirement_ids": [
+        "UR-002",
+        "UR-003",
+        "FR-002",
+        "DR-003"
+      ]
+    },
+    {
+      "id": "STORY-003",
+      "title": "Learning modules",
+      "requirement_ids": [
+        "UR-004",
+        "FR-003",
+        "FR-004",
+        "FR-005",
+        "FR-006",
+        "FR-007"
+      ]
+    },
+    {
+      "id": "STORY-004",
+      "title": "Locked IELTS practice",
+      "requirement_ids": [
+        "FR-008",
+        "SEC-004"
+      ]
+    },
+    {
+      "id": "STORY-005",
+      "title": "Analytics and Tutor",
+      "requirement_ids": [
+        "FR-009",
+        "DR-004"
+      ]
+    },
+    {
+      "id": "STORY-006",
+      "title": "Admin workflow and source rights",
+      "requirement_ids": [
+        "UR-005",
+        "FR-010",
+        "FR-011",
+        "SEC-003",
+        "SEC-005"
+      ]
+    },
+    {
+      "id": "STORY-007",
+      "title": "Release operations",
+      "requirement_ids": [
+        "NFR-001",
+        "NFR-002",
+        "NFR-003",
+        "OPS-001",
+        "OPS-002",
+        "OPS-003",
+        "INT-001",
+        "INT-002",
+        "INT-003",
+        "CON-001",
+        "ASM-001",
+        "RSK-001"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "TEST-BUILD",
+      "command": "npm run build",
+      "acceptance_criteria_ref": "BR-001"
+    },
+    {
+      "id": "TEST-PLAYWRIGHT",
+      "command": "npx playwright test",
+      "acceptance_criteria_ref": "UR-001"
+    },
+    {
+      "id": "TEST-PRISMA",
+      "command": "npx prisma validate && npx prisma migrate status",
+      "acceptance_criteria_ref": "OPS-002"
+    },
+    {
+      "id": "TEST-TSC",
+      "command": "npx tsc --noEmit",
+      "acceptance_criteria_ref": "RSK-001"
+    },
+    {
+      "id": "TEST-VITEST",
+      "command": "npx vitest run",
+      "acceptance_criteria_ref": "UR-004"
+    },
+    {
+      "id": "TEST-PHASE2",
+      "command": "npx vitest run tests/phase2.test.ts tests/components/PlacementTestClient.test.tsx",
+      "acceptance_criteria_ref": "FR-002"
+    },
+    {
+      "id": "TEST-PHASE3",
+      "command": "npx vitest run tests/phase3.test.ts",
+      "acceptance_criteria_ref": "FR-003"
+    },
+    {
+      "id": "TEST-PHASE4",
+      "command": "npx vitest run tests/phase4.test.ts",
+      "acceptance_criteria_ref": "FR-004"
+    },
+    {
+      "id": "TEST-PHASE5",
+      "command": "npx vitest run tests/phase5.test.ts",
+      "acceptance_criteria_ref": "FR-005"
+    },
+    {
+      "id": "TEST-PHASE6",
+      "command": "npx vitest run tests/phase6.test.ts tests/writing-submit-auth.test.ts",
+      "acceptance_criteria_ref": "FR-006"
+    },
+    {
+      "id": "TEST-PHASE7",
+      "command": "npx vitest run tests/phase7.test.ts tests/phase7-routes.test.ts",
+      "acceptance_criteria_ref": "FR-007"
+    },
+    {
+      "id": "TEST-PHASE8",
+      "command": "npx vitest run tests/phase8.test.ts tests/phase8-routes.test.ts tests/ielts-attempt-auth.test.ts",
+      "acceptance_criteria_ref": "FR-008"
+    },
+    {
+      "id": "TEST-PHASE9",
+      "command": "npx vitest run tests/phase9.test.ts tests/phase9-routes.test.ts",
+      "acceptance_criteria_ref": "FR-009"
+    },
+    {
+      "id": "TEST-PHASE10",
+      "command": "npx vitest run tests/phase10.test.ts tests/phase10-routes.test.ts",
+      "acceptance_criteria_ref": "FR-010"
+    },
+    {
+      "id": "TEST-SEC-AUTH",
+      "command": "Step 3/9 security auth tests",
+      "acceptance_criteria_ref": "SEC-001"
+    },
+    {
+      "id": "TEST-SEC-ISOLATION",
+      "command": "Step 3/9 cross-user isolation tests",
+      "acceptance_criteria_ref": "SEC-002"
+    },
+    {
+      "id": "TEST-SEC-ADMIN",
+      "command": "Step 3/9 admin authorization tests",
+      "acceptance_criteria_ref": "SEC-003"
+    },
+    {
+      "id": "TEST-SEC-AI",
+      "command": "Step 3/9 AI validation tests",
+      "acceptance_criteria_ref": "SEC-004"
+    },
+    {
+      "id": "TEST-SEC-STORAGE",
+      "command": "Step 3/9 storage privacy tests",
+      "acceptance_criteria_ref": "SEC-006"
+    },
+    {
+      "id": "TEST-SEC-SECRETS",
+      "command": "Step 3/9 secret exposure checks",
+      "acceptance_criteria_ref": "OPS-001"
+    },
+    {
+      "id": "TEST-SEC-AUDIT",
+      "command": "Step 3/9 audit integrity checks",
+      "acceptance_criteria_ref": "OPS-003"
+    },
+    {
+      "id": "TEST-SEC-IELTS",
+      "command": "Step 3/9 locked IELTS checks",
+      "acceptance_criteria_ref": "FR-008"
+    },
+    {
+      "id": "TEST-UI-FINAL",
+      "command": "Step 8 UI/accessibility verification",
+      "acceptance_criteria_ref": "NFR-001"
+    },
+    {
+      "id": "TEST-PERFORMANCE",
+      "command": "Step 8 Core Web Vitals/performance checks",
+      "acceptance_criteria_ref": "NFR-003"
+    }
+  ],
+  "traceability_links": [],
+  "open_decisions": [
+    {
+      "id": "OD-001",
+      "title": "Deployment target and CI/CD"
+    },
+    {
+      "id": "OD-002",
+      "title": "OpenAPI/generated client requirement"
+    },
+    {
+      "id": "OD-003",
+      "title": "Production durability for in-process stores"
+    },
+    {
+      "id": "OD-004",
+      "title": "Live provider verification environment"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASM-001",
+      "title": "No permanent crawling without approval"
+    }
+  ]
+}

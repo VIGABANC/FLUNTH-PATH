@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Flashcards Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#0b1c30",
+                      "surface": "#f8f9ff",
+                      "background": "#f8f9ff",
+                      "on-background": "#0b1c30",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container-low": "#eff4ff",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-surface-variant": "#464555",
+                      "primary-fixed": "#e2dfff",
+                      "on-primary": "#ffffff",
+                      "tertiary-container": "#885500",
+                      "on-secondary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-container": "#ffd4a4",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "on-error-container": "#93000a",
+                      "secondary-container": "#6cf8bb",
+                      "primary": "#3525cd",
+                      "on-primary-fixed": "#0f0069",
+                      "inverse-on-surface": "#eaf1ff",
+                      "surface-variant": "#d3e4fe",
+                      "secondary": "#006c49",
+                      "surface-tint": "#4d44e3",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "on-primary-container": "#dad7ff",
+                      "tertiary-fixed-dim": "#ffb95f",
+                      "surface-container-highest": "#d3e4fe",
+                      "on-tertiary-fixed-variant": "#653e00",
+                      "inverse-primary": "#c3c0ff",
+                      "on-secondary-fixed": "#002113",
+                      "primary-container": "#4f46e5",
+                      "on-tertiary-fixed": "#2a1700",
+                      "surface-bright": "#f8f9ff",
+                      "error": "#ba1a1a",
+                      "on-secondary-container": "#00714d",
+                      "inverse-surface": "#213145",
+                      "surface-container-high": "#dce9ff",
+                      "surface-dim": "#cbdbf5",
+                      "tertiary-fixed": "#ffddb8",
+                      "tertiary": "#684000",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-tertiary": "#ffffff",
+                      "outline-variant": "#c7c4d8",
+                      "outline": "#777587",
+                      "secondary-fixed-dim": "#4edea3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "gutter": "24px",
+                      "md": "16px",
+                      "2xl": "48px",
+                      "3xl": "64px",
+                      "xs": "4px",
+                      "sm": "8px",
+                      "base": "4px",
+                      "xl": "32px",
+                      "container-max": "1280px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "body-sm": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+      </script>
+<style>
+        body {
+            /* Prevent scrolling during focused review */
+            overflow: hidden;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Action Bar (Focused Mode) -->
+<header class="w-full max-w-container-max mx-auto px-margin-mobile md:px-lg h-16 flex items-center justify-between shrink-0">
+<!-- Exit Action -->
+<button aria-label="Exit review session" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<!-- Progress Indicator -->
+<div class="flex-1 max-w-md mx-4 md:mx-gutter flex flex-col gap-sm">
+<div class="flex justify-between items-center text-label-md font-label-md text-on-surface-variant">
+<span>12 Cards Left</span>
+<span>80%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 80%;"></div>
+</div>
+</div>
+<!-- Undo Action -->
+<button aria-label="Undo last review" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">undo</span>
+</button>
+</header>
+<!-- Main Canvas (Stage) -->
+<main class="flex-1 w-full max-w-3xl mx-auto px-margin-mobile md:px-lg flex flex-col justify-center items-center py-2xl perspective-1000">
+<!-- Flashcard Container -->
+<div class="w-full max-w-xl aspect-[3/4] md:aspect-video relative rounded-xl shadow-[0_10px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.01)] border border-outline-variant bg-surface-container-lowest flex flex-col transform transition-transform duration-500 ease-out hover:-translate-y-1">
+<!-- Card Content (Flipped State showing both sides conceptually for review) -->
+<div class="flex-1 flex flex-col">
+<!-- Front/Prompt Area -->
+<div class="flex-1 flex flex-col justify-center items-center p-xl border-b border-outline-variant/30 text-center relative">
+<span class="absolute top-md left-md text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Target Word</span>
+<button class="absolute top-md right-md text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">volume_up</span>
+</button>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-sm">Resilient</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant font-mono">/rɪˈzɪl.jənt/</p>
+</div>
+<!-- Back/Answer Area -->
+<div class="flex-1 flex flex-col justify-center p-xl bg-surface-container-low rounded-b-xl">
+<div class="max-w-md mx-auto w-full space-y-md">
+<div>
+<span class="text-label-md font-label-md text-primary font-semibold mb-xs block">Definition</span>
+<p class="font-body-md text-body-md text-on-surface">Able to withstand or recover quickly from difficult conditions.</p>
+</div>
+<div>
+<span class="text-label-md font-label-md text-secondary font-semibold mb-xs block">Example</span>
+<p class="font-body-md text-body-md text-on-surface-variant italic">"The local economy has proven surprisingly <strong class="text-on-surface font-semibold">resilient</strong> in the face of global challenges."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Rating Buttons (Tools) -->
+<div class="w-full max-w-xl mt-3xl grid grid-cols-4 gap-sm md:gap-md">
+<button class="flex flex-col items-center justify-center gap-xs py-md px-sm rounded-xl bg-error-container hover:bg-error-container/80 transition-colors focus:outline-none focus:ring-2 focus:ring-error group">
+<span class="font-headline-sm text-headline-sm text-on-error-container group-active:scale-95 transition-transform">Again</span>
+<span class="font-label-md text-label-md text-on-error-container/70">&lt; 1m</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs py-md px-sm rounded-xl bg-surface-variant hover:bg-surface-variant/80 border border-outline-variant/50 transition-colors focus:outline-none focus:ring-2 focus:ring-primary group">
+<span class="font-headline-sm text-headline-sm text-on-surface group-active:scale-95 transition-transform">Hard</span>
+<span class="font-label-md text-label-md text-on-surface-variant">12m</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs py-md px-sm rounded-xl bg-secondary-container hover:bg-secondary-container/80 transition-colors focus:outline-none focus:ring-2 focus:ring-secondary group">
+<span class="font-headline-sm text-headline-sm text-on-secondary-container group-active:scale-95 transition-transform">Good</span>
+<span class="font-label-md text-label-md text-on-secondary-container/70">1d</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-xs py-md px-sm rounded-xl bg-primary hover:bg-surface-tint transition-colors focus:outline-none focus:ring-2 focus:ring-primary-container group shadow-sm">
+<span class="font-headline-sm text-headline-sm text-on-primary group-active:scale-95 transition-transform">Easy</span>
+<span class="font-label-md text-label-md text-on-primary/70">4d</span>
+</button>
+</div>
+</main>
+</body></html>

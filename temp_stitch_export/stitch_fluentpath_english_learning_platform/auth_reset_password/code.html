@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reset Password - FluentPath</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#885500",
+                        "surface": "#f8f9ff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-primary": "#c3c0ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#dad7ff",
+                        "surface-tint": "#4d44e3",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-fixed": "#0f0069",
+                        "inverse-surface": "#213145",
+                        "background": "#f8f9ff",
+                        "surface-container": "#e5eeff",
+                        "primary": "#3525cd",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface-variant": "#464555",
+                        "outline": "#777587",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#006c49",
+                        "surface-dim": "#cbdbf5",
+                        "primary-container": "#4f46e5",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed": "#2a1700",
+                        "on-background": "#0b1c30",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-secondary-container": "#00714d",
+                        "tertiary": "#684000",
+                        "on-tertiary-fixed-variant": "#653e00",
+                        "secondary-container": "#6cf8bb",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-tertiary-container": "#ffd4a4",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0b1c30",
+                        "tertiary-fixed": "#ffddb8",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb95f",
+                        "outline-variant": "#c7c4d8",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-high": "#dce9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "lg": "24px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .dark .glass-card {
+            background: rgba(33, 49, 69, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Interactive background elements */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: 0;
+            animation: float 15s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -50px) scale(1.1); }
+            100% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface dark:bg-surface-dim text-on-surface dark:text-on-surface-variant font-body-md antialiased min-h-screen flex items-center justify-center relative overflow-hidden transition-colors duration-300">
+<!-- Decorative Background -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none">
+<div class="bg-orb bg-primary-container/30 dark:bg-primary/20 w-[400px] h-[400px] top-[-100px] right-[-100px]"></div>
+<div class="bg-orb bg-secondary-container/30 dark:bg-secondary/20 w-[300px] h-[300px] bottom-[-50px] left-[-50px]" style="animation-delay: -5s;"></div>
+</div>
+<!-- Main Container -->
+<main class="w-full max-w-md px-margin-mobile relative z-10">
+<div class="glass-card rounded-xl shadow-lg p-lg md:p-xl transition-all duration-300 ease-in-out">
+<!-- Header Section -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed mb-md">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">lock_reset</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface dark:text-on-surface mb-sm">Reset Password</h1>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-outline">Please enter and confirm your new password to regain access to your account.</p>
+</div>
+<!-- Form Section -->
+<form class="space-y-lg" id="resetPasswordForm">
+<!-- New Password Field -->
+<div class="space-y-xs relative">
+<label class="block font-label-md text-label-md text-on-surface-variant dark:text-outline" for="newPassword">New Password</label>
+<div class="relative">
+<input aria-describedby="passwordRequirements" aria-required="true" class="w-full bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg px-md py-3 font-body-md text-body-md text-on-surface dark:text-on-surface focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-shadow pr-12 rtl:pr-md rtl:pl-12 placeholder-outline-variant dark:placeholder-outline" id="newPassword" name="newPassword" placeholder="Enter new password" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="toggle-password absolute inset-y-0 right-0 rtl:right-auto rtl:left-0 px-md flex items-center text-on-surface-variant hover:text-primary focus:outline-none transition-colors" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="space-y-xs relative">
+<label class="block font-label-md text-label-md text-on-surface-variant dark:text-outline" for="confirmPassword">Confirm New Password</label>
+<div class="relative">
+<input aria-required="true" class="w-full bg-surface-container-lowest dark:bg-inverse-surface border border-outline-variant dark:border-outline rounded-lg px-md py-3 font-body-md text-body-md text-on-surface dark:text-on-surface focus:ring-2 focus:ring-primary focus:border-primary focus:outline-none transition-shadow pr-12 rtl:pr-md rtl:pl-12 placeholder-outline-variant dark:placeholder-outline" id="confirmPassword" name="confirmPassword" placeholder="Confirm new password" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="toggle-password absolute inset-y-0 right-0 rtl:right-auto rtl:left-0 px-md flex items-center text-on-surface-variant hover:text-primary focus:outline-none transition-colors" type="button">
+<span class="material-symbols-outlined">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Password Requirements (Accessible Description) -->
+<div class="bg-surface-container-low dark:bg-surface-container p-md rounded-lg border border-outline-variant/50 dark:border-outline/30" id="passwordRequirements">
+<h3 class="font-label-md text-label-md text-on-surface-variant dark:text-outline mb-sm uppercase tracking-wider">Password Requirements</h3>
+<ul class="space-y-sm font-body-sm text-body-sm text-on-surface-variant dark:text-outline">
+<li class="flex items-center gap-sm" id="req-length">
+<span class="material-symbols-outlined text-[16px] text-outline-variant dark:text-outline">radio_button_unchecked</span>
+                            At least 8 characters
+                        </li>
+<li class="flex items-center gap-sm" id="req-number">
+<span class="material-symbols-outlined text-[16px] text-outline-variant dark:text-outline">radio_button_unchecked</span>
+                            Contains a number
+                        </li>
+<li class="flex items-center gap-sm" id="req-special">
+<span class="material-symbols-outlined text-[16px] text-outline-variant dark:text-outline">radio_button_unchecked</span>
+                            Contains a special character
+                        </li>
+</ul>
+</div>
+<!-- Feedback States (Hidden by default) -->
+<div aria-live="polite" class="hidden rounded-lg p-md flex items-start gap-sm font-body-sm text-body-sm" id="formFeedback" role="alert">
+<span class="material-symbols-outlined flex-shrink-0" id="feedbackIcon">info</span>
+<span id="feedbackMessage">Feedback message here.</span>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm py-3 px-lg rounded-lg shadow-sm hover:shadow-md transition-all active:scale-[0.98] focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:focus:ring-offset-surface-dim flex justify-center items-center gap-sm" type="submit">
+<span>Update Password</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">arrow_forward</span>
+</button>
+</form>
+<!-- Back to Login -->
+<div class="mt-lg text-center">
+<a class="inline-flex items-center gap-xs font-body-sm text-body-sm text-on-surface-variant hover:text-primary dark:text-outline dark:hover:text-primary-fixed-dim transition-colors group" href="#">
+<span class="material-symbols-outlined text-[18px] group-hover:-translate-x-1 transition-transform rtl:group-hover:translate-x-1">arrow_back</span>
+                    Back to Login
+                </a>
+</div>
+</div>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('resetPasswordForm');
+            const newPasswordInput = document.getElementById('newPassword');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const toggleButtons = document.querySelectorAll('.toggle-password');
+            const feedbackContainer = document.getElementById('formFeedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+
+            // Toggle Password Visibility
+            toggleButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const input = this.previousElementSibling;
+                    const icon = this.querySelector('.material-symbols-outlined');
+                    
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.textContent = 'visibility';
+                    } else {
+                        input.type = 'password';
+                        icon.textContent = 'visibility_off';
+                    }
+                });
+            });
+
+            // Basic validation simulation on form submit
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const newPass = newPasswordInput.value;
+                const confirmPass = confirmPasswordInput.value;
+
+                // Reset feedback
+                feedbackContainer.className = 'rounded-lg p-md flex items-start gap-sm font-body-sm text-body-sm';
+                
+                if (newPass !== confirmPass) {
+                    // Error state
+                    feedbackContainer.classList.add('bg-error-container', 'text-on-error-container', 'dark:bg-[#410002]', 'dark:text-[#ffdad6]');
+                    feedbackIcon.textContent = 'error';
+                    feedbackMessage.textContent = 'Passwords do not match. Please try again.';
+                    confirmPasswordInput.focus();
+                } else if (newPass.length < 8) {
+                     // Error state
+                     feedbackContainer.classList.add('bg-error-container', 'text-on-error-container', 'dark:bg-[#410002]', 'dark:text-[#ffdad6]');
+                    feedbackIcon.textContent = 'error';
+                    feedbackMessage.textContent = 'Password does not meet the minimum requirements.';
+                } else {
+                    // Success state
+                    feedbackContainer.classList.add('bg-secondary-container', 'text-on-secondary-container', 'dark:bg-[#005236]', 'dark:text-[#6cf8bb]');
+                    feedbackIcon.textContent = 'check_circle';
+                    feedbackMessage.textContent = 'Password updated successfully! Redirecting...';
+                    
+                    // Simulate redirect
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                    submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> Updating...';
+                }
+                
+                feedbackContainer.classList.remove('hidden');
+            });
+
+            // Simple real-time requirement checking (Visual feedback only)
+            newPasswordInput.addEventListener('input', (e) => {
+                const val = e.target.value;
+                const reqLength = document.getElementById('req-length');
+                
+                if(val.length >= 8) {
+                    reqLength.classList.add('text-secondary', 'dark:text-secondary-fixed');
+                    reqLength.querySelector('span').textContent = 'check_circle';
+                    reqLength.querySelector('span').classList.add('text-secondary', 'dark:text-secondary-fixed');
+                } else {
+                    reqLength.classList.remove('text-secondary', 'dark:text-secondary-fixed');
+                    reqLength.querySelector('span').textContent = 'radio_button_unchecked';
+                    reqLength.querySelector('span').classList.remove('text-secondary', 'dark:text-secondary-fixed');
+                }
+                // Add more complex regex checks for number/special chars in a real implementation
+            });
+        });
+    </script>
+</body></html>
